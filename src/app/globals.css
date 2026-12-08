@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Phase 1 Brand Theme Tokens (Configurable per F&B Client) */
+  --brand-primary: #133A34;
+  --brand-accent: #D9531E;
+  --surface-dark: #232323;
+  --surface-elevated: #2C2E2D;
+  --text-light: #F5F2EB;
+  --text-muted: #A3ABA8;
+
+  /* Master Guideline Semantic Aliases */
+  --color-bg-primary: var(--brand-primary);
+  --color-accent-primary: var(--brand-accent);
+  --color-surface-card: var(--surface-dark);
+  --color-text-primary: var(--text-light);
+  --color-text-muted: var(--text-muted);
+
+  /* Editorial Font Stacks */
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: var(--brand-accent);
+    color: var(--text-light);
+  }
+}
+
+@layer utilities {
+  /* Editorial Vertical Rail Typography (Top-to-Bottom Clockwise 90deg matching Gardu Reference) */
+  .writing-vertical-editorial {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Clean Scrollbar Hiding for Carousels, Sticky Pill Bar & Facilities Stack */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
