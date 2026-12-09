@@ -1,9 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import {
-  fetchBrandConfig,
-  fetchMenuPageData,
-} from "@/lib/supabase/queries";
+import { fetchBrandConfig, fetchMenuPageData } from "@/lib/supabase/queries";
 import { MenuCatalogClient } from "@/components/menu/MenuCatalogClient";
 
 export const dynamic = "force-dynamic";

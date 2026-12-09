@@ -84,11 +84,7 @@ const DEVELOPER_EXTRA_WHITELIST: Record<EditableEntity, readonly string[]> = {
     "tags",
     "sort_order",
   ],
-  facilities: [
-    ...ADMIN_FIELD_WHITELIST.facilities,
-    "sort_order",
-    "is_active",
-  ],
+  facilities: [...ADMIN_FIELD_WHITELIST.facilities, "sort_order", "is_active"],
 };
 
 /** Structural keys that an `admin` role is strictly prohibited from mutating */
@@ -105,10 +101,7 @@ const ADMIN_FORBIDDEN_STRUCTURAL_KEYS = new Set([
 ]);
 
 function isEditableEntity(val: unknown): val is EditableEntity {
-  return (
-    typeof val === "string" &&
-    val in ENTITY_PK_MAP
-  );
+  return typeof val === "string" && val in ENTITY_PK_MAP;
 }
 
 export async function PATCH(request: Request) {
@@ -117,15 +110,12 @@ export async function PATCH(request: Request) {
     if (!auth.isAuthenticated || !auth.role) {
       return NextResponse.json(
         { error: "Sesi tidak terautentikasi. Silakan login kembali." },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     if (auth.role !== "admin" && auth.role !== "developer") {
-      return NextResponse.json(
-        { error: "Akses ditolak." },
-        { status: 403 }
-      );
+      return NextResponse.json({ error: "Akses ditolak." }, { status: 403 });
     }
 
     const body = await request.json();
@@ -138,35 +128,35 @@ export async function PATCH(request: Request) {
     if (!isEditableEntity(entity)) {
       return NextResponse.json(
         { error: "Entitas konten tidak valid." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (id === undefined || id === null || String(id).trim() === "") {
       return NextResponse.json(
         { error: "ID record wajib disertakan." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
       return NextResponse.json(
         { error: "Payload pembaruan tidak valid." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     // Strict Guardrail: if role is `admin`, block/strip any structural field mutation
     if (auth.role === "admin") {
       const attemptedStructuralKeys = Object.keys(payload).filter((key) =>
-        ADMIN_FORBIDDEN_STRUCTURAL_KEYS.has(key)
+        ADMIN_FORBIDDEN_STRUCTURAL_KEYS.has(key),
       );
       if (attemptedStructuralKeys.length > 0) {
         return NextResponse.json(
           {
             error: `Role Admin tidak diizinkan mengubah properti struktural (${attemptedStructuralKeys.join(", ")}).`,
           },
-          { status: 403 }
+          { status: 403 },
         );
       }
     }
@@ -174,7 +164,7 @@ export async function PATCH(request: Request) {
     const allowedKeys = new Set(
       auth.role === "developer"
         ? DEVELOPER_EXTRA_WHITELIST[entity]
-        : ADMIN_FIELD_WHITELIST[entity]
+        : ADMIN_FIELD_WHITELIST[entity],
     );
 
     const sanitizedUpdate: Record<string, unknown> = {};
@@ -190,7 +180,7 @@ export async function PATCH(request: Request) {
         if (!Number.isFinite(parsed) || parsed < 0) {
           return NextResponse.json(
             { error: "Harga harus berupa angka positif." },
-            { status: 400 }
+            { status: 400 },
           );
         }
         sanitizedUpdate.price = Math.round(parsed);
@@ -210,7 +200,7 @@ export async function PATCH(request: Request) {
           if (!Number.isFinite(parsed) || parsed < 0) {
             return NextResponse.json(
               { error: "Harga diskon tidak valid." },
-              { status: 400 }
+              { status: 400 },
             );
           }
           sanitizedUpdate.discount_price = Math.round(parsed);
@@ -227,7 +217,7 @@ export async function PATCH(request: Request) {
         if (rawValue !== "image" && rawValue !== "video") {
           return NextResponse.json(
             { error: "Tipe media banner harus 'image' atau 'video'." },
-            { status: 400 }
+            { status: 400 },
           );
         }
         sanitizedUpdate.media_type = rawValue;
@@ -259,7 +249,7 @@ export async function PATCH(request: Request) {
     if (Object.keys(sanitizedUpdate).length === 0) {
       return NextResponse.json(
         { error: "Tidak ada properti valid yang dapat diperbarui." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -285,7 +275,7 @@ export async function PATCH(request: Request) {
           entity,
           pkColumn,
           normalizedId,
-          sanitizedUpdate
+          sanitizedUpdate,
         );
 
         if (runtimeUpdated) {
@@ -310,7 +300,7 @@ export async function PATCH(request: Request) {
 
       return NextResponse.json(
         { error: `Gagal menyimpan perubahan: ${error.message}` },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -327,7 +317,10 @@ export async function PATCH(request: Request) {
       recordId: String(normalizedId),
       actorRole: auth.role,
     }).catch((hookErr) => {
-      console.error("[SilentSheetSyncHook] Non-blocking hook warning:", hookErr);
+      console.error(
+        "[SilentSheetSyncHook] Non-blocking hook warning:",
+        hookErr,
+      );
     });
 
     return NextResponse.json({

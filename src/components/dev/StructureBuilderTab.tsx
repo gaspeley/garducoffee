@@ -78,7 +78,7 @@ export function StructureBuilderTab({
 
   // 3. Menu Item
   const [itemCatId, setItemCatId] = useState(
-    data.categories[0]?.category_id ?? "CAT-COFFEE"
+    data.categories[0]?.category_id ?? "CAT-COFFEE",
   );
   const [itemName, setItemName] = useState("");
   const [itemPrice, setItemPrice] = useState("28000");
@@ -107,7 +107,7 @@ export function StructureBuilderTab({
   const mutateStructure = async (
     method: "POST" | "PATCH" | "DELETE",
     body: Record<string, unknown>,
-    successMsg: string
+    successMsg: string,
   ) => {
     setIsSubmitting(true);
     try {
@@ -126,7 +126,7 @@ export function StructureBuilderTab({
     } catch (err) {
       onNotify(
         err instanceof Error ? err.message : "Gagal mengubah struktur.",
-        "error"
+        "error",
       );
       return false;
     } finally {
@@ -139,7 +139,7 @@ export function StructureBuilderTab({
     pkKey: string,
     list: T[],
     index: number,
-    direction: -1 | 1
+    direction: -1 | 1,
   ) => {
     const targetIdx = index + direction;
     if (targetIdx < 0 || targetIdx >= list.length) return;
@@ -200,7 +200,7 @@ export function StructureBuilderTab({
             sort_order: data.banners.length + 1,
           },
         },
-        "Slot banner baru ditambahkan."
+        "Slot banner baru ditambahkan.",
       );
       if (ok) {
         setBannerTitle("");
@@ -223,7 +223,7 @@ export function StructureBuilderTab({
             sort_order: data.categories.length + 1,
           },
         },
-        `Kategori "${catName}" berhasil ditambahkan.`
+        `Kategori "${catName}" berhasil ditambahkan.`,
       );
       if (ok) {
         setCatName("");
@@ -251,7 +251,7 @@ export function StructureBuilderTab({
             sort_order: data.items.length + 1,
           },
         },
-        `Menu "${itemName}" berhasil ditambahkan.`
+        `Menu "${itemName}" berhasil ditambahkan.`,
       );
       if (ok) {
         setItemName("");
@@ -274,7 +274,7 @@ export function StructureBuilderTab({
             sort_order: data.tags.length + 1,
           },
         },
-        `Tag "${tagLabel}" berhasil ditambahkan.`
+        `Tag "${tagLabel}" berhasil ditambahkan.`,
       );
       if (ok) {
         setTagLabel("");
@@ -295,7 +295,7 @@ export function StructureBuilderTab({
             sort_order: data.facilities.length + 1,
           },
         },
-        `Fasilitas "${facName}" berhasil ditambahkan.`
+        `Fasilitas "${facName}" berhasil ditambahkan.`,
       );
       if (ok) {
         setFacName("");
@@ -761,7 +761,7 @@ export function StructureBuilderTab({
                         "banner_id",
                         data.banners as unknown as Record<string, unknown>[],
                         idx,
-                        -1
+                        -1,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
@@ -777,7 +777,7 @@ export function StructureBuilderTab({
                         "banner_id",
                         data.banners as unknown as Record<string, unknown>[],
                         idx,
-                        1
+                        1,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
@@ -795,7 +795,7 @@ export function StructureBuilderTab({
                           id: b.banner_id,
                           payload: { is_active: !b.is_active },
                         },
-                        `Status banner ${b.banner_id} diubah.`
+                        `Status banner ${b.banner_id} diubah.`,
                       )
                     }
                     className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] ${
@@ -818,7 +818,7 @@ export function StructureBuilderTab({
                       void mutateStructure(
                         "DELETE",
                         { entity: "home_banners", id: b.banner_id },
-                        `Banner ${b.banner_id} dihapus.`
+                        `Banner ${b.banner_id} dihapus.`,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
@@ -857,7 +857,7 @@ export function StructureBuilderTab({
                         "category_id",
                         data.categories as unknown as Record<string, unknown>[],
                         idx,
-                        -1
+                        -1,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
@@ -875,7 +875,7 @@ export function StructureBuilderTab({
                         "category_id",
                         data.categories as unknown as Record<string, unknown>[],
                         idx,
-                        1
+                        1,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
@@ -893,7 +893,7 @@ export function StructureBuilderTab({
                           id: c.category_id,
                           payload: { is_active: !c.is_active },
                         },
-                        `Status kategori ${c.category_name} diubah.`
+                        `Status kategori ${c.category_name} diubah.`,
                       )
                     }
                     className={`rounded-lg border px-2.5 py-1 text-[11px] ${
@@ -911,7 +911,7 @@ export function StructureBuilderTab({
                       void mutateStructure(
                         "DELETE",
                         { entity: "menu_categories", id: c.category_id },
-                        `Kategori ${c.category_name} dihapus.`
+                        `Kategori ${c.category_name} dihapus.`,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
@@ -940,7 +940,8 @@ export function StructureBuilderTab({
                     {item.discount_price
                       ? ` → Promo ${formatRupiah(item.discount_price)}`
                       : ""}{" "}
-                    • {item.asset_filename} • [{parseMenuTags(item.tags).join(", ")}]
+                    • {item.asset_filename} • [
+                    {parseMenuTags(item.tags).join(", ")}]
                   </p>
                 </div>
 
@@ -952,9 +953,12 @@ export function StructureBuilderTab({
                       void handleReorder(
                         "menu_items",
                         "item_id",
-                        visibleMenuItems as unknown as Record<string, unknown>[],
+                        visibleMenuItems as unknown as Record<
+                          string,
+                          unknown
+                        >[],
                         idx,
-                        -1
+                        -1,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
@@ -970,9 +974,12 @@ export function StructureBuilderTab({
                       void handleReorder(
                         "menu_items",
                         "item_id",
-                        visibleMenuItems as unknown as Record<string, unknown>[],
+                        visibleMenuItems as unknown as Record<
+                          string,
+                          unknown
+                        >[],
                         idx,
-                        1
+                        1,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
@@ -986,7 +993,7 @@ export function StructureBuilderTab({
                       void mutateStructure(
                         "DELETE",
                         { entity: "menu_items", id: item.item_id },
-                        `Menu "${item.menu_name}" dihapus.`
+                        `Menu "${item.menu_name}" dihapus.`,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
@@ -1026,7 +1033,7 @@ export function StructureBuilderTab({
                         "tag_id",
                         data.tags as unknown as Record<string, unknown>[],
                         idx,
-                        -1
+                        -1,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
@@ -1042,7 +1049,7 @@ export function StructureBuilderTab({
                         "tag_id",
                         data.tags as unknown as Record<string, unknown>[],
                         idx,
-                        1
+                        1,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
@@ -1062,7 +1069,7 @@ export function StructureBuilderTab({
                             show_in_quick_bar: !t.show_in_quick_bar,
                           },
                         },
-                        `Quick bar tag ${t.tag_label} diperbarui.`
+                        `Quick bar tag ${t.tag_label} diperbarui.`,
                       )
                     }
                     className="rounded-lg border border-content-light/15 px-2.5 py-1 text-[11px] text-content-light/85"
@@ -1076,7 +1083,7 @@ export function StructureBuilderTab({
                       void mutateStructure(
                         "DELETE",
                         { entity: "tags_master", id: t.tag_id },
-                        `Tag ${t.tag_label} dihapus.`
+                        `Tag ${t.tag_label} dihapus.`,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
@@ -1115,7 +1122,7 @@ export function StructureBuilderTab({
                         "facility_id",
                         data.facilities as unknown as Record<string, unknown>[],
                         idx,
-                        -1
+                        -1,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
@@ -1133,7 +1140,7 @@ export function StructureBuilderTab({
                         "facility_id",
                         data.facilities as unknown as Record<string, unknown>[],
                         idx,
-                        1
+                        1,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
@@ -1151,7 +1158,7 @@ export function StructureBuilderTab({
                           id: f.facility_id,
                           payload: { is_active: !f.is_active },
                         },
-                        `Status fasilitas ${f.facility_name} diubah.`
+                        `Status fasilitas ${f.facility_name} diubah.`,
                       )
                     }
                     className={`rounded-lg border px-2.5 py-1 text-[11px] ${
@@ -1169,7 +1176,7 @@ export function StructureBuilderTab({
                       void mutateStructure(
                         "DELETE",
                         { entity: "facilities", id: f.facility_id },
-                        `Fasilitas ${f.facility_name} dihapus.`
+                        `Fasilitas ${f.facility_name} dihapus.`,
                       )
                     }
                     className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"

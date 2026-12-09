@@ -16,13 +16,7 @@ export interface DirectionsUrlOptions {
  * https://www.google.com/maps/dir/?api=1&destination={lat},{lng}&destination_place_id={placeId}&travelmode=driving
  */
 export function getDirectionsUrl(options: DirectionsUrlOptions): string {
-  const {
-    latLng,
-    lat,
-    lng,
-    placeId,
-    travelMode = "driving",
-  } = options;
+  const { latLng, lat, lng, placeId, travelMode = "driving" } = options;
 
   let destination = "";
 
@@ -39,7 +33,9 @@ export function getDirectionsUrl(options: DirectionsUrlOptions): string {
     placeId && placeId.trim().length > 0
       ? `&destination_place_id=${encodeURIComponent(placeId.trim())}`
       : "";
-  const modeParam = travelMode ? `&travelmode=${encodeURIComponent(travelMode)}` : "";
+  const modeParam = travelMode
+    ? `&travelmode=${encodeURIComponent(travelMode)}`
+    : "";
 
   return `${baseUrl}${destinationParam}${placeIdParam}${modeParam}`;
 }

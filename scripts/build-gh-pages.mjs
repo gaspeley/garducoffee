@@ -18,15 +18,10 @@ const pathsToStash = [
   "src/middleware.ts",
 ];
 
-const dynamicPagesToPatch = [
-  "src/app/page.tsx",
-  "src/app/menu/page.tsx",
-];
+const dynamicPagesToPatch = ["src/app/page.tsx", "src/app/menu/page.tsx"];
 
 function moveIfExists(relPath, toStash) {
-  const src = toStash
-    ? path.join(root, relPath)
-    : path.join(stashDir, relPath);
+  const src = toStash ? path.join(root, relPath) : path.join(stashDir, relPath);
   const dest = toStash
     ? path.join(stashDir, relPath)
     : path.join(root, relPath);
@@ -52,8 +47,11 @@ try {
       originalContents.set(abs, content);
       fs.writeFileSync(
         abs,
-        content.replace(/export const dynamic\s*=\s*["']force-dynamic["'];?/g, ""),
-        "utf8"
+        content.replace(
+          /export const dynamic\s*=\s*["']force-dynamic["'];?/g,
+          "",
+        ),
+        "utf8",
       );
     }
   }
@@ -71,7 +69,11 @@ try {
   const outDir = path.join(root, "out");
   fs.writeFileSync(path.join(outDir, ".nojekyll"), "", "utf8");
 
-  const deckSrc = path.join(root, "docs", "FnB_Guideline_Bible_Presentation.html");
+  const deckSrc = path.join(
+    root,
+    "docs",
+    "FnB_Guideline_Bible_Presentation.html",
+  );
   if (fs.existsSync(deckSrc)) {
     const guidelineDir = path.join(outDir, "guideline");
     fs.mkdirSync(guidelineDir, { recursive: true });

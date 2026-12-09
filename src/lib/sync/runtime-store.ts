@@ -31,7 +31,7 @@ export interface RuntimeStoreSnapshot {
 const RUNTIME_STORE_PATH = path.resolve(
   process.cwd(),
   "data",
-  "runtime-store.json"
+  "runtime-store.json",
 );
 
 function createDefaultSnapshot(): RuntimeStoreSnapshot {
@@ -83,7 +83,7 @@ export function writeRuntimeStore(snapshot: RuntimeStoreSnapshot): void {
     fs.writeFileSync(
       RUNTIME_STORE_PATH,
       JSON.stringify(snapshot, null, 2),
-      "utf8"
+      "utf8",
     );
   } catch {
     // Ignore read-only filesystem environments (e.g. serverless)
@@ -94,7 +94,7 @@ export function updateRuntimeEntityRecord(
   entity: StructuralEntity,
   pkColumn: string,
   id: string | number,
-  patch: Record<string, unknown>
+  patch: Record<string, unknown>,
 ): Record<string, unknown> | null {
   const store = readRuntimeStore();
 
@@ -110,7 +110,7 @@ export function updateRuntimeEntityRecord(
   const collection = store[entity] as unknown as Record<string, unknown>[];
   const targetStr = String(id);
   const idx = collection.findIndex(
-    (row) => String(row[pkColumn]) === targetStr
+    (row) => String(row[pkColumn]) === targetStr,
   );
 
   if (idx === -1) return null;

@@ -25,7 +25,7 @@ function sanitizeExactStorageFilename(rawName: string): string {
       segment
         .trim()
         .replace(/\s+/g, "-")
-        .replace(/[^a-zA-Z0-9._-]/g, "")
+        .replace(/[^a-zA-Z0-9._-]/g, ""),
     )
     .filter(Boolean)
     .join("/");
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     if (files.length === 0) {
       return NextResponse.json(
         { error: "Tidak ada file yang dipilih untuk diunggah." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 

@@ -34,7 +34,7 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
     .slice(0, 4);
 
   const [editingCategory, setEditingCategory] = useState<MenuCategory | null>(
-    null
+    null,
   );
   const [categoryName, setCategoryName] = useState("");
   const [coverAsset, setCoverAsset] = useState("");
@@ -78,7 +78,7 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
       router.refresh();
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Gagal menyimpan kategori."
+        err instanceof Error ? err.message : "Gagal menyimpan kategori.",
       );
     } finally {
       setIsSaving(false);

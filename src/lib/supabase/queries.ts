@@ -259,7 +259,7 @@ export async function fetchMenuPageData(): Promise<{
         .sort((a, b) => a.sort_order - b.sort_order),
       items: [...store.menu_items].sort((a, b) => a.sort_order - b.sort_order),
       tagsMaster: [...store.tags_master].sort(
-        (a, b) => a.sort_order - b.sort_order
+        (a, b) => a.sort_order - b.sort_order,
       ),
     };
   }
@@ -328,7 +328,7 @@ export async function fetchMenuPageData(): Promise<{
         .sort((a, b) => a.sort_order - b.sort_order),
       items: [...store.menu_items].sort((a, b) => a.sort_order - b.sort_order),
       tagsMaster: [...store.tags_master].sort(
-        (a, b) => a.sort_order - b.sort_order
+        (a, b) => a.sort_order - b.sort_order,
       ),
     };
   }

@@ -57,7 +57,7 @@ const ORDERED_SYNC_TABLES: readonly StructuralEntity[] = [
 
 function stableRecordSignature(
   record: Record<string, unknown>,
-  headers: readonly string[]
+  headers: readonly string[],
 ): string {
   const normalized: Record<string, unknown> = {};
   for (const key of headers) {
@@ -86,7 +86,7 @@ export async function pullFromGoogleSheet(options: {
 
   if (!serviceClient) {
     throw new Error(
-      "SUPABASE_SERVICE_ROLE_KEY tidak tersedia untuk operasi Pull Sync."
+      "SUPABASE_SERVICE_ROLE_KEY tidak tersedia untuk operasi Pull Sync.",
     );
   }
 
@@ -136,11 +136,16 @@ export async function pullFromGoogleSheet(options: {
         useRuntimeFallback = true;
         sourceRows =
           table === "brand_config"
-            ? [currentRuntime.brand_config as unknown as Record<string, unknown>]
+            ? [
+                currentRuntime.brand_config as unknown as Record<
+                  string,
+                  unknown
+                >,
+              ]
             : (currentRuntime[table] as unknown as Record<string, unknown>[]);
       } else {
         throw new Error(
-          `Gagal membaca tabel Supabase ${table}: ${error.message}`
+          `Gagal membaca tabel Supabase ${table}: ${error.message}`,
         );
       }
     } else {
@@ -159,9 +164,8 @@ export async function pullFromGoogleSheet(options: {
   for (const cat of parsedByTable.get("menu_categories") ?? []) {
     validCategoryIds.add(String(cat.category_id));
   }
-  for (const existingCatId of existingByTable
-    .get("menu_categories")
-    ?.keys() ?? []) {
+  for (const existingCatId of existingByTable.get("menu_categories")?.keys() ??
+    []) {
     validCategoryIds.add(existingCatId);
   }
 
@@ -225,7 +229,7 @@ export async function pullFromGoogleSheet(options: {
 
   const totalIncomingRows = tableSummaries.reduce(
     (acc, t) => acc + t.sheetRows,
-    0
+    0,
   );
   const canApply = allErrors.length === 0 && totalIncomingRows > 0;
 
@@ -267,7 +271,7 @@ export async function pullFromGoogleSheet(options: {
           break;
         }
         throw new Error(
-          `Gagal melakukan upsert pada tabel ${table}: ${upsertErr.message}`
+          `Gagal melakukan upsert pada tabel ${table}: ${upsertErr.message}`,
         );
       }
     }
@@ -275,8 +279,8 @@ export async function pullFromGoogleSheet(options: {
 
   // Always mirror latest pulled Sheet snapshot to runtime store
   const nextBrand =
-    (parsedByTable.get("brand_config")?.[0] as unknown as BrandConfig | undefined) ??
-    currentRuntime.brand_config;
+    (parsedByTable.get("brand_config")?.[0] as unknown as
+      BrandConfig | undefined) ?? currentRuntime.brand_config;
   writeRuntimeStore({
     brand_config: nextBrand,
     home_banners:
@@ -319,7 +323,7 @@ export async function pullFromGoogleSheet(options: {
         last_import_from_sheet_at: syncedAt,
         updated_at: syncedAt,
       },
-      { onConflict: "id" }
+      { onConflict: "id" },
     );
   }
 

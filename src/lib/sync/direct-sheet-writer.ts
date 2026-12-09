@@ -30,7 +30,7 @@ export async function syncSingleRecordDirectToSheet(options: {
   const tabMap = await ensureSheetTabsExist(
     sheets,
     spreadsheetId,
-    CANONICAL_TAB_NAMES
+    CANONICAL_TAB_NAMES,
   );
 
   const endCol = columnNumberToLetter(mapping.headers.length);
@@ -52,7 +52,7 @@ export async function syncSingleRecordDirectToSheet(options: {
 
   const headerRow = rows[0].map((h) => String(h ?? "").trim());
   const normalizedHeaders = headerRow.map(
-    (h) => mapping.headerAliases?.[h.toLowerCase()] ?? h.toLowerCase()
+    (h) => mapping.headerAliases?.[h.toLowerCase()] ?? h.toLowerCase(),
   );
   const pkColIdx = Math.max(0, normalizedHeaders.indexOf(mapping.pkColumn));
 
@@ -93,7 +93,7 @@ export async function syncSingleRecordDirectToSheet(options: {
   const serialized = serializeEntityToSheetRow(
     mapping,
     record,
-    headerRow.length > 0 ? headerRow : mapping.headers
+    headerRow.length > 0 ? headerRow : mapping.headers,
   );
   const writeEndCol = columnNumberToLetter(serialized.length);
 

@@ -1,10 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import {
-  fetchBrandConfig,
-  getServerAuthState,
-} from "@/lib/supabase/queries";
+import { fetchBrandConfig, getServerAuthState } from "@/lib/supabase/queries";
 import { ManageLoginForm } from "@/components/admin/ManageLoginForm";
 
 export const metadata: Metadata = {

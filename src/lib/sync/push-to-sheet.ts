@@ -17,7 +17,7 @@ import {
 import {
   CANONICAL_TAB_NAMES,
   CanonicalSheetTab,
-  getMappingByTable,
+  // getMappingByTable,
   resolveMappingFromQueueItem,
   serializeEntityToSheetRow,
   SHEET_TAB_MAPPINGS,
@@ -64,7 +64,10 @@ export async function initializeSheetHeaders(options?: {
   const fallbackByTable: Record<StructuralEntity, Record<string, unknown>[]> = {
     brand_config: [MOCK_BRAND_CONFIG as unknown as Record<string, unknown>],
     home_banners: MOCK_HOME_BANNERS as unknown as Record<string, unknown>[],
-    menu_categories: MOCK_MENU_CATEGORIES as unknown as Record<string, unknown>[],
+    menu_categories: MOCK_MENU_CATEGORIES as unknown as Record<
+      string,
+      unknown
+    >[],
     menu_items: MOCK_MENU_ITEMS as unknown as Record<string, unknown>[],
     tags_master: MOCK_TAGS_MASTER as unknown as Record<string, unknown>[],
     facilities: MOCK_FACILITIES as unknown as Record<string, unknown>[],
@@ -81,7 +84,7 @@ export async function initializeSheetHeaders(options?: {
       });
       const firstRow = existingHeaderRes.data.values?.[0] ?? [];
       const hasHeaders = firstRow.some(
-        (cell) => String(cell ?? "").trim().length > 0
+        (cell) => String(cell ?? "").trim().length > 0,
       );
 
       if (!hasHeaders) {
@@ -99,8 +102,7 @@ export async function initializeSheetHeaders(options?: {
     }
 
     // Export mode: fetch live rows ordered by PK or sort_order
-    const orderCol =
-      mapping.tableName === "brand_config" ? "id" : "sort_order";
+    const orderCol = mapping.tableName === "brand_config" ? "id" : "sort_order";
     const { data, error } = await serviceClient
       .from(mapping.tableName)
       .select("*")
@@ -112,7 +114,7 @@ export async function initializeSheetHeaders(options?: {
         : fallbackByTable[mapping.tableName];
 
     const serializedRows = records.map((rec) =>
-      serializeEntityToSheetRow(mapping, rec)
+      serializeEntityToSheetRow(mapping, rec),
     );
 
     // Clear tab & write clean Header + Data rows
@@ -159,7 +161,7 @@ export async function initializeSheetHeaders(options?: {
         last_push_to_sheet_at: syncedAt,
         updated_at: syncedAt,
       },
-      { onConflict: "id" }
+      { onConflict: "id" },
     );
   }
 
@@ -239,7 +241,7 @@ export async function pushPendingQueueToSheet(options?: {
   const sheetIdMap = await ensureSheetTabsExist(
     sheets,
     spreadsheetId,
-    CANONICAL_TAB_NAMES
+    CANONICAL_TAB_NAMES,
   );
 
   // Cache per-tab grid in memory during batch run so multiple edits on same tab stay fast & consistent
@@ -247,7 +249,7 @@ export async function pushPendingQueueToSheet(options?: {
 
   async function getOrLoadTabGrid(
     tabName: CanonicalSheetTab,
-    canonicalHeaders: readonly string[]
+    canonicalHeaders: readonly string[],
   ): Promise<string[][]> {
     const cached = tabGridCache.get(tabName);
     if (cached) return cached;
@@ -290,24 +292,24 @@ export async function pushPendingQueueToSheet(options?: {
     try {
       const mapping = resolveMappingFromQueueItem(
         item.target_sheet_tab,
-        item.table_name
+        item.table_name,
       );
 
       if (!mapping) {
         throw new Error(
-          `Tab/tabel tidak dikenali: tab="${item.target_sheet_tab}" table="${item.table_name}"`
+          `Tab/tabel tidak dikenali: tab="${item.target_sheet_tab}" table="${item.table_name}"`,
         );
       }
 
       const grid = await getOrLoadTabGrid(mapping.tabName, mapping.headers);
       const headerRow = grid[0].map((h) => String(h ?? "").trim());
       const normalizedHeaders = headerRow.map(
-        (h) => mapping.headerAliases?.[h.toLowerCase()] ?? h.toLowerCase()
+        (h) => mapping.headerAliases?.[h.toLowerCase()] ?? h.toLowerCase(),
       );
 
       const pkColIndex = Math.max(
         0,
-        normalizedHeaders.indexOf(mapping.pkColumn)
+        normalizedHeaders.indexOf(mapping.pkColumn),
       );
 
       const targetPkStr = String(item.record_id).trim();
@@ -365,7 +367,7 @@ export async function pushPendingQueueToSheet(options?: {
 
         if (!sourceRecord) {
           throw new Error(
-            `Data record ${targetPkStr} tidak ditemukan di DB maupun payload antrean.`
+            `Data record ${targetPkStr} tidak ditemukan di DB maupun payload antrean.`,
           );
         }
 
@@ -374,7 +376,7 @@ export async function pushPendingQueueToSheet(options?: {
         const rowValues = serializeEntityToSheetRow(
           mapping,
           sourceRecord,
-          effectiveHeaders
+          effectiveHeaders,
         );
         const endCol = columnNumberToLetter(effectiveHeaders.length);
 
@@ -448,7 +450,7 @@ export async function pushPendingQueueToSheet(options?: {
         last_push_to_sheet_at: finishedAt,
         updated_at: finishedAt,
       },
-      { onConflict: "id" }
+      { onConflict: "id" },
     );
   }
 

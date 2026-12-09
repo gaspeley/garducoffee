@@ -1,7 +1,4 @@
-import {
-  getSupabaseUrl,
-  SUPABASE_STORAGE_BUCKET,
-} from "@/lib/supabase/config";
+import { getSupabaseUrl, SUPABASE_STORAGE_BUCKET } from "@/lib/supabase/config";
 
 const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
 
@@ -58,7 +55,7 @@ const LOCAL_STARTER_ASSETS = new Set([
  *   resolve directly to the public Supabase Storage `brand-assets` CDN URL.
  */
 export function resolveAssetUrl(
-  assetFilename: string | undefined | null
+  assetFilename: string | undefined | null,
 ): string {
   if (!assetFilename || assetFilename.trim().length === 0) {
     return DEFAULT_FALLBACK_ASSET;
@@ -107,7 +104,7 @@ export function resolveAssetUrl(
  * to Supabase Storage `brand-assets` yet.
  */
 export function getSecondaryFallbackUrl(
-  assetFilename: string | undefined | null
+  assetFilename: string | undefined | null,
 ): string {
   if (!assetFilename) return DEFAULT_FALLBACK_ASSET;
   const cleanKey = assetFilename.trim().replace(/^\/+/, "");
