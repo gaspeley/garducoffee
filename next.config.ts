@@ -14,7 +14,11 @@ try {
 }
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ['local-origin.dev', '*.local-origin.dev'],
+  allowedDevOrigins: [
+    "local-origin.dev",
+    "*.local-origin.dev",
+    `192.168.101.63`,
+  ],
   ...(isGithubPages
     ? {
         output: "export",

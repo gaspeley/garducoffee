@@ -104,7 +104,7 @@ export function StackedFeatureBanner({
   };
 
   const innerFrame = (
-    <div className="relative aspect-banner-wide w-full overflow-hidden lg:max-h-[540px]">
+    <div className="relative h-[100dvh] min-h-[480px] w-full overflow-hidden">
       {banner.media_type === "video" && !videoFailed ? (
         <video
           src={mediaUrl}
@@ -114,17 +114,17 @@ export function StackedFeatureBanner({
           loop
           playsInline
           onError={() => setVideoFailed(true)}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-center"
         />
       ) : (
         <SmartAssetImage
           assetFilename={banner.asset_filename}
           alt={banner.title || ariaLabel}
           fill
-          sizes="(max-width: 1024px) 100vw, 1200px"
+          sizes="100vw"
           loading="eager"
           priority={true}
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.015]"
+          className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.015]"
         />
       )}
 
@@ -132,16 +132,16 @@ export function StackedFeatureBanner({
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-5 px-4 sm:bottom-7 sm:px-6 lg:px-8">
+          <div className="pointer-events-none absolute inset-x-0 bottom-8 mx-auto max-w-7xl px-5 sm:bottom-10 sm:px-8 lg:px-10">
             {banner.title && (
-              <p className="font-sans text-xs font-semibold tracking-wide text-content-light/95 sm:text-sm lg:text-base">
+              <p className="font-sans text-sm font-semibold tracking-wide text-content-light/95 sm:text-base lg:text-lg">
                 {banner.title}
               </p>
             )}
             {banner.subtitle && (
-              <p className="mt-0.5 line-clamp-1 font-sans text-[11px] text-content-light/75 sm:text-xs">
+              <p className="mt-1 line-clamp-2 max-w-lg font-sans text-xs text-content-light/80 sm:text-sm">
                 {banner.subtitle}
               </p>
             )}
@@ -152,23 +152,26 @@ export function StackedFeatureBanner({
   );
 
   return (
-    <section aria-label={ariaLabel} className="relative w-full overflow-hidden bg-brand-primary">
+    <section
+      aria-label={ariaLabel}
+      className="relative w-full overflow-hidden bg-brand-primary"
+    >
       {/* Full-bleed edge-to-edge layout matching the hero section */}
       <div className="group relative w-full overflow-hidden bg-surface-dark">
-          <EditTriggerButton
-            label={`Edit ${ariaLabel}`}
-            onClick={handleOpenEdit}
-            className="right-3 top-3 sm:right-4 sm:top-4"
-          />
+        <EditTriggerButton
+          label={`Edit ${ariaLabel}`}
+          onClick={handleOpenEdit}
+          className="right-3 top-3 sm:right-4 sm:top-4"
+        />
 
-          {banner.cta_link ? (
-            <Link href={banner.cta_link} className="block w-full">
-              {innerFrame}
-            </Link>
-          ) : (
-            innerFrame
-          )}
-        </div>
+        {banner.cta_link ? (
+          <Link href={banner.cta_link} className="block w-full">
+            {innerFrame}
+          </Link>
+        ) : (
+          innerFrame
+        )}
+      </div>
 
       <InlineEditModal
         isOpen={isEditing}

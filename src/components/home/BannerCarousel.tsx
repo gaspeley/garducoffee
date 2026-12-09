@@ -133,167 +133,170 @@ export function BannerCarousel({
   };
 
   return (
-    <section aria-label={ariaLabel} className="relative w-full overflow-hidden bg-brand-primary">
+    <section
+      aria-label={ariaLabel}
+      className="relative w-full overflow-hidden bg-brand-primary"
+    >
       {/* Full-bleed edge-to-edge layout matching the hero section */}
       <div className="group relative w-full overflow-hidden bg-surface-dark">
-          {/* Top-Right Admin Inline Edit Trigger for Currently Active Slide */}
-          <EditTriggerButton
-            label={`Edit slide banner ${activeIndex + 1}`}
-            onClick={handleOpenSlideEdit}
-            className="right-3 top-3 sm:right-4 sm:top-4"
-          />
+        {/* Top-Right Admin Inline Edit Trigger for Currently Active Slide */}
+        <EditTriggerButton
+          label={`Edit slide banner ${activeIndex + 1}`}
+          onClick={handleOpenSlideEdit}
+          className="right-3 top-3 sm:right-4 sm:top-4"
+        />
 
-          {/* Scroll-Snap Mandatory Track */}
-          <div
-            ref={trackRef}
-            className="no-scrollbar flex w-full snap-x snap-mandatory overflow-x-auto scroll-smooth"
-          >
-            {activeBanners.map((banner, idx) => {
-              const mediaUrl = resolveAssetUrl(banner.asset_filename);
+        {/* Scroll-Snap Mandatory Track */}
+        <div
+          ref={trackRef}
+          className="no-scrollbar flex w-full snap-x snap-mandatory overflow-x-auto scroll-smooth"
+        >
+          {activeBanners.map((banner, idx) => {
+            const mediaUrl = resolveAssetUrl(banner.asset_filename);
 
-              const slideInner = (
-                <div className="relative aspect-banner-wide w-full overflow-hidden lg:max-h-[540px]">
-                  {banner.media_type === "video" &&
-                  !failedVideos[banner.banner_id] ? (
-                    <video
-                      src={mediaUrl}
-                      poster={posterUrl}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      onError={() =>
-                        setFailedVideos((prev) => ({
-                          ...prev,
-                          [banner.banner_id]: true,
-                        }))
-                      }
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <SmartAssetImage
-                      assetFilename={
-                        banner.media_type === "video"
-                          ? videoPosterAsset || banner.asset_filename
-                          : banner.asset_filename
-                      }
-                      alt={banner.title || ariaLabel}
-                      fill
-                      priority={idx === 0}
-                      sizes="(max-width: 1024px) 100vw, 1200px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                    />
-                  )}
-
-                  {/* Subtle Bottom Vignette for Caption & Pagination Dots Contrast */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
+            const slideInner = (
+              <div className="relative h-[100dvh] min-h-[480px] w-full overflow-hidden">
+                {banner.media_type === "video" &&
+                !failedVideos[banner.banner_id] ? (
+                  <video
+                    src={mediaUrl}
+                    poster={posterUrl}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    onError={() =>
+                      setFailedVideos((prev) => ({
+                        ...prev,
+                        [banner.banner_id]: true,
+                      }))
+                    }
+                    className="h-full w-full object-cover object-center"
                   />
+                ) : (
+                  <SmartAssetImage
+                    assetFilename={
+                      banner.media_type === "video"
+                        ? videoPosterAsset || banner.asset_filename
+                        : banner.asset_filename
+                    }
+                    alt={banner.title || ariaLabel}
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
+                  />
+                )}
 
-                  {/* Subtle Editorial Title & Subtitle */}
-                  {(banner.title || banner.subtitle) && (
-                    <div className="pointer-events-none absolute inset-x-0 bottom-8 flex items-end justify-between gap-4 px-4 sm:bottom-10 sm:px-6 lg:px-8">
-                      <div className="max-w-lg space-y-0.5">
-                        {banner.title && (
-                          <p className="font-sans text-xs font-semibold tracking-wide text-content-light/95 sm:text-sm lg:text-base">
-                            {banner.title}
-                          </p>
-                        )}
-                        {banner.subtitle && (
-                          <p className="line-clamp-1 font-sans text-[11px] text-content-light/75 sm:text-xs">
-                            {banner.subtitle}
-                          </p>
-                        )}
-                      </div>
-                      {banner.media_type === "video" && (
-                        <span className="hidden shrink-0 rounded-full border border-content-light/30 bg-black/35 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.16em] text-content-light/85 sm:inline-block">
-                          Film
-                        </span>
+                {/* Subtle Bottom Vignette for Caption & Pagination Dots Contrast */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
+                />
+
+                {/* Subtle Editorial Title & Subtitle */}
+                {(banner.title || banner.subtitle) && (
+                  <div className="pointer-events-none absolute inset-x-0 bottom-10 mx-auto flex max-w-7xl items-end justify-between gap-4 px-5 sm:bottom-12 sm:px-8 lg:px-10">
+                    <div className="max-w-lg space-y-1">
+                      {banner.title && (
+                        <p className="font-sans text-sm font-semibold tracking-wide text-content-light/95 sm:text-base lg:text-lg">
+                          {banner.title}
+                        </p>
+                      )}
+                      {banner.subtitle && (
+                        <p className="line-clamp-2 font-sans text-xs text-content-light/80 sm:text-sm">
+                          {banner.subtitle}
+                        </p>
                       )}
                     </div>
-                  )}
-                </div>
-              );
+                    {banner.media_type === "video" && (
+                      <span className="hidden shrink-0 rounded-full border border-content-light/30 bg-black/35 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.16em] text-content-light/85 sm:inline-block">
+                        Film
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
 
+            return (
+              <div
+                key={banner.banner_id}
+                className="w-full shrink-0 snap-center"
+              >
+                {banner.cta_link ? (
+                  <Link href={banner.cta_link} className="block w-full">
+                    {slideInner}
+                  </Link>
+                ) : (
+                  slideInner
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Editorial Prev/Next Controls */}
+        {activeBanners.length > 1 && (
+          <>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.94 }}
+              onClick={() =>
+                scrollToSlide(
+                  activeIndex === 0
+                    ? activeBanners.length - 1
+                    : activeIndex - 1,
+                )
+              }
+              aria-label="Previous slide"
+              className="absolute left-4 top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-content-light/25 bg-black/45 text-content-light opacity-0 backdrop-blur-sm transition-opacity hover:border-brand-accent hover:bg-brand-accent group-hover:opacity-100 lg:flex"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </motion.button>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.94 }}
+              onClick={() =>
+                scrollToSlide((activeIndex + 1) % activeBanners.length)
+              }
+              aria-label="Next slide"
+              className="absolute right-4 top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-content-light/25 bg-black/45 text-content-light opacity-0 backdrop-blur-sm transition-opacity hover:border-brand-accent hover:bg-brand-accent group-hover:opacity-100 lg:flex"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </motion.button>
+          </>
+        )}
+
+        {/* Minimalist Pagination Dots (Bottom Center) */}
+        {activeBanners.length > 1 && (
+          <div
+            role="tablist"
+            aria-label={`${ariaLabel} pagination`}
+            className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center gap-1.5 sm:bottom-4"
+          >
+            {activeBanners.map((banner, idx) => {
+              const isActive = idx === activeIndex;
               return (
-                <div
+                <button
                   key={banner.banner_id}
-                  className="w-full shrink-0 snap-center"
-                >
-                  {banner.cta_link ? (
-                    <Link href={banner.cta_link} className="block w-full">
-                      {slideInner}
-                    </Link>
-                  ) : (
-                    slideInner
-                  )}
-                </div>
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Go to slide ${idx + 1}`}
+                  onClick={() => scrollToSlide(idx)}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    isActive
+                      ? "w-5 bg-content-light"
+                      : "w-1.5 bg-content-light/45 hover:bg-content-light/75"
+                  }`}
+                />
               );
             })}
           </div>
-
-          {/* Desktop Editorial Prev/Next Controls */}
-          {activeBanners.length > 1 && (
-            <>
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.94 }}
-                onClick={() =>
-                  scrollToSlide(
-                    activeIndex === 0
-                      ? activeBanners.length - 1
-                      : activeIndex - 1,
-                  )
-                }
-                aria-label="Previous slide"
-                className="absolute left-4 top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-content-light/25 bg-black/45 text-content-light opacity-0 backdrop-blur-sm transition-opacity hover:border-brand-accent hover:bg-brand-accent group-hover:opacity-100 lg:flex"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </motion.button>
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.94 }}
-                onClick={() =>
-                  scrollToSlide((activeIndex + 1) % activeBanners.length)
-                }
-                aria-label="Next slide"
-                className="absolute right-4 top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-content-light/25 bg-black/45 text-content-light opacity-0 backdrop-blur-sm transition-opacity hover:border-brand-accent hover:bg-brand-accent group-hover:opacity-100 lg:flex"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </motion.button>
-            </>
-          )}
-
-          {/* Minimalist Pagination Dots (Bottom Center) */}
-          {activeBanners.length > 1 && (
-            <div
-              role="tablist"
-              aria-label={`${ariaLabel} pagination`}
-              className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center gap-1.5 sm:bottom-4"
-            >
-              {activeBanners.map((banner, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={banner.banner_id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Go to slide ${idx + 1}`}
-                    onClick={() => scrollToSlide(idx)}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      isActive
-                        ? "w-5 bg-content-light"
-                        : "w-1.5 bg-content-light/45 hover:bg-content-light/75"
-                    }`}
-                  />
-                );
-              })}
-            </div>
-          )}
-        </div>
+        )}
+      </div>
 
       {/* Inline Edit Modal for Active Banner Slide */}
       <InlineEditModal

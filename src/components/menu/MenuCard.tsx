@@ -29,7 +29,12 @@ const TACTILE_SPRING = {
  *   matching Reference Mockup 1 & 2.
  * - Top-right corner Pencil button when Admin Edit Mode is active.
  */
-export function MenuCard({ item, onSelect, onEdit, priority = false }: MenuCardProps) {
+export function MenuCard({
+  item,
+  onSelect,
+  onEdit,
+  priority = false,
+}: MenuCardProps) {
   const { canEdit } = useAuthRole();
   const tags = parseMenuTags(item.tags);
   const hasDiscount =
