@@ -92,13 +92,13 @@ export function SyncAutomationTab({
       onNotify(
         exportCurrentData
           ? `Berhasil mengekspor ${json.rowsExported} baris ke 6 tab Google Sheet.`
-          : "Header 6 tab Google Sheet berhasil disiapkan."
+          : "Header 6 tab Google Sheet berhasil disiapkan.",
       );
       await loadStatus();
     } catch (err) {
       onNotify(
         err instanceof Error ? err.message : "Gagal inisialisasi Sheet.",
-        "error"
+        "error",
       );
     } finally {
       setBusyAction(null);
@@ -125,16 +125,16 @@ export function SyncAutomationTab({
         if (json.errors.length > 0) {
           onNotify(
             `Dry Run menemukan ${json.errors.length} error validasi pada Sheet.`,
-            "error"
+            "error",
           );
         } else {
           onNotify(
-            `Preview siap: +${json.totalToInsert} baris baru, ~${json.totalToUpdate} pembaruan.`
+            `Preview siap: +${json.totalToInsert} baris baru, ~${json.totalToUpdate} pembaruan.`,
           );
         }
       } else if (json.applied) {
         onNotify(
-          `Pull selesai! +${json.totalToInsert} ditambahkan, ~${json.totalToUpdate} diperbarui ke Supabase.`
+          `Pull selesai! +${json.totalToInsert} ditambahkan, ~${json.totalToUpdate} diperbarui ke Supabase.`,
         );
         setDryRunReport(null);
         await loadStatus();
@@ -142,7 +142,7 @@ export function SyncAutomationTab({
     } catch (err) {
       onNotify(
         err instanceof Error ? err.message : "Operasi Pull gagal.",
-        "error"
+        "error",
       );
     } finally {
       setBusyAction(null);
@@ -167,16 +167,18 @@ export function SyncAutomationTab({
       } else if (json.failed > 0) {
         onNotify(
           `Terkirim ${json.synced}, gagal ${json.failed}. Cek pesan error pada tabel antrean.`,
-          "error"
+          "error",
         );
       } else {
-        onNotify(`Berhasil menyinkronkan ${json.synced} perubahan ke Google Sheet.`);
+        onNotify(
+          `Berhasil menyinkronkan ${json.synced} perubahan ke Google Sheet.`,
+        );
       }
       await loadStatus();
     } catch (err) {
       onNotify(
         err instanceof Error ? err.message : "Gagal mengirim antrean.",
-        "error"
+        "error",
       );
     } finally {
       setBusyAction(null);
@@ -277,7 +279,8 @@ export function SyncAutomationTab({
               Two-Way Spreadsheet Operations
             </h3>
             <p className="mt-0.5 font-sans text-xs text-content-muted">
-              Gunakan Dry Run sebelum menerapkan Pull agar integritas relasi kategori dan harga selalu tervalidasi.
+              Gunakan Dry Run sebelum menerapkan Pull agar integritas relasi
+              kategori dan harga selalu tervalidasi.
             </p>
           </div>
 
@@ -352,8 +355,9 @@ export function SyncAutomationTab({
                   Dry-Run Pull Preview Report
                 </h4>
                 <p className="mt-0.5 font-sans text-xs text-content-light/85">
-                  Ringkasan: <strong>+{dryRunReport.totalToInsert}</strong> baris baru,{" "}
-                  <strong>~{dryRunReport.totalToUpdate}</strong> baris diperbarui,{" "}
+                  Ringkasan: <strong>+{dryRunReport.totalToInsert}</strong>{" "}
+                  baris baru, <strong>~{dryRunReport.totalToUpdate}</strong>{" "}
+                  baris diperbarui,{" "}
                   <strong>{dryRunReport.totalUnchanged}</strong> tidak berubah.
                 </p>
               </div>
@@ -403,7 +407,9 @@ export function SyncAutomationTab({
                       <td className="py-2 pr-4 font-medium text-content-light">
                         {t.tab}
                       </td>
-                      <td className="py-2 pr-4 text-content-muted">{t.table}</td>
+                      <td className="py-2 pr-4 text-content-muted">
+                        {t.table}
+                      </td>
                       <td className="py-2 pr-4">{t.sheetRows}</td>
                       <td className="py-2 pr-4 font-semibold text-emerald-400">
                         +{t.toInsert}
@@ -424,7 +430,8 @@ export function SyncAutomationTab({
                 <div className="flex items-center gap-1.5 font-sans text-xs font-semibold text-brand-accent">
                   <AlertTriangle className="h-4 w-4" />
                   <span>
-                    Ditemukan {dryRunReport.errors.length} Error Validasi (Perbaiki di Sheet sebelum Apply):
+                    Ditemukan {dryRunReport.errors.length} Error Validasi
+                    (Perbaiki di Sheet sebelum Apply):
                   </span>
                 </div>
                 <ul className="max-h-40 space-y-1 overflow-y-auto pl-5 font-sans text-xs text-content-light/90 list-disc">

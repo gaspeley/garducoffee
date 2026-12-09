@@ -44,7 +44,7 @@ export function GarduLogoEmblem({
           alt={brandName}
           width={322}
           height={124}
-          className="h-auto w-28 object-contain sm:w-36"
+          className="h-auto w-28 aspect-[322/124] object-contain sm:w-36"
         />
       </div>
     );
@@ -65,7 +65,7 @@ export function GarduLogoEmblem({
         width={342}
         height={440}
         priority
-        className="h-auto w-36 drop-shadow-[0_8px_24px_rgba(0,0,0,0.4)] sm:w-44 lg:w-52"
+        className="h-auto w-36 aspect-[342/440] drop-shadow-[0_8px_24px_rgba(0,0,0,0.4)] sm:w-44 lg:w-52"
       />
     </div>
   );

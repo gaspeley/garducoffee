@@ -59,10 +59,7 @@ export function AssetAuditTab({
     void loadAudit();
   }, [loadAudit]);
 
-  const executeUpload = async (
-    fileList: File[],
-    exactTargetKey?: string
-  ) => {
+  const executeUpload = async (fileList: File[], exactTargetKey?: string) => {
     if (fileList.length === 0) return;
     setIsUploading(true);
     try {
@@ -86,11 +83,11 @@ export function AssetAuditTab({
       if (json.failedCount > 0) {
         onNotify(
           `Terunggah ${json.uploadedCount} file, gagal ${json.failedCount} file.`,
-          "error"
+          "error",
         );
       } else {
         onNotify(
-          `Berhasil mengunggah ${json.uploadedCount} aset ke bucket brand-assets.`
+          `Berhasil mengunggah ${json.uploadedCount} aset ke bucket brand-assets.`,
         );
       }
 
@@ -98,7 +95,7 @@ export function AssetAuditTab({
     } catch (err) {
       onNotify(
         err instanceof Error ? err.message : "Bulk upload gagal.",
-        "error"
+        "error",
       );
     } finally {
       setIsUploading(false);
@@ -123,7 +120,8 @@ export function AssetAuditTab({
               Bulk Upload ke Bucket `brand-assets`
             </h3>
             <p className="font-sans text-xs text-content-muted">
-              Mempertahankan nama file asli (*exact filename match*) agar langsung tersambung dengan kolom `asset_filename` di Spreadsheet.
+              Mempertahankan nama file asli (*exact filename match*) agar
+              langsung tersambung dengan kolom `asset_filename` di Spreadsheet.
             </p>
           </div>
 
@@ -167,7 +165,8 @@ export function AssetAuditTab({
             <>
               <FolderUp className="h-7 w-7 text-brand-accent" />
               <p className="mt-2 font-sans text-sm font-medium text-content-light">
-                Drag & drop puluhan file `.webp`, `.png`, `.jpg`, atau `.mp4` ke sini
+                Drag & drop puluhan file `.webp`, `.png`, `.jpg`, atau `.mp4` ke
+                sini
               </p>
               <p className="mt-1 font-sans text-xs text-content-muted">
                 Gambar maks 5 MB per file • Video banner `.mp4` maks 15 MB
@@ -213,9 +212,9 @@ export function AssetAuditTab({
               Storage Naming Audit (Missing Assets)
             </h3>
             <p className="font-sans text-xs text-content-muted">
-              Membandingkan `asset_filename` pada 5 tabel DB dengan file nyata di bucket `brand-assets` (
-              {audit?.presentInStorage ?? 0} tersedia /{" "}
-              {audit?.missingAssets.length ?? 0} belum diunggah ke Storage).
+              Membandingkan `asset_filename` pada 5 tabel DB dengan file nyata
+              di bucket `brand-assets` ({audit?.presentInStorage ?? 0} tersedia
+              / {audit?.missingAssets.length ?? 0} belum diunggah ke Storage).
             </p>
           </div>
 
@@ -236,7 +235,8 @@ export function AssetAuditTab({
           <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-4 py-3 font-sans text-xs text-emerald-200">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
             <span>
-              Seluruh `asset_filename` yang tercatat di database sudah tersedia di bucket Supabase Storage `brand-assets`!
+              Seluruh `asset_filename` yang tercatat di database sudah tersedia
+              di bucket Supabase Storage `brand-assets`!
             </span>
           </div>
         ) : (

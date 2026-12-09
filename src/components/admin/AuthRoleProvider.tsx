@@ -68,7 +68,7 @@ export function AuthRoleProvider({
   const router = useRouter();
   const [authState, setAuthState] = useState<AuthStateSnapshot>(initialAuth);
   const [isEditMode, setIsEditMode] = useState<boolean>(
-    initialAuth.isAuthenticated
+    initialAuth.isAuthenticated,
   );
   const [toast, setToast] = useState<ToastItem | null>(null);
 
@@ -96,7 +96,7 @@ export function AuthRoleProvider({
         setToast((current) => (current?.id === id ? null : current));
       }, 3200);
     },
-    []
+    [],
   );
 
   const setEditMode = useCallback((next: boolean) => {
@@ -200,8 +200,8 @@ export function AuthRoleProvider({
 
   const canEdit = Boolean(
     authState.isAuthenticated &&
-      (authState.role === "admin" || authState.role === "developer") &&
-      isEditMode
+    (authState.role === "admin" || authState.role === "developer") &&
+    isEditMode,
   );
 
   const value = useMemo<AuthRoleContextValue>(
@@ -224,7 +224,7 @@ export function AuthRoleProvider({
       refreshRole,
       logout,
       showToast,
-    ]
+    ],
   );
 
   return (

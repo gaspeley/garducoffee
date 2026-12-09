@@ -69,7 +69,7 @@ export function FacilitiesSection({ facilities }: FacilitiesSectionProps) {
       router.refresh();
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Gagal memperbarui fasilitas."
+        err instanceof Error ? err.message : "Gagal memperbarui fasilitas.",
       );
     } finally {
       setIsSaving(false);

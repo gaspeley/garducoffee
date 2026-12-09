@@ -1,906 +1,1418 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>F&B Digital Storefront & QR-Menu — Master Guideline Bible Deck</title>
-  <style>
-    :root {
-      --pine: #133A34;
-      --pine-deep: #0D2925;
-      --accent: #D9531E;
-      --surface: #1F2221;
-      --surface-card: #262A28;
-      --cream: #F5F2EB;
-      --muted: #A6B0AC;
-      --border: rgba(245, 242, 235, 0.14);
-      --emerald: #34D399;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--pine-deep);
-      color: var(--cream);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.55;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top Control Bar (Hidden when printing to PDF) */
-    .deck-toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(13, 41, 37, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-badge {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-word {
-      font-weight: 900;
-      font-size: 18px;
-      letter-spacing: -0.03em;
-      color: var(--accent);
-    }
-    .deck-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    button.ctrl-btn {
-      background: var(--surface);
-      color: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 15px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    button.ctrl-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: var(--accent);
-    }
-    button.ctrl-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-    button.ctrl-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .deck-stage {
-      flex: 1;
-      max-width: 1240px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 24px 48px;
-    }
-
-    /* Individual 16:9 Editorial Slide */
-    .slide {
-      display: none;
-      background: var(--pine);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 40px 46px;
-      min-height: 640px;
-      position: relative;
-      overflow: hidden;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .slide.active {
-      display: flex;
-    }
-    body.all-slides-mode .slide {
-      display: flex;
-      margin-bottom: 28px;
-    }
-
-    .slide-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 18px;
-      margin-bottom: 24px;
-    }
-    .slide-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-    }
-    .slide-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 30px;
-      font-weight: 600;
-      line-height: 1.2;
-      margin-top: 4px;
-      color: var(--cream);
-    }
-    .slide-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-top: 6px;
-      max-width: 780px;
-    }
-    .slide-num {
-      font-family: monospace;
-      font-size: 28px;
-      font-weight: 700;
-      color: rgba(245, 242, 235, 0.22);
-      flex-shrink: 0;
-    }
-
-    .slide-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-
-    @media (max-width: 860px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .slide { padding: 24px; min-height: auto; }
-      .slide-title { font-size: 22px; }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-    }
-    .card h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--cream);
-      margin-bottom: 8px;
-    }
-    .card p, .card li {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .card ul, .card ol {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .card strong { color: var(--cream); }
-
-    .pill {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(217, 83, 30, 0.18);
-      color: var(--accent);
-      border: 1px solid rgba(217, 83, 30, 0.4);
-      margin-bottom: 8px;
-    }
-
-    code {
-      font-family: Consolas, Monaco, monospace;
-      font-size: 11.5px;
-      background: rgba(0, 0, 0, 0.35);
-      color: #FFD4BF;
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-
-    pre.tree {
-      font-family: Consolas, Monaco, monospace;
-      font-size: 11.5px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      color: var(--cream);
-      overflow-x: auto;
-      line-height: 1.5;
-    }
-
-    table.spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--surface);
-      border-radius: 14px;
-      overflow: hidden;
-      font-size: 12px;
-    }
-    table.spec-table th {
-      background: rgba(0, 0, 0, 0.32);
-      color: var(--cream);
-      text-align: left;
-      padding: 10px 12px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      border-bottom: 1px solid var(--border);
-    }
-    table.spec-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(245, 242, 235, 0.07);
-      color: var(--muted);
-      vertical-align: top;
-    }
-    table.spec-table td strong { color: var(--cream); }
-
-    .callout {
-      background: rgba(217, 83, 30, 0.13);
-      border: 1px solid rgba(217, 83, 30, 0.42);
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 12.5px;
-      color: var(--cream);
-    }
-
-    .slide-footer {
-      margin-top: 22px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(245, 242, 235, 0.08);
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* Print / Save to PDF Landscape Deck Styling */
-    @media print {
-      @page { size: A4 landscape; margin: 8mm; }
-      body { background: var(--pine) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .deck-toolbar { display: none !important; }
-      .deck-stage { max-width: 100%; padding: 0; }
-      .slide {
-        display: flex !important;
-        page-break-after: always;
-        break-after: page;
-        min-height: 185mm;
-        border-radius: 16px;
-        margin-bottom: 0 !important;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      F&B Digital Storefront & QR-Menu — Master Guideline Bible Deck
+    </title>
+    <style>
+      :root {
+        --pine: #133A34;
+        --pine-deep: #0D2925;
+        --accent: #D9531E;
+        --surface: #1F2221;
+        --surface-card: #262A28;
+        --cream: #F5F2EB;
+        --muted: #A6B0AC;
+        --border: rgba(245, 242, 235, 0.14);
+        --emerald: #34D399;
       }
-    }
-  </style>
-</head>
-<body>
-  <header class="deck-toolbar">
-    <div class="brand-badge">
-      <span class="brand-word">GARDU F&amp;B BIBLE</span>
-      <span class="deck-sub" id="counterLabel">Slide 01 / 10 • Gunakan tombol ← / → di keyboard</span>
-    </div>
-    <div class="toolbar-actions">
-      <button class="ctrl-btn" id="prevBtn" onclick="moveSlide(-1)">&larr; Sebelumnya</button>
-      <button class="ctrl-btn primary" id="nextBtn" onclick="moveSlide(1)">Berikutnya &rarr;</button>
-      <button class="ctrl-btn" id="allBtn" onclick="toggleAllSlides()">Tampilkan Semua</button>
-      <button class="ctrl-btn" onclick="window.print()">Cetak / Simpan PDF</button>
-    </div>
-  </header>
 
-  <main class="deck-stage">
-    <!-- SLIDE 01 -->
-    <section class="slide active">
-      <div>
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">Master Handover &amp; Operational Bible</div>
-            <h1 class="slide-title">Arsitektur White-Label F&amp;B Web &amp; Digital QR-Menu</h1>
-            <p class="slide-desc">Panduan lengkap tata cara upload aset, letak file, pemetaan perubahan konten/struktur, serta SOP otomasi Google Sheets &amp; maintenance sistem.</p>
-          </div>
-          <div class="slide-num">01</div>
-        </div>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-        <div class="slide-body">
-          <div class="grid-3">
-            <div class="card">
-              <span class="pill">Tier 1 • Publik</span>
-              <h3>Customer Experience</h3>
-              <ul>
-                <li><strong>Home (<code>/</code>):</strong> Target klik bio Instagram &amp; Google Maps (Hero, Promo/Event 16:9, Menu 2×2, Facilities, Footer Maps).</li>
-                <li><strong>QR Menu (<code>/menu</code>):</strong> Target scan QR meja (Sticky Filter Bar, Split Rail Kategori, Kartu Cutout 3D, Modal Detail).</li>
-                <li><strong>0ms Auth Overhead:</strong> Pengunjung tanpa cookie login tidak terkena beban cek sesi.</li>
-              </ul>
-            </div>
+      body {
+        background: var(--pine-deep);
+        color: var(--cream);
+        font-family:
+          "Plus Jakarta Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        line-height: 1.55;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
 
-            <div class="card">
-              <span class="pill">Tier 2 • Staf / Owner</span>
-              <h3>Admin WYSIWYG (<code>/manage</code>)</h3>
-              <ul>
-                <li>Login tersembunyi tanpa link di navbar/footer publik.</li>
-                <li>Tampilan <strong>100% identik pelanggan</strong> ditambah ikon <strong>Pensil</strong> di pojok kanan atas 6 blok konten.</li>
-                <li>Ubah foto, teks, harga, diskon, jam buka, &amp; toggle <em>Sold Out</em> ala Edit Post Instagram.</li>
-                <li><strong>Zero Sheet Exposure:</strong> Tidak melihat menu struktur/Sheet &amp; mendapat <code>404</code> di <code>/dev</code>.</li>
-              </ul>
-            </div>
+      /* Top Control Bar (Hidden when printing to PDF) */
+      .deck-toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(13, 41, 37, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
 
-            <div class="card">
-              <span class="pill">Tier 3 • Engineering</span>
-              <h3>Developer Studio (<code>/dev</code>)</h3>
-              <ul>
-                <li>Panel eksklusif 4 tab yang di-load secara <em>dynamic import</em>.</li>
-                <li><strong>Two-Way Google Sheets Sync:</strong> Init/Export, Dry-Run Pull, &amp; Silent Auto-Push.</li>
-                <li><strong>Structure Builder:</strong> Tambah/hapus/urutkan Banner, Kategori, Menu, Tag, &amp; Fasilitas.</li>
-                <li><strong>Bulk Asset Audit &amp; White-Label Theme:</strong> Drag-drop aset, warna Hex, &amp; titik GPS Maps.</li>
-              </ul>
-            </div>
-          </div>
+      .brand-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-word {
+        font-weight: 900;
+        font-size: 18px;
+        letter-spacing: -0.03em;
+        color: var(--accent);
+      }
+      .deck-sub {
+        font-size: 12px;
+        color: var(--muted);
+      }
 
-          <div class="callout">
-            <strong>Prinsip Utama Sistem:</strong> Admin kafe cukup fokus mengurus operasional harian lewat klik ikon Pensil di layar website, sementara seluruh sinkronisasi data ke Master Google Spreadsheet berjalan otomatis dan tak terlihat di belakang layar.
-          </div>
-        </div>
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      button.ctrl-btn {
+        background: var(--surface);
+        color: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 7px 15px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      button.ctrl-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent);
+      }
+      button.ctrl-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      button.ctrl-btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .deck-stage {
+        flex: 1;
+        max-width: 1240px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 28px 24px 48px;
+      }
+
+      /* Individual 16:9 Editorial Slide */
+      .slide {
+        display: none;
+        background: var(--pine);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 40px 46px;
+        min-height: 640px;
+        position: relative;
+        overflow: hidden;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .slide.active {
+        display: flex;
+      }
+      body.all-slides-mode .slide {
+        display: flex;
+        margin-bottom: 28px;
+      }
+
+      .slide-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 18px;
+        margin-bottom: 24px;
+      }
+      .slide-kicker {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--accent);
+      }
+      .slide-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1.2;
+        margin-top: 4px;
+        color: var(--cream);
+      }
+      .slide-desc {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-top: 6px;
+        max-width: 780px;
+      }
+      .slide-num {
+        font-family: monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: rgba(245, 242, 235, 0.22);
+        flex-shrink: 0;
+      }
+
+      .slide-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 860px) {
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .slide {
+          padding: 24px;
+          min-height: auto;
+        }
+        .slide-title {
+          font-size: 22px;
+        }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+      }
+      .card h3 {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--cream);
+        margin-bottom: 8px;
+      }
+      .card p,
+      .card li {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .card ul,
+      .card ol {
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .card strong {
+        color: var(--cream);
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(217, 83, 30, 0.18);
+        color: var(--accent);
+        border: 1px solid rgba(217, 83, 30, 0.4);
+        margin-bottom: 8px;
+      }
+
+      code {
+        font-family: Consolas, Monaco, monospace;
+        font-size: 11.5px;
+        background: rgba(0, 0, 0, 0.35);
+        color: #ffd4bf;
+        padding: 2px 6px;
+        border-radius: 5px;
+      }
+
+      pre.tree {
+        font-family: Consolas, Monaco, monospace;
+        font-size: 11.5px;
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        color: var(--cream);
+        overflow-x: auto;
+        line-height: 1.5;
+      }
+
+      table.spec-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border-radius: 14px;
+        overflow: hidden;
+        font-size: 12px;
+      }
+      table.spec-table th {
+        background: rgba(0, 0, 0, 0.32);
+        color: var(--cream);
+        text-align: left;
+        padding: 10px 12px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        border-bottom: 1px solid var(--border);
+      }
+      table.spec-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(245, 242, 235, 0.07);
+        color: var(--muted);
+        vertical-align: top;
+      }
+      table.spec-table td strong {
+        color: var(--cream);
+      }
+
+      .callout {
+        background: rgba(217, 83, 30, 0.13);
+        border: 1px solid rgba(217, 83, 30, 0.42);
+        border-radius: 14px;
+        padding: 12px 16px;
+        font-size: 12.5px;
+        color: var(--cream);
+      }
+
+      .slide-footer {
+        margin-top: 22px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(245, 242, 235, 0.08);
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* Print / Save to PDF Landscape Deck Styling */
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 8mm;
+        }
+        body {
+          background: var(--pine) !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .deck-toolbar {
+          display: none !important;
+        }
+        .deck-stage {
+          max-width: 100%;
+          padding: 0;
+        }
+        .slide {
+          display: flex !important;
+          page-break-after: always;
+          break-after: page;
+          min-height: 185mm;
+          border-radius: 16px;
+          margin-bottom: 0 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="deck-toolbar">
+      <div class="brand-badge">
+        <span class="brand-word">GARDU F&amp;B BIBLE</span>
+        <span class="deck-sub" id="counterLabel"
+          >Slide 01 / 10 • Gunakan tombol ← / → di keyboard</span
+        >
       </div>
-      <div class="slide-footer">
-        <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
-        <span>01 / 10 — System Architecture</span>
+      <div class="toolbar-actions">
+        <button class="ctrl-btn" id="prevBtn" onclick="moveSlide(-1)">
+          &larr; Sebelumnya
+        </button>
+        <button class="ctrl-btn primary" id="nextBtn" onclick="moveSlide(1)">
+          Berikutnya &rarr;
+        </button>
+        <button class="ctrl-btn" id="allBtn" onclick="toggleAllSlides()">
+          Tampilkan Semua
+        </button>
+        <button class="ctrl-btn" onclick="window.print()">
+          Cetak / Simpan PDF
+        </button>
       </div>
-    </section>
+    </header>
 
-    <!-- SLIDE 02 -->
-    <section class="slide">
-      <div>
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">Asset Architecture</div>
-            <h2 class="slide-title">Letak File Aset &amp; Cara Kerja Penyimpanan Media</h2>
-            <p class="slide-desc">Sistem memadukan Cloud CDN Supabase Storage untuk aset live dan folder lokal sebagai starter &amp; pengaman fallback.</p>
+    <main class="deck-stage">
+      <!-- SLIDE 01 -->
+      <section class="slide active">
+        <div>
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">
+                Master Handover &amp; Operational Bible
+              </div>
+              <h1 class="slide-title">
+                Arsitektur White-Label F&amp;B Web &amp; Digital QR-Menu
+              </h1>
+              <p class="slide-desc">
+                Panduan lengkap tata cara upload aset, letak file, pemetaan
+                perubahan konten/struktur, serta SOP otomasi Google Sheets &amp;
+                maintenance sistem.
+              </p>
+            </div>
+            <div class="slide-num">01</div>
           </div>
-          <div class="slide-num">02</div>
-        </div>
 
-        <div class="slide-body">
-          <div class="grid-2">
-            <div class="card">
-              <span class="pill">Cloud Production</span>
-              <h3>1. Supabase Storage — Bucket <code>brand-assets</code></h3>
-              <p style="margin-bottom:10px;">Seluruh foto &amp; video yang diunggah lewat website disimpan di bucket publik <code>brand-assets</code>:</p>
-              <pre class="tree">brand-assets/ (Public CDN Bucket)
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card">
+                <span class="pill">Tier 1 • Publik</span>
+                <h3>Customer Experience</h3>
+                <ul>
+                  <li>
+                    <strong>Home (<code>/</code>):</strong> Target klik bio
+                    Instagram &amp; Google Maps (Hero, Promo/Event 16:9, Menu
+                    2×2, Facilities, Footer Maps).
+                  </li>
+                  <li>
+                    <strong>QR Menu (<code>/menu</code>):</strong> Target scan
+                    QR meja (Sticky Filter Bar, Split Rail Kategori, Kartu
+                    Cutout 3D, Modal Detail).
+                  </li>
+                  <li>
+                    <strong>0ms Auth Overhead:</strong> Pengunjung tanpa cookie
+                    login tidak terkena beban cek sesi.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <span class="pill">Tier 2 • Staf / Owner</span>
+                <h3>Admin WYSIWYG (<code>/manage</code>)</h3>
+                <ul>
+                  <li>Login tersembunyi tanpa link di navbar/footer publik.</li>
+                  <li>
+                    Tampilan <strong>100% identik pelanggan</strong> ditambah
+                    ikon <strong>Pensil</strong> di pojok kanan atas 6 blok
+                    konten.
+                  </li>
+                  <li>
+                    Ubah foto, teks, harga, diskon, jam buka, &amp; toggle
+                    <em>Sold Out</em> ala Edit Post Instagram.
+                  </li>
+                  <li>
+                    <strong>Zero Sheet Exposure:</strong> Tidak melihat menu
+                    struktur/Sheet &amp; mendapat <code>404</code> di
+                    <code>/dev</code>.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <span class="pill">Tier 3 • Engineering</span>
+                <h3>Developer Studio (<code>/dev</code>)</h3>
+                <ul>
+                  <li>
+                    Panel eksklusif 4 tab yang di-load secara
+                    <em>dynamic import</em>.
+                  </li>
+                  <li>
+                    <strong>Two-Way Google Sheets Sync:</strong> Init/Export,
+                    Dry-Run Pull, &amp; Silent Auto-Push.
+                  </li>
+                  <li>
+                    <strong>Structure Builder:</strong> Tambah/hapus/urutkan
+                    Banner, Kategori, Menu, Tag, &amp; Fasilitas.
+                  </li>
+                  <li>
+                    <strong>Bulk Asset Audit &amp; White-Label Theme:</strong>
+                    Drag-drop aset, warna Hex, &amp; titik GPS Maps.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>Prinsip Utama Sistem:</strong> Admin kafe cukup fokus
+              mengurus operasional harian lewat klik ikon Pensil di layar
+              website, sementara seluruh sinkronisasi data ke Master Google
+              Spreadsheet berjalan otomatis dan tak terlihat di belakang layar.
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
+          <span>01 / 10 — System Architecture</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 02 -->
+      <section class="slide">
+        <div>
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">Asset Architecture</div>
+              <h2 class="slide-title">
+                Letak File Aset &amp; Cara Kerja Penyimpanan Media
+              </h2>
+              <p class="slide-desc">
+                Sistem memadukan Cloud CDN Supabase Storage untuk aset live dan
+                folder lokal sebagai starter &amp; pengaman fallback.
+              </p>
+            </div>
+            <div class="slide-num">02</div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <span class="pill">Cloud Production</span>
+                <h3>1. Supabase Storage — Bucket <code>brand-assets</code></h3>
+                <p style="margin-bottom: 10px">
+                  Seluruh foto &amp; video yang diunggah lewat website disimpan
+                  di bucket publik <code>brand-assets</code>:
+                </p>
+                <pre class="tree">
+brand-assets/ (Public CDN Bucket)
 ├── (root)/           # File Bulk Upload (nama persis sesuai Sheet)
 ├── brand/            # Logo &amp; emblem brand
 ├── banners/          # Hero, Promo 16:9, Event 16:9 (.webp / .mp4)
 ├── categories/       # Foto sampul kategori 2x2 (1:1)
 ├── menu/             # Foto produk transparan / cutout (.webp / .png)
 └── facilities/       # Foto latar kartu fasilitas</pre>
-            </div>
+              </div>
 
-            <div class="card">
-              <span class="pill">Repository Lokal</span>
-              <h3>2. Folder <code>public/assets/</code> &amp; Rantai Fallback</h3>
-              <p style="margin-bottom:10px;">Berada di dalam kode proyek untuk aset bawaan &amp; pencegah <em>broken image</em>:</p>
-              <pre class="tree">public/assets/
+              <div class="card">
+                <span class="pill">Repository Lokal</span>
+                <h3>
+                  2. Folder <code>public/assets/</code> &amp; Rantai Fallback
+                </h3>
+                <p style="margin-bottom: 10px">
+                  Berada di dalam kode proyek untuk aset bawaan &amp; pencegah
+                  <em>broken image</em>:
+                </p>
+                <pre class="tree">
+public/assets/
 ├── banner_hero_storefront.webp   # Starter bawaan template
 ├── menu_coffee_*.webp            # Cutout starter bawaan
 └── placeholders/
     └── default-fallback.webp     # Fallback otomatis anti-pecah</pre>
-              <p style="margin-top:10px;">
-                <strong>Resolver Otomatis (<code>src/lib/assets.ts</code>):</strong> Saat database menyebut nama file baru (mis. <code>menu/menu_kopi-susu.webp</code>), komponen <code>SmartAssetImage</code> memuatnya dari CDN Supabase Storage. Jika file belum diunggah, otomatis menampilkan <code>default-fallback.webp</code>.
+                <p style="margin-top: 10px">
+                  <strong
+                    >Resolver Otomatis (<code>src/lib/assets.ts</code>):</strong
+                  >
+                  Saat database menyebut nama file baru (mis.
+                  <code>menu/menu_kopi-susu.webp</code>), komponen
+                  <code>SmartAssetImage</code> memuatnya dari CDN Supabase
+                  Storage. Jika file belum diunggah, otomatis menampilkan
+                  <code>default-fallback.webp</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
+          <span>02 / 10 — Asset Storage Locations</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 03 -->
+      <section class="slide">
+        <div>
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">Media Standards &amp; Naming Rules</div>
+              <h2 class="slide-title">
+                Spesifikasi Ukuran, Format &amp; Konvensi Nama File
+              </h2>
+              <p class="slide-desc">
+                Gunakan huruf kecil tanpa spasi (<code>kebab-case</code>) dan
+                patuhi rasio berikut agar layout editorial tetap presisi di HP
+                maupun monitor Desktop.
               </p>
             </div>
+            <div class="slide-num">03</div>
+          </div>
+
+          <div class="slide-body">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Bagian / Slot</th>
+                  <th>Rasio &amp; Resolusi Ideal</th>
+                  <th>Format &amp; Batas File</th>
+                  <th>Konvensi Nama File</th>
+                  <th>Panduan Komposisi Visual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Hero &amp; Brand Logos</strong></td>
+                  <td>
+                    Hero: <code>1080 × 900 px</code><br />Logo:
+                    <code>342×440</code> &amp; <code>322×124</code>
+                  </td>
+                  <td>
+                    <code>.webp .png .jpg</code> ≤ 5 MB<br /><code>.mp4</code> ≤
+                    15 MB
+                  </td>
+                  <td>
+                    <code>banner_hero_01.webp</code><br /><code
+                      >brand_logo_gardu.png</code
+                    ><br /><code>brand_logo_gardu_bawah.png</code>
+                  </td>
+                  <td>
+                    Emblem ilustrasi transparan di tengah Hero &amp; wordmark
+                    oranye di Footer.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Slide &amp; Stacked Sub-Banner</strong></td>
+                  <td>16:9 Widescreen<br /><code>1080 × 608 px</code></td>
+                  <td>
+                    <code>.webp .jpg .png</code> ≤ 5 MB<br /><code>.mp4</code> ≤
+                    15 MB
+                  </td>
+                  <td>
+                    <code>banner_promo_01/02.webp</code><br /><code
+                      >banner_event_01/02.webp</code
+                    >
+                  </td>
+                  <td>
+                    Carousel utama + Stacked Sub-Banner tepat di bawahnya (ID
+                    berakhiran <code>-SUB</code>).
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Category Cover (2×2)</strong></td>
+                  <td>1:1 Square<br /><code>344 × 344 px</code></td>
+                  <td><code>.webp .jpg .png</code> ≤ 5 MB</td>
+                  <td>
+                    <code>cat_cover_coffee/drinks/food/festive.webp</code>
+                  </td>
+                  <td>
+                    Close-up moody agar judul serif putih kapital di tengah
+                    kontras sempurna.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Menu Card Studio Photo</strong></td>
+                  <td>Wide Card (~2.18:1)<br /><code>677 × 311 px</code></td>
+                  <td>
+                    <strong><code>.webp</code> / <code>.png</code></strong
+                    ><br />≤ 5 MB
+                  </td>
+                  <td>
+                    <code>menu_coffee_iced-americano.webp</code><br /><code
+                      >menu_festive_cheese-cake.webp</code
+                    >
+                  </td>
+                  <td>
+                    <strong>Full-card dark charcoal studio photo:</strong>
+                    produk di paruh kiri, ruang gelap kosong di kanan untuk teks
+                    &amp; harga (41 item aktif).
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Facilities Strip</strong></td>
+                  <td>Wide Strip (~5.76:1)<br /><code>697 × 121 px</code></td>
+                  <td><code>.webp .jpg .png</code> ≤ 5 MB</td>
+                  <td>
+                    <code>fac_outdoor_seating.webp</code> s/d
+                    <code>fac_mushola.webp</code>
+                  </td>
+                  <td>
+                    Objek utama di sisi kanan; sisi kiri diberi gradasi gelap
+                    untuk judul fasilitas.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
-        <span>02 / 10 — Asset Storage Locations</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 03 -->
-    <section class="slide">
-      <div>
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">Media Standards &amp; Naming Rules</div>
-            <h2 class="slide-title">Spesifikasi Ukuran, Format &amp; Konvensi Nama File</h2>
-            <p class="slide-desc">Gunakan huruf kecil tanpa spasi (<code>kebab-case</code>) dan patuhi rasio berikut agar layout editorial tetap presisi di HP maupun monitor Desktop.</p>
-          </div>
-          <div class="slide-num">03</div>
+        <div class="slide-footer">
+          <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
+          <span>03 / 10 — Media Specifications &amp; Naming</span>
         </div>
+      </section>
 
-        <div class="slide-body">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>Bagian / Slot</th>
-                <th>Rasio &amp; Resolusi Ideal</th>
-                <th>Format &amp; Batas File</th>
-                <th>Konvensi Nama File</th>
-                <th>Panduan Komposisi Visual</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Hero &amp; Brand Logos</strong></td>
-                <td>Hero: <code>1080 × 900 px</code><br/>Logo: <code>342×440</code> &amp; <code>322×124</code></td>
-                <td><code>.webp .png .jpg</code> ≤ 5 MB<br/><code>.mp4</code> ≤ 15 MB</td>
-                <td><code>banner_hero_01.webp</code><br/><code>brand_logo_gardu.png</code><br/><code>brand_logo_gardu_bawah.png</code></td>
-                <td>Emblem ilustrasi transparan di tengah Hero &amp; wordmark oranye di Footer.</td>
-              </tr>
-              <tr>
-                <td><strong>Slide &amp; Stacked Sub-Banner</strong></td>
-                <td>16:9 Widescreen<br/><code>1080 × 608 px</code></td>
-                <td><code>.webp .jpg .png</code> ≤ 5 MB<br/><code>.mp4</code> ≤ 15 MB</td>
-                <td><code>banner_promo_01/02.webp</code><br/><code>banner_event_01/02.webp</code></td>
-                <td>Carousel utama + Stacked Sub-Banner tepat di bawahnya (ID berakhiran <code>-SUB</code>).</td>
-              </tr>
-              <tr>
-                <td><strong>Category Cover (2×2)</strong></td>
-                <td>1:1 Square<br/><code>344 × 344 px</code></td>
-                <td><code>.webp .jpg .png</code> ≤ 5 MB</td>
-                <td><code>cat_cover_coffee/drinks/food/festive.webp</code></td>
-                <td>Close-up moody agar judul serif putih kapital di tengah kontras sempurna.</td>
-              </tr>
-              <tr>
-                <td><strong>Menu Card Studio Photo</strong></td>
-                <td>Wide Card (~2.18:1)<br/><code>677 × 311 px</code></td>
-                <td><strong><code>.webp</code> / <code>.png</code></strong><br/>≤ 5 MB</td>
-                <td><code>menu_coffee_iced-americano.webp</code><br/><code>menu_festive_cheese-cake.webp</code></td>
-                <td><strong>Full-card dark charcoal studio photo:</strong> produk di paruh kiri, ruang gelap kosong di kanan untuk teks &amp; harga (41 item aktif).</td>
-              </tr>
-              <tr>
-                <td><strong>Facilities Strip</strong></td>
-                <td>Wide Strip (~5.76:1)<br/><code>697 × 121 px</code></td>
-                <td><code>.webp .jpg .png</code> ≤ 5 MB</td>
-                <td><code>fac_outdoor_seating.webp</code> s/d <code>fac_mushola.webp</code></td>
-                <td>Objek utama di sisi kanan; sisi kiri diberi gradasi gelap untuk judul fasilitas.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
-        <span>03 / 10 — Media Specifications &amp; Naming</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 04 -->
-    <section class="slide">
-      <div>
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">Step-by-Step Upload SOP</div>
-            <h2 class="slide-title">3 Tata Cara Mengupload Gambar &amp; Video</h2>
-            <p class="slide-desc">Pilih jalur upload sesuai kebutuhan: update harian oleh staf kafe, upload puluhan foto produk oleh developer, atau seeding awal.</p>
-          </div>
-          <div class="slide-num">04</div>
-        </div>
-
-        <div class="slide-body">
-          <div class="grid-3">
-            <div class="card">
-              <span class="pill">Jalur 1 • Admin Harian</span>
-              <h3>Inline Upload (Ala Edit Post IG)</h3>
-              <ol>
-                <li>Buka URL rahasia <code>/manage</code> lalu login dengan akun <strong>Admin</strong>.</li>
-                <li>Arahkan ke blok/kartu menu yang ingin diubah, klik ikon <strong>Pensil</strong> di pojok kanan atas.</li>
-                <li>Pada modal edit, tekan tombol <strong>Ganti Media</strong> di sudut kanan bawah kotak pratinjau.</li>
-                <li>Pilih file dari HP/laptop. Sistem memvalidasi format &amp; ukuran otomatis, lalu menampilkan pratinjau langsung.</li>
-                <li>Klik <strong>Simpan</strong> — gambar tayang detik itu juga &amp; tersinkron ke Sheet!</li>
-              </ol>
+      <!-- SLIDE 04 -->
+      <section class="slide">
+        <div>
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">Step-by-Step Upload SOP</div>
+              <h2 class="slide-title">
+                3 Tata Cara Mengupload Gambar &amp; Video
+              </h2>
+              <p class="slide-desc">
+                Pilih jalur upload sesuai kebutuhan: update harian oleh staf
+                kafe, upload puluhan foto produk oleh developer, atau seeding
+                awal.
+              </p>
             </div>
-
-            <div class="card">
-              <span class="pill">Jalur 2 • Developer Massal</span>
-              <h3>Bulk Drag &amp; Drop + Audit</h3>
-              <ol>
-                <li>Siapkan seluruh foto produk di laptop dengan nama persis sama seperti kolom <code>asset_filename</code> di Google Sheet.</li>
-                <li>Login sebagai <strong>Developer</strong> &rarr; klik <strong>Dev Studio</strong> (<code>/dev</code>) &rarr; buka <strong>Tab 3: Asset Manager &amp; Audit</strong>.</li>
-                <li>Biarkan opsi folder pada <em>Root Bucket (Exact Sheet Filename)</em>, lalu <strong>Drag &amp; Drop</strong> puluhan file sekaligus.</li>
-                <li>Lihat tabel <strong>Missing Assets</strong> di bawahnya: jika masih ada file yang terlewat, klik <strong>Upload Exact File</strong> tepat di baris tersebut.</li>
-              </ol>
-            </div>
-
-            <div class="card">
-              <span class="pill">Jalur 3 • Setup Proyek</span>
-              <h3>CLI Seed Script Otomatis</h3>
-              <ol>
-                <li>Digunakan saat pertama kali menyalakan proyek atau kloning ke Supabase baru.</li>
-                <li>Taruh aset starter <code>.webp</code> di folder <code>public/assets/</code>.</li>
-                <li>Jalankan perintah terminal:<br/><code>npm.cmd run seed</code></li>
-                <li>Skrip <code>scripts/seed-supabase.ts</code> otomatis mengunggah seluruh gambar ke bucket <code>brand-assets</code> sekaligus mengisi 6 tabel database.</li>
-              </ol>
-            </div>
+            <div class="slide-num">04</div>
           </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
-        <span>04 / 10 — Media Upload Workflows</span>
-      </div>
-    </section>
 
-    <!-- SLIDE 05 -->
-    <section class="slide">
-      <div>
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">Storefront Editing Map</div>
-            <h2 class="slide-title">Bagian-Bagian Halaman Home (<code>/</code>) &amp; Cara Mengubahnya</h2>
-            <p class="slide-desc">Panduan lengkap lokasi perubahan konten harian (Admin) vs struktur &amp; koordinat (Developer) pada halaman utama.</p>
-          </div>
-          <div class="slide-num">05</div>
-        </div>
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card">
+                <span class="pill">Jalur 1 • Admin Harian</span>
+                <h3>Inline Upload (Ala Edit Post IG)</h3>
+                <ol>
+                  <li>
+                    Buka URL rahasia <code>/manage</code> lalu login dengan akun
+                    <strong>Admin</strong>.
+                  </li>
+                  <li>
+                    Arahkan ke blok/kartu menu yang ingin diubah, klik ikon
+                    <strong>Pensil</strong> di pojok kanan atas.
+                  </li>
+                  <li>
+                    Pada modal edit, tekan tombol
+                    <strong>Ganti Media</strong> di sudut kanan bawah kotak
+                    pratinjau.
+                  </li>
+                  <li>
+                    Pilih file dari HP/laptop. Sistem memvalidasi format &amp;
+                    ukuran otomatis, lalu menampilkan pratinjau langsung.
+                  </li>
+                  <li>
+                    Klik <strong>Simpan</strong> — gambar tayang detik itu juga
+                    &amp; tersinkron ke Sheet!
+                  </li>
+                </ol>
+              </div>
 
-        <div class="slide-body">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>Seksi di Home (<code>/</code>)</th>
-                <th>Cara Ubah Konten Harian (Admin WYSIWYG)</th>
-                <th>Cara Ubah Struktur / Kode (Developer)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. Hero Section</strong></td>
-                <td>Klik <strong>Pensil</strong> pojok kanan atas Hero &rarr; ganti foto/video utama, <em>Tagline</em>, dan <em>Narasi Cerita Brand</em>.</td>
-                <td>Ilustrasi vektor emblem Gardu berada di <code>src/components/shared/GarduLogoEmblem.tsx</code>; slot hero di <code>02_Home_Banners</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>2. Promo Carousel (Atas)</strong></td>
-                <td>Geser ke slide target &rarr; klik <strong>Pensil</strong> pojok kanan atas &rarr; ubah gambar/video MP4, judul, subjudul, &amp; CTA link.</td>
-                <td>Tambah/hapus/urutkan slide baru di <code>/dev</code> &rarr; <strong>Tab 2 (Banners: slot <code>promo</code>)</strong> atau Sheet <code>02_Home_Banners</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>3. Menu Preview 2×2</strong></td>
-                <td>Klik <strong>Pensil</strong> di tiap kotak kategori (<code>COFFEE</code>, <code>DRINKS</code>, <code>FOOD</code>, <code>FESTIVE</code>) &rarr; ganti cover &amp; nama kategori.</td>
-                <td>Tambah/urutkan kategori di <code>/dev</code> &rarr; <strong>Tab 2 (Categories)</strong>; teks rel kiri diatur di <code>MenuPreviewSection.tsx</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>4. Facilities Stack</strong></td>
-                <td>Klik <strong>Pensil</strong> di tiap kartu fasilitas &rarr; ubah foto latar, nama fasilitas, dan deskripsi singkat.</td>
-                <td>Tambah/hapus/reorder fasilitas (mis. tambah Mushola/VIP) di <code>/dev</code> &rarr; <strong>Tab 2 (Facilities)</strong>.</td>
-              </tr>
-              <tr>
-                <td><strong>5. Event Carousel (Bawah)</strong></td>
-                <td>Geser ke slide event &rarr; klik <strong>Pensil</strong> pojok kanan atas &rarr; ubah foto/video dokumentasi &amp; caption acara.</td>
-                <td>Tambah/hapus/urutkan slide di <code>/dev</code> &rarr; <strong>Tab 2 (Banners: slot <code>event</code>)</strong>.</td>
-              </tr>
-              <tr>
-                <td><strong>6. Editorial Footer</strong></td>
-                <td>Klik <strong>Pensil</strong> pojok kanan atas Footer &rarr; ubah <em>Brewing Hours</em>, Alamat Lengkap, Nomor WA, URL IG &amp; TikTok.</td>
-                <td>Titik koordinat GPS (<code>maps_lat</code>, <code>maps_lng</code>, <code>maps_place_id</code>) diatur di <code>/dev</code> &rarr; <strong>Tab 4</strong>.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
-        <span>05 / 10 — Home Page Editing Map</span>
-      </div>
-    </section>
+              <div class="card">
+                <span class="pill">Jalur 2 • Developer Massal</span>
+                <h3>Bulk Drag &amp; Drop + Audit</h3>
+                <ol>
+                  <li>
+                    Siapkan seluruh foto produk di laptop dengan nama persis
+                    sama seperti kolom <code>asset_filename</code> di Google
+                    Sheet.
+                  </li>
+                  <li>
+                    Login sebagai <strong>Developer</strong> &rarr; klik
+                    <strong>Dev Studio</strong> (<code>/dev</code>) &rarr; buka
+                    <strong>Tab 3: Asset Manager &amp; Audit</strong>.
+                  </li>
+                  <li>
+                    Biarkan opsi folder pada
+                    <em>Root Bucket (Exact Sheet Filename)</em>, lalu
+                    <strong>Drag &amp; Drop</strong> puluhan file sekaligus.
+                  </li>
+                  <li>
+                    Lihat tabel <strong>Missing Assets</strong> di bawahnya:
+                    jika masih ada file yang terlewat, klik
+                    <strong>Upload Exact File</strong> tepat di baris tersebut.
+                  </li>
+                </ol>
+              </div>
 
-    <!-- SLIDE 06 -->
-    <section class="slide">
-      <div>
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">QR-Menu &amp; White-Label Theme</div>
-            <h2 class="slide-title">Bagian Halaman Menu (<code>/menu</code>) &amp; Kustomisasi Tema Brand</h2>
-            <p class="slide-desc">Cara mengelola katalog produk harian, status habis (Sold Out), pil filter cepat, hingga mengganti warna brand.</p>
-          </div>
-          <div class="slide-num">06</div>
-        </div>
-
-        <div class="slide-body">
-          <div class="grid-2">
-            <div class="card">
-              <span class="pill">Katalog /menu</span>
-              <h3>Mengelola Kartu Menu &amp; Quick Filter</h3>
-              <ul>
-                <li><strong>Edit Produk &amp; Harga Promo:</strong> Klik ikon <strong>Pensil</strong> di pojok kanan atas kartu menu. Isi <em>Harga Diskon</em> lebih kecil dari <em>Harga Normal</em> untuk memunculkan harga coret otomatis; kosongkan untuk kembali normal.</li>
-                <li><strong>Toggle Sold Out Harian:</strong> Matikan tombol <em>Tersedia Hari Ini</em> saat stok habis. Di layar pelanggan kartu tampak redup halus berlabel <em>Habis / Sold Out</em>; di layar Admin kartu tetap diberi bingkai putus-putus agar mudah diaktifkan kembali besok pagi.</li>
-                <li><strong>Sticky Top Bar Pills:</strong> Pil kategori muncul otomatis dari kategori aktif. Pil tag cepat (seperti <code>Sweet</code>, <code>Mocktail</code>) diatur di <code>/dev</code> &rarr; <strong>Tab 2 (Master Tags)</strong> lewat toggle <em>In Quick Bar</em>.</li>
-              </ul>
-            </div>
-
-            <div class="card">
-              <span class="pill">White-Label Engine</span>
-              <h3>Mengubah Warna Brand &amp; Rute GPS Maps</h3>
-              <ul>
-                <li><strong>Ubah Warna dalam 30 Detik:</strong> Masuk ke <code>/dev</code> &rarr; <strong>Tab 4 (Brand Theme &amp; Maps)</strong>. Pilih warna visual untuk:
-                  <br/>• <code>--brand-primary</code> (Latar hijau pinus <code>#133A34</code>)
-                  <br/>• <code>--brand-accent</code> (Oranye rel vertikal &amp; CTA <code>#D9531E</code>)
-                  <br/>• <code>--surface-dark</code> (Kartu charcoal <code>#232323</code>)
-                </li>
-                <li><strong>Smart Maps Directions:</strong> Masukkan <code>Latitude</code>, <code>Longitude</code>, dan <code>Google Place ID</code> di Tab 4 lalu klik <strong>Test Directions Link</strong>. Saat pengunjung mengklik <em>Open in Maps</em> di HP, aplikasi Google Maps langsung membuka rute navigasi dari GPS mereka ke kedai.</li>
-              </ul>
+              <div class="card">
+                <span class="pill">Jalur 3 • Setup Proyek</span>
+                <h3>CLI Seed Script Otomatis</h3>
+                <ol>
+                  <li>
+                    Digunakan saat pertama kali menyalakan proyek atau kloning
+                    ke Supabase baru.
+                  </li>
+                  <li>
+                    Taruh aset starter <code>.webp</code> di folder
+                    <code>public/assets/</code>.
+                  </li>
+                  <li>
+                    Jalankan perintah terminal:<br /><code
+                      >npm.cmd run seed</code
+                    >
+                  </li>
+                  <li>
+                    Skrip <code>scripts/seed-supabase.ts</code> otomatis
+                    mengunggah seluruh gambar ke bucket
+                    <code>brand-assets</code> sekaligus mengisi 6 tabel
+                    database.
+                  </li>
+                </ol>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
-        <span>06 / 10 — QR Menu &amp; White-Label Theming</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 07 -->
-    <section class="slide">
-      <div>
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">Google Sheets Automation Engine</div>
-            <h2 class="slide-title">Alur &amp; Aturan Emas Two-Way Google Sheets Sync</h2>
-            <p class="slide-desc">Menghubungkan kemudahan olah data massal di Google Spreadsheet dengan kecepatan real-time database Supabase PostgreSQL.</p>
-          </div>
-          <div class="slide-num">07</div>
+        <div class="slide-footer">
+          <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
+          <span>04 / 10 — Media Upload Workflows</span>
         </div>
+      </section>
 
-        <div class="slide-body">
-          <div class="grid-2">
-            <div class="card">
-              <span class="pill">Pull: Sheet &rarr; Website</span>
-              <h3>Kapan &amp; Cara Melakukan Pull Sync</h3>
-              <ol>
-                <li>Gunakan saat <strong>onboarding ratusan menu awal</strong> atau <strong>update harga musiman massal</strong> di Google Sheet.</li>
-                <li>Pastikan nama ke-6 tab tidak diubah: <code>01_Brand_Config</code>, <code>02_Home_Banners</code>, <code>03_Menu_Categories</code>, <code>04_Menu_Items</code>, <code>05_Tags_Master</code>, <code>06_Facilities</code>.</li>
-                <li>Di <code>/dev</code> Tab 1, selalu klik <strong>Preview Pull (Dry Run)</strong> terlebih dahulu untuk memeriksa ringkasan <code>+Insert</code> / <code>~Update</code> dan memastikan tidak ada error <code>category_id</code> yatim.</li>
-                <li>Setelah 0 error, klik <strong>Apply Pull from Sheet</strong>.</li>
-              </ol>
+      <!-- SLIDE 05 -->
+      <section class="slide">
+        <div>
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">Storefront Editing Map</div>
+              <h2 class="slide-title">
+                Bagian-Bagian Halaman Home (<code>/</code>) &amp; Cara
+                Mengubahnya
+              </h2>
+              <p class="slide-desc">
+                Panduan lengkap lokasi perubahan konten harian (Admin) vs
+                struktur &amp; koordinat (Developer) pada halaman utama.
+              </p>
             </div>
+            <div class="slide-num">05</div>
+          </div>
 
-            <div class="card">
-              <span class="pill">Push: Website &rarr; Sheet</span>
-              <h3>Cara Kerja Silent Auto-Push</h3>
-              <ol>
-                <li>Setiap kali Admin mengedit konten lewat website atau Developer menambah struktur di Tab 2, trigger Postgres <code>enqueue_sheet_sync()</code> mencatat log berstatus <code>pending</code> di <code>sheet_sync_queue</code>.</li>
-                <li>Server langsung memanggil <code>triggerSilentSheetSync()</code> di belakang layar untuk menimpa/menambah/menghapus baris yang cocok berdasarkan Primary Key di Google Sheet.</li>
-                <li><strong>Anti-Crash Design:</strong> Jika Google API sedang lambat/offline, simpanan Admin di website <strong>tetap 100% berhasil</strong> tanpa pesan error teknis, dan Developer cukup menekan <strong>Retry Failed</strong> di <code>/dev</code> Tab 1.</li>
-              </ol>
+          <div class="slide-body">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Seksi di Home (<code>/</code>)</th>
+                  <th>Cara Ubah Konten Harian (Admin WYSIWYG)</th>
+                  <th>Cara Ubah Struktur / Kode (Developer)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Hero Section</strong></td>
+                  <td>
+                    Klik <strong>Pensil</strong> pojok kanan atas Hero &rarr;
+                    ganti foto/video utama, <em>Tagline</em>, dan
+                    <em>Narasi Cerita Brand</em>.
+                  </td>
+                  <td>
+                    Ilustrasi vektor emblem Gardu berada di
+                    <code>src/components/shared/GarduLogoEmblem.tsx</code>; slot
+                    hero di <code>02_Home_Banners</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>2. Promo Carousel (Atas)</strong></td>
+                  <td>
+                    Geser ke slide target &rarr; klik
+                    <strong>Pensil</strong> pojok kanan atas &rarr; ubah
+                    gambar/video MP4, judul, subjudul, &amp; CTA link.
+                  </td>
+                  <td>
+                    Tambah/hapus/urutkan slide baru di <code>/dev</code> &rarr;
+                    <strong>Tab 2 (Banners: slot <code>promo</code>)</strong>
+                    atau Sheet <code>02_Home_Banners</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>3. Menu Preview 2×2</strong></td>
+                  <td>
+                    Klik <strong>Pensil</strong> di tiap kotak kategori
+                    (<code>COFFEE</code>, <code>DRINKS</code>,
+                    <code>FOOD</code>, <code>FESTIVE</code>) &rarr; ganti cover
+                    &amp; nama kategori.
+                  </td>
+                  <td>
+                    Tambah/urutkan kategori di <code>/dev</code> &rarr;
+                    <strong>Tab 2 (Categories)</strong>; teks rel kiri diatur di
+                    <code>MenuPreviewSection.tsx</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>4. Facilities Stack</strong></td>
+                  <td>
+                    Klik <strong>Pensil</strong> di tiap kartu fasilitas &rarr;
+                    ubah foto latar, nama fasilitas, dan deskripsi singkat.
+                  </td>
+                  <td>
+                    Tambah/hapus/reorder fasilitas (mis. tambah Mushola/VIP) di
+                    <code>/dev</code> &rarr;
+                    <strong>Tab 2 (Facilities)</strong>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>5. Event Carousel (Bawah)</strong></td>
+                  <td>
+                    Geser ke slide event &rarr; klik
+                    <strong>Pensil</strong> pojok kanan atas &rarr; ubah
+                    foto/video dokumentasi &amp; caption acara.
+                  </td>
+                  <td>
+                    Tambah/hapus/urutkan slide di <code>/dev</code> &rarr;
+                    <strong>Tab 2 (Banners: slot <code>event</code>)</strong>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>6. Editorial Footer</strong></td>
+                  <td>
+                    Klik <strong>Pensil</strong> pojok kanan atas Footer &rarr;
+                    ubah <em>Brewing Hours</em>, Alamat Lengkap, Nomor WA, URL
+                    IG &amp; TikTok.
+                  </td>
+                  <td>
+                    Titik koordinat GPS (<code>maps_lat</code>,
+                    <code>maps_lng</code>, <code>maps_place_id</code>) diatur di
+                    <code>/dev</code> &rarr; <strong>Tab 4</strong>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
+          <span>05 / 10 — Home Page Editing Map</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 06 -->
+      <section class="slide">
+        <div>
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">QR-Menu &amp; White-Label Theme</div>
+              <h2 class="slide-title">
+                Bagian Halaman Menu (<code>/menu</code>) &amp; Kustomisasi Tema
+                Brand
+              </h2>
+              <p class="slide-desc">
+                Cara mengelola katalog produk harian, status habis (Sold Out),
+                pil filter cepat, hingga mengganti warna brand.
+              </p>
             </div>
+            <div class="slide-num">06</div>
           </div>
 
-          <div class="callout">
-            <strong>Tips Inisialisasi Spreadsheet Kosong:</strong> Tidak perlu mengetik nama kolom manual di Google Sheet baru—cukup klik <strong>Initialize / Export DB to Sheet</strong> di <code>/dev</code> Tab 1 untuk membuat ke-6 tab beserta seluruh header dan data awal dalam 1 klik!
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
-        <span>07 / 10 — Two-Way Spreadsheet Automation</span>
-      </div>
-    </section>
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <span class="pill">Katalog /menu</span>
+                <h3>Mengelola Kartu Menu &amp; Quick Filter</h3>
+                <ul>
+                  <li>
+                    <strong>Edit Produk &amp; Harga Promo:</strong> Klik ikon
+                    <strong>Pensil</strong> di pojok kanan atas kartu menu. Isi
+                    <em>Harga Diskon</em> lebih kecil dari
+                    <em>Harga Normal</em> untuk memunculkan harga coret
+                    otomatis; kosongkan untuk kembali normal.
+                  </li>
+                  <li>
+                    <strong>Toggle Sold Out Harian:</strong> Matikan tombol
+                    <em>Tersedia Hari Ini</em> saat stok habis. Di layar
+                    pelanggan kartu tampak redup halus berlabel
+                    <em>Habis / Sold Out</em>; di layar Admin kartu tetap diberi
+                    bingkai putus-putus agar mudah diaktifkan kembali besok
+                    pagi.
+                  </li>
+                  <li>
+                    <strong>Sticky Top Bar Pills:</strong> Pil kategori muncul
+                    otomatis dari kategori aktif. Pil tag cepat (seperti
+                    <code>Sweet</code>, <code>Mocktail</code>) diatur di
+                    <code>/dev</code> &rarr;
+                    <strong>Tab 2 (Master Tags)</strong> lewat toggle
+                    <em>In Quick Bar</em>.
+                  </li>
+                </ul>
+              </div>
 
-    <!-- SLIDE 08 -->
-    <section class="slide">
-      <div>
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">Engineering Reference</div>
-            <h2 class="slide-title">Peta File Kode Sumber untuk Developer</h2>
-            <p class="slide-desc">Daftar file kunci dalam arsitektur modular Next.js ketika tim developer ingin menambah fitur atau mengaudit sistem.</p>
-          </div>
-          <div class="slide-num">08</div>
-        </div>
-
-        <div class="slide-body">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>Lokasi File di Repository</th>
-                <th>Tanggung Jawab &amp; Fungsi Utama</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>src/app/globals.css</code> &amp; <code>tailwind.config.ts</code></td>
-                <td>Definisi CSS Variables tema brand, font editorial lokal, dan utilitas teks vertikal <code>.writing-vertical-editorial</code>.</td>
-              </tr>
-              <tr>
-                <td><code>src/types/schema.ts</code></td>
-                <td>Single Source of Truth kontrak TypeScript untuk 6 tabel konten, <code>user_profiles</code>, dan <code>sheet_sync_queue</code>.</td>
-              </tr>
-              <tr>
-                <td><code>src/lib/assets.ts</code> &amp; <code>SmartAssetImage.tsx</code></td>
-                <td>Resolver URL publik bucket <code>brand-assets</code> Supabase Storage + fallback otomatis berlapis.</td>
-              </tr>
-              <tr>
-                <td><code>src/app/api/admin/content/route.ts</code></td>
-                <td>Endpoint mutasi Admin dengan <strong><code>ADMIN_FIELD_WHITELIST</code></strong> ketat (menolak perubahan struktural oleh Admin).</td>
-              </tr>
-              <tr>
-                <td><code>src/app/api/admin/upload/route.ts</code></td>
-                <td>Validasi format &amp; ukuran upload (5 MB gambar / 15 MB video MP4) dan penamaan file otomatis di Storage.</td>
-              </tr>
-              <tr>
-                <td><code>src/lib/sync/schema-mapper.ts</code></td>
-                <td>Parser &amp; serializer dua arah antara sel Google Sheets (CSV tags, TRUE/FALSE, Rupiah) dan tipe data Postgres.</td>
-              </tr>
-              <tr>
-                <td><code>src/lib/supabase/require-developer.ts</code></td>
-                <td>Server role gate yang memblokir akses ke seluruh API <code>/api/dev/*</code> dengan respons HTTP <code>404</code> bagi selain <code>developer</code>.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
-        <span>08 / 10 — Source Code Architecture Map</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 09 -->
-    <section class="slide">
-      <div>
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">Maintenance &amp; Operational Compliments</div>
-            <h2 class="slide-title">Komplimen Penting: Maintenance, Keamanan &amp; Performa</h2>
-            <p class="slide-desc">Standar pemeliharaan berkala agar website selalu responsif saat jam sibuk kedai, hemat kuota penyimpanan, dan aman.</p>
-          </div>
-          <div class="slide-num">09</div>
-        </div>
-
-        <div class="slide-body">
-          <div class="grid-2">
-            <div class="card">
-              <span class="pill">Security &amp; Credentials</span>
-              <h3>1. Keamanan Kunci Rahasia &amp; Hak Akses</h3>
-              <ul>
-                <li><strong>6 Variabel Wajib Production (Vercel / Hosting):</strong><br/>
-                  <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, <code>GOOGLE_SHEET_ID</code>, <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code>, <code>GOOGLE_PRIVATE_KEY</code>.
-                </li>
-                <li><strong>Pantangan Keras:</strong> Jangan pernah menaruh prefix <code>NEXT_PUBLIC_</code> pada Service Role Key atau Google Private Key!</li>
-                <li>Jangan membagikan Google Sheet ke publik ("Anyone with link can edit"); cukup bagikan khusus ke email <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code> sebagai <strong>Editor</strong>.</li>
-              </ul>
-            </div>
-
-            <div class="card">
-              <span class="pill">Performance &amp; Hygiene</span>
-              <h3>2. Optimasi Aset &amp; Pembersihan Berkala</h3>
-              <ul>
-                <li><strong>Target Berat Gambar:</strong> Kompres foto produk cutout ke <code>.webp</code> ukuran <strong>100–300 KB</strong> (meski batas sistem 5 MB) agar pelanggan yang scan QR meja dengan sinyal 4G lemah tetap membuka menu &lt; 1.2 detik.</li>
-                <li><strong>Video Banner Hemat Kuota:</strong> Ekspor <code>.mp4</code> (H.264) tanpa jalur audio (mute), durasi 5–10 detik, ukuran ideal <strong>2–6 MB</strong>.</li>
-                <li><strong>Pembersihan Antrean Tiap 3 Bulan:</strong> Jalankan di Supabase SQL Editor:<br/>
-                  <code>DELETE FROM public.sheet_sync_queue WHERE status = 'synced' AND synced_at &lt; now() - interval '90 days';</code>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="callout">
-            <strong>Disiplin Development di Windows / Folder OneDrive:</strong> Jangan menjalankan <code>npm run build</code> saat <code>npm run dev</code> masih menyala di terminal lain agar cache folder <code>.next</code> tidak bentrok. Selalu tekan <code>Ctrl + C</code> sebelum menjalankan build.
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
-        <span>09 / 10 — Maintenance, Security &amp; Performance</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 10 -->
-    <section class="slide">
-      <div>
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">Troubleshooting &amp; Agency Scaling</div>
-            <h2 class="slide-title">Troubleshooting Cepat &amp; Checklist Klien F&amp;B Baru</h2>
-            <p class="slide-desc">Pegangan praktis mengatasi kendala teknis dalam hitungan menit dan SOP menggandakan template untuk klien berikutnya.</p>
-          </div>
-          <div class="slide-num">10</div>
-        </div>
-
-        <div class="slide-body">
-          <div class="grid-2">
-            <div class="card">
-              <span class="pill">Quick Diagnostics</span>
-              <h3>5 Kendala Umum &amp; Solusi Instan</h3>
-              <ul>
-                <li><strong>Error Postgres <code>42501 permission denied</code>:</strong> Buka Supabase SQL Editor, jalankan seluruh isi file <code>supabase/fix-permissions.sql</code>.</li>
-                <li><strong>Queue Status <code>failed: caller does not have permission</code>:</strong> Buka Google Sheet &rarr; klik <strong>Share</strong> &rarr; tambahkan email Service Account sebagai <strong>Editor</strong>.</li>
-                <li><strong>Foto produk baru tidak tampil seusai Pull Sheet:</strong> Buka <code>/dev</code> &rarr; Tab 3 (Asset Audit) &rarr; klik <strong>Upload Exact File</strong> pada baris <em>Missing Assets</em>.</li>
-                <li><strong>Login berhasil tapi ditolak masuk di <code>/manage</code>:</strong> Tambahkan baris user tersebut di tabel <code>public.user_profiles</code> dengan <code>role = 'admin'</code> atau <code>'developer'</code>.</li>
-                <li><strong>Tampilan lokal tiba-tiba tanpa CSS:</strong> Hentikan server, hapus folder <code>.next</code>, jalankan <code>npm.cmd run dev</code>, lalu <code>Ctrl + Shift + R</code>.</li>
-              </ul>
-            </div>
-
-            <div class="card">
-              <span class="pill">White-Label Playbook</span>
-              <h3>6 Langkah Onboarding Klien F&amp;B Baru</h3>
-              <ol>
-                <li>Buat project Supabase baru &rarr; jalankan SQL skema utama + <code>supabase/fix-permissions.sql</code> &rarr; buat bucket publik <code>brand-assets</code>.</li>
-                <li>Duplikasi Master Google Spreadsheet &rarr; Share ke email Service Account sebagai Editor.</li>
-                <li>Pasang ke-6 Environment Variables di Vercel / server produksi.</li>
-                <li>Daftarkan akun Owner Kafe (<code>role = 'admin'</code>) &amp; akun Agency (<code>role = 'developer'</code>) di Supabase Auth + <code>user_profiles</code>.</li>
-                <li>Login di <code>/manage</code> &rarr; buka <code>/dev</code> &rarr; jalankan <strong>Preview Pull (Dry Run)</strong> lalu <strong>Apply Pull</strong>.</li>
-                <li>Drag-and-drop seluruh foto menu klien di <strong>Tab 3</strong> &amp; sesuaikan warna Hex + titik GPS Maps di <strong>Tab 4</strong>. Website klien siap rilis!</li>
-              </ol>
+              <div class="card">
+                <span class="pill">White-Label Engine</span>
+                <h3>Mengubah Warna Brand &amp; Rute GPS Maps</h3>
+                <ul>
+                  <li>
+                    <strong>Ubah Warna dalam 30 Detik:</strong> Masuk ke
+                    <code>/dev</code> &rarr;
+                    <strong>Tab 4 (Brand Theme &amp; Maps)</strong>. Pilih warna
+                    visual untuk: <br />• <code>--brand-primary</code> (Latar
+                    hijau pinus <code>#133A34</code>) <br />•
+                    <code>--brand-accent</code> (Oranye rel vertikal &amp; CTA
+                    <code>#D9531E</code>) <br />•
+                    <code>--surface-dark</code> (Kartu charcoal
+                    <code>#232323</code>)
+                  </li>
+                  <li>
+                    <strong>Smart Maps Directions:</strong> Masukkan
+                    <code>Latitude</code>, <code>Longitude</code>, dan
+                    <code>Google Place ID</code> di Tab 4 lalu klik
+                    <strong>Test Directions Link</strong>. Saat pengunjung
+                    mengklik <em>Open in Maps</em> di HP, aplikasi Google Maps
+                    langsung membuka rute navigasi dari GPS mereka ke kedai.
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
-        <span>10 / 10 — Troubleshooting &amp; White-Label Launch Playbook</span>
-      </div>
-    </section>
-  </main>
+        <div class="slide-footer">
+          <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
+          <span>06 / 10 — QR Menu &amp; White-Label Theming</span>
+        </div>
+      </section>
 
-  <script>
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    let idx = 0;
-    let showAll = false;
+      <!-- SLIDE 07 -->
+      <section class="slide">
+        <div>
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">Google Sheets Automation Engine</div>
+              <h2 class="slide-title">
+                Alur &amp; Aturan Emas Two-Way Google Sheets Sync
+              </h2>
+              <p class="slide-desc">
+                Menghubungkan kemudahan olah data massal di Google Spreadsheet
+                dengan kecepatan real-time database Supabase PostgreSQL.
+              </p>
+            </div>
+            <div class="slide-num">07</div>
+          </div>
 
-    function syncUi() {
-      const counter = document.getElementById("counterLabel");
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      const allBtn = document.getElementById("allBtn");
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <span class="pill">Pull: Sheet &rarr; Website</span>
+                <h3>Kapan &amp; Cara Melakukan Pull Sync</h3>
+                <ol>
+                  <li>
+                    Gunakan saat
+                    <strong>onboarding ratusan menu awal</strong> atau
+                    <strong>update harga musiman massal</strong> di Google
+                    Sheet.
+                  </li>
+                  <li>
+                    Pastikan nama ke-6 tab tidak diubah:
+                    <code>01_Brand_Config</code>, <code>02_Home_Banners</code>,
+                    <code>03_Menu_Categories</code>, <code>04_Menu_Items</code>,
+                    <code>05_Tags_Master</code>, <code>06_Facilities</code>.
+                  </li>
+                  <li>
+                    Di <code>/dev</code> Tab 1, selalu klik
+                    <strong>Preview Pull (Dry Run)</strong> terlebih dahulu
+                    untuk memeriksa ringkasan <code>+Insert</code> /
+                    <code>~Update</code> dan memastikan tidak ada error
+                    <code>category_id</code> yatim.
+                  </li>
+                  <li>
+                    Setelah 0 error, klik
+                    <strong>Apply Pull from Sheet</strong>.
+                  </li>
+                </ol>
+              </div>
 
-      if (showAll) {
-        document.body.classList.add("all-slides-mode");
-        counter.textContent = `Menampilkan Semua (${slides.length} Slide) • Siap Cetak PDF`;
-        allBtn.textContent = "Mode Per Slide";
-        prevBtn.disabled = true;
-        nextBtn.disabled = true;
-      } else {
-        document.body.classList.remove("all-slides-mode");
-        slides.forEach((el, i) => el.classList.toggle("active", i === idx));
-        const num = String(idx + 1).padStart(2, "0");
-        counter.textContent = `Slide ${num} / ${slides.length} • Gunakan tombol ← / → di keyboard`;
-        allBtn.textContent = "Tampilkan Semua";
-        prevBtn.disabled = idx === 0;
-        nextBtn.disabled = idx === slides.length - 1;
+              <div class="card">
+                <span class="pill">Push: Website &rarr; Sheet</span>
+                <h3>Cara Kerja Silent Auto-Push</h3>
+                <ol>
+                  <li>
+                    Setiap kali Admin mengedit konten lewat website atau
+                    Developer menambah struktur di Tab 2, trigger Postgres
+                    <code>enqueue_sheet_sync()</code> mencatat log berstatus
+                    <code>pending</code> di <code>sheet_sync_queue</code>.
+                  </li>
+                  <li>
+                    Server langsung memanggil
+                    <code>triggerSilentSheetSync()</code> di belakang layar
+                    untuk menimpa/menambah/menghapus baris yang cocok
+                    berdasarkan Primary Key di Google Sheet.
+                  </li>
+                  <li>
+                    <strong>Anti-Crash Design:</strong> Jika Google API sedang
+                    lambat/offline, simpanan Admin di website
+                    <strong>tetap 100% berhasil</strong> tanpa pesan error
+                    teknis, dan Developer cukup menekan
+                    <strong>Retry Failed</strong> di <code>/dev</code> Tab 1.
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>Tips Inisialisasi Spreadsheet Kosong:</strong> Tidak perlu
+              mengetik nama kolom manual di Google Sheet baru—cukup klik
+              <strong>Initialize / Export DB to Sheet</strong> di
+              <code>/dev</code> Tab 1 untuk membuat ke-6 tab beserta seluruh
+              header dan data awal dalam 1 klik!
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
+          <span>07 / 10 — Two-Way Spreadsheet Automation</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 08 -->
+      <section class="slide">
+        <div>
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">Engineering Reference</div>
+              <h2 class="slide-title">Peta File Kode Sumber untuk Developer</h2>
+              <p class="slide-desc">
+                Daftar file kunci dalam arsitektur modular Next.js ketika tim
+                developer ingin menambah fitur atau mengaudit sistem.
+              </p>
+            </div>
+            <div class="slide-num">08</div>
+          </div>
+
+          <div class="slide-body">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Lokasi File di Repository</th>
+                  <th>Tanggung Jawab &amp; Fungsi Utama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <code>src/app/globals.css</code> &amp;
+                    <code>tailwind.config.ts</code>
+                  </td>
+                  <td>
+                    Definisi CSS Variables tema brand, font editorial lokal, dan
+                    utilitas teks vertikal
+                    <code>.writing-vertical-editorial</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>src/types/schema.ts</code></td>
+                  <td>
+                    Single Source of Truth kontrak TypeScript untuk 6 tabel
+                    konten, <code>user_profiles</code>, dan
+                    <code>sheet_sync_queue</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>src/lib/assets.ts</code> &amp;
+                    <code>SmartAssetImage.tsx</code>
+                  </td>
+                  <td>
+                    Resolver URL publik bucket
+                    <code>brand-assets</code> Supabase Storage + fallback
+                    otomatis berlapis.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>src/app/api/admin/content/route.ts</code></td>
+                  <td>
+                    Endpoint mutasi Admin dengan
+                    <strong><code>ADMIN_FIELD_WHITELIST</code></strong> ketat
+                    (menolak perubahan struktural oleh Admin).
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>src/app/api/admin/upload/route.ts</code></td>
+                  <td>
+                    Validasi format &amp; ukuran upload (5 MB gambar / 15 MB
+                    video MP4) dan penamaan file otomatis di Storage.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>src/lib/sync/schema-mapper.ts</code></td>
+                  <td>
+                    Parser &amp; serializer dua arah antara sel Google Sheets
+                    (CSV tags, TRUE/FALSE, Rupiah) dan tipe data Postgres.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>src/lib/supabase/require-developer.ts</code></td>
+                  <td>
+                    Server role gate yang memblokir akses ke seluruh API
+                    <code>/api/dev/*</code> dengan respons HTTP
+                    <code>404</code> bagi selain <code>developer</code>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
+          <span>08 / 10 — Source Code Architecture Map</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 09 -->
+      <section class="slide">
+        <div>
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">
+                Maintenance &amp; Operational Compliments
+              </div>
+              <h2 class="slide-title">
+                Komplimen Penting: Maintenance, Keamanan &amp; Performa
+              </h2>
+              <p class="slide-desc">
+                Standar pemeliharaan berkala agar website selalu responsif saat
+                jam sibuk kedai, hemat kuota penyimpanan, dan aman.
+              </p>
+            </div>
+            <div class="slide-num">09</div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <span class="pill">Security &amp; Credentials</span>
+                <h3>1. Keamanan Kunci Rahasia &amp; Hak Akses</h3>
+                <ul>
+                  <li>
+                    <strong
+                      >6 Variabel Wajib Production (Vercel / Hosting):</strong
+                    ><br />
+                    <code>NEXT_PUBLIC_SUPABASE_URL</code>,
+                    <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>,
+                    <code>SUPABASE_SERVICE_ROLE_KEY</code>,
+                    <code>GOOGLE_SHEET_ID</code>,
+                    <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code>,
+                    <code>GOOGLE_PRIVATE_KEY</code>.
+                  </li>
+                  <li>
+                    <strong>Pantangan Keras:</strong> Jangan pernah menaruh
+                    prefix <code>NEXT_PUBLIC_</code> pada Service Role Key atau
+                    Google Private Key!
+                  </li>
+                  <li>
+                    Jangan membagikan Google Sheet ke publik ("Anyone with link
+                    can edit"); cukup bagikan khusus ke email
+                    <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code> sebagai
+                    <strong>Editor</strong>.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <span class="pill">Performance &amp; Hygiene</span>
+                <h3>2. Optimasi Aset &amp; Pembersihan Berkala</h3>
+                <ul>
+                  <li>
+                    <strong>Target Berat Gambar:</strong> Kompres foto produk
+                    cutout ke <code>.webp</code> ukuran
+                    <strong>100–300 KB</strong> (meski batas sistem 5 MB) agar
+                    pelanggan yang scan QR meja dengan sinyal 4G lemah tetap
+                    membuka menu &lt; 1.2 detik.
+                  </li>
+                  <li>
+                    <strong>Video Banner Hemat Kuota:</strong> Ekspor
+                    <code>.mp4</code> (H.264) tanpa jalur audio (mute), durasi
+                    5–10 detik, ukuran ideal <strong>2–6 MB</strong>.
+                  </li>
+                  <li>
+                    <strong>Pembersihan Antrean Tiap 3 Bulan:</strong> Jalankan
+                    di Supabase SQL Editor:<br />
+                    <code
+                      >DELETE FROM public.sheet_sync_queue WHERE status =
+                      'synced' AND synced_at &lt; now() - interval '90
+                      days';</code
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong
+                >Disiplin Development di Windows / Folder OneDrive:</strong
+              >
+              Jangan menjalankan <code>npm run build</code> saat
+              <code>npm run dev</code> masih menyala di terminal lain agar cache
+              folder <code>.next</code> tidak bentrok. Selalu tekan
+              <code>Ctrl + C</code> sebelum menjalankan build.
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
+          <span>09 / 10 — Maintenance, Security &amp; Performance</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 10 -->
+      <section class="slide">
+        <div>
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">
+                Troubleshooting &amp; Agency Scaling
+              </div>
+              <h2 class="slide-title">
+                Troubleshooting Cepat &amp; Checklist Klien F&amp;B Baru
+              </h2>
+              <p class="slide-desc">
+                Pegangan praktis mengatasi kendala teknis dalam hitungan menit
+                dan SOP menggandakan template untuk klien berikutnya.
+              </p>
+            </div>
+            <div class="slide-num">10</div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card">
+                <span class="pill">Quick Diagnostics</span>
+                <h3>5 Kendala Umum &amp; Solusi Instan</h3>
+                <ul>
+                  <li>
+                    <strong
+                      >Error Postgres
+                      <code>42501 permission denied</code>:</strong
+                    >
+                    Buka Supabase SQL Editor, jalankan seluruh isi file
+                    <code>supabase/fix-permissions.sql</code>.
+                  </li>
+                  <li>
+                    <strong
+                      >Queue Status
+                      <code>failed: caller does not have permission</code
+                      >:</strong
+                    >
+                    Buka Google Sheet &rarr; klik <strong>Share</strong> &rarr;
+                    tambahkan email Service Account sebagai
+                    <strong>Editor</strong>.
+                  </li>
+                  <li>
+                    <strong
+                      >Foto produk baru tidak tampil seusai Pull Sheet:</strong
+                    >
+                    Buka <code>/dev</code> &rarr; Tab 3 (Asset Audit) &rarr;
+                    klik <strong>Upload Exact File</strong> pada baris
+                    <em>Missing Assets</em>.
+                  </li>
+                  <li>
+                    <strong
+                      >Login berhasil tapi ditolak masuk di
+                      <code>/manage</code>:</strong
+                    >
+                    Tambahkan baris user tersebut di tabel
+                    <code>public.user_profiles</code> dengan
+                    <code>role = 'admin'</code> atau <code>'developer'</code>.
+                  </li>
+                  <li>
+                    <strong>Tampilan lokal tiba-tiba tanpa CSS:</strong>
+                    Hentikan server, hapus folder <code>.next</code>, jalankan
+                    <code>npm.cmd run dev</code>, lalu
+                    <code>Ctrl + Shift + R</code>.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <span class="pill">White-Label Playbook</span>
+                <h3>6 Langkah Onboarding Klien F&amp;B Baru</h3>
+                <ol>
+                  <li>
+                    Buat project Supabase baru &rarr; jalankan SQL skema utama +
+                    <code>supabase/fix-permissions.sql</code> &rarr; buat bucket
+                    publik <code>brand-assets</code>.
+                  </li>
+                  <li>
+                    Duplikasi Master Google Spreadsheet &rarr; Share ke email
+                    Service Account sebagai Editor.
+                  </li>
+                  <li>
+                    Pasang ke-6 Environment Variables di Vercel / server
+                    produksi.
+                  </li>
+                  <li>
+                    Daftarkan akun Owner Kafe (<code>role = 'admin'</code>)
+                    &amp; akun Agency (<code>role = 'developer'</code>) di
+                    Supabase Auth + <code>user_profiles</code>.
+                  </li>
+                  <li>
+                    Login di <code>/manage</code> &rarr; buka
+                    <code>/dev</code> &rarr; jalankan
+                    <strong>Preview Pull (Dry Run)</strong> lalu
+                    <strong>Apply Pull</strong>.
+                  </li>
+                  <li>
+                    Drag-and-drop seluruh foto menu klien di
+                    <strong>Tab 3</strong> &amp; sesuaikan warna Hex + titik GPS
+                    Maps di <strong>Tab 4</strong>. Website klien siap rilis!
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>F&amp;B Digital Storefront &amp; QR-Menu Guideline Bible</span>
+          <span
+            >10 / 10 — Troubleshooting &amp; White-Label Launch Playbook</span
+          >
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      let idx = 0;
+      let showAll = false;
+
+      function syncUi() {
+        const counter = document.getElementById("counterLabel");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const allBtn = document.getElementById("allBtn");
+
+        if (showAll) {
+          document.body.classList.add("all-slides-mode");
+          counter.textContent = `Menampilkan Semua (${slides.length} Slide) • Siap Cetak PDF`;
+          allBtn.textContent = "Mode Per Slide";
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+        } else {
+          document.body.classList.remove("all-slides-mode");
+          slides.forEach((el, i) => el.classList.toggle("active", i === idx));
+          const num = String(idx + 1).padStart(2, "0");
+          counter.textContent = `Slide ${num} / ${slides.length} • Gunakan tombol ← / → di keyboard`;
+          allBtn.textContent = "Tampilkan Semua";
+          prevBtn.disabled = idx === 0;
+          nextBtn.disabled = idx === slides.length - 1;
+        }
       }
-    }
 
-    function moveSlide(delta) {
-      if (showAll) return;
-      idx = Math.max(0, Math.min(slides.length - 1, idx + delta));
+      function moveSlide(delta) {
+        if (showAll) return;
+        idx = Math.max(0, Math.min(slides.length - 1, idx + delta));
+        syncUi();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function toggleAllSlides() {
+        showAll = !showAll;
+        syncUi();
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (showAll) return;
+        if (e.key === "ArrowRight" || e.key === "PageDown") moveSlide(1);
+        if (e.key === "ArrowLeft" || e.key === "PageUp") moveSlide(-1);
+      });
+
       syncUi();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function toggleAllSlides() {
-      showAll = !showAll;
-      syncUi();
-    }
-
-    window.addEventListener("keydown", (e) => {
-      if (showAll) return;
-      if (e.key === "ArrowRight" || e.key === "PageDown") moveSlide(1);
-      if (e.key === "ArrowLeft" || e.key === "PageUp") moveSlide(-1);
-    });
-
-    syncUi();
-  </script>
-</body>
+    </script>
+  </body>
 </html>

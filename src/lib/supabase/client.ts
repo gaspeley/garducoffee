@@ -8,10 +8,7 @@ let browserClient: ReturnType<typeof createBrowserClient> | null = null;
 export function createSupabaseBrowserClient() {
   if (browserClient) return browserClient;
 
-  browserClient = createBrowserClient(
-    getSupabaseUrl(),
-    getSupabaseAnonKey()
-  );
+  browserClient = createBrowserClient(getSupabaseUrl(), getSupabaseAnonKey());
 
   return browserClient;
 }

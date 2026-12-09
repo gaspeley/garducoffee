@@ -125,7 +125,7 @@ export function BannerCarousel({
       router.refresh();
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Gagal menyimpan banner."
+        err instanceof Error ? err.message : "Gagal menyimpan banner.",
       );
     } finally {
       setIsSaving(false);
@@ -133,10 +133,9 @@ export function BannerCarousel({
   };
 
   return (
-    <section aria-label={ariaLabel} className="w-full bg-brand-primary">
-      {/* Full-bleed on mobile (1080x608 / 16:9 ref); aligned with editorial container on desktop */}
-      <div className="mx-auto w-full max-w-7xl lg:px-10 lg:py-4">
-        <div className="group relative w-full overflow-hidden bg-surface-dark lg:rounded-2xl">
+    <section aria-label={ariaLabel} className="relative w-full overflow-hidden bg-brand-primary">
+      {/* Full-bleed edge-to-edge layout matching the hero section */}
+      <div className="group relative w-full overflow-hidden bg-surface-dark">
           {/* Top-Right Admin Inline Edit Trigger for Currently Active Slide */}
           <EditTriggerButton
             label={`Edit slide banner ${activeIndex + 1}`}
@@ -245,7 +244,7 @@ export function BannerCarousel({
                   scrollToSlide(
                     activeIndex === 0
                       ? activeBanners.length - 1
-                      : activeIndex - 1
+                      : activeIndex - 1,
                   )
                 }
                 aria-label="Previous slide"
@@ -295,7 +294,6 @@ export function BannerCarousel({
             </div>
           )}
         </div>
-      </div>
 
       {/* Inline Edit Modal for Active Banner Slide */}
       <InlineEditModal

@@ -19,17 +19,17 @@ export function ThemeMapsConfigTab({
   const [primaryHex, setPrimaryHex] = useState(brand.primary_hex || "#133A34");
   const [accentHex, setAccentHex] = useState(brand.accent_hex || "#D9531E");
   const [surfaceHex, setSurfaceHex] = useState(
-    brand.surface_dark_hex || "#232323"
+    brand.surface_dark_hex || "#232323",
   );
   const [mapsLat, setMapsLat] = useState(
     brand.maps_lat !== null && brand.maps_lat !== undefined
       ? String(brand.maps_lat)
-      : ""
+      : "",
   );
   const [mapsLng, setMapsLng] = useState(
     brand.maps_lng !== null && brand.maps_lng !== undefined
       ? String(brand.maps_lng)
-      : ""
+      : "",
   );
   const [mapsPlaceId, setMapsPlaceId] = useState(brand.maps_place_id ?? "");
   const [isSaving, setIsSaving] = useState(false);
@@ -43,12 +43,12 @@ export function ThemeMapsConfigTab({
     setMapsLat(
       brand.maps_lat !== null && brand.maps_lat !== undefined
         ? String(brand.maps_lat)
-        : ""
+        : "",
     );
     setMapsLng(
       brand.maps_lng !== null && brand.maps_lng !== undefined
         ? String(brand.maps_lng)
-        : ""
+        : "",
     );
     setMapsPlaceId(brand.maps_place_id ?? "");
   }, [brand]);
@@ -91,7 +91,7 @@ export function ThemeMapsConfigTab({
     } catch (err) {
       onNotify(
         err instanceof Error ? err.message : "Gagal menyimpan konfigurasi.",
-        "error"
+        "error",
       );
     } finally {
       setIsSaving(false);
@@ -99,7 +99,10 @@ export function ThemeMapsConfigTab({
   };
 
   return (
-    <form onSubmit={handleSave} className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <form
+      onSubmit={handleSave}
+      className="grid grid-cols-1 gap-6 lg:grid-cols-2"
+    >
       {/* Left Card: White-Label Brand Theme & Design Tokens */}
       <div className="rounded-2xl border border-content-light/10 bg-[#1B1D1C] p-5 space-y-4">
         <div className="flex items-center gap-2">

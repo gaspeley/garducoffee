@@ -3,7 +3,7 @@ import { google, type sheets_v4 } from "googleapis";
 function assertServerSide() {
   if (typeof window !== "undefined") {
     throw new Error(
-      "Google Sheets sync client is strictly restricted to server execution."
+      "Google Sheets sync client is strictly restricted to server execution.",
     );
   }
 }
@@ -14,7 +14,9 @@ function assertServerSide() {
  */
 export function getGoogleSheetId(): string {
   assertServerSide();
-  const raw = (process.env.GOOGLE_SHEET_ID ?? "").trim().replace(/^['"]|['"]$/g, "");
+  const raw = (process.env.GOOGLE_SHEET_ID ?? "")
+    .trim()
+    .replace(/^['"]|['"]$/g, "");
   if (!raw) return "";
 
   const urlMatch = raw.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
@@ -43,8 +45,8 @@ export function isGoogleSheetsConfigured(): boolean {
   assertServerSide();
   return Boolean(
     getGoogleSheetId() &&
-      getGoogleServiceAccountEmail() &&
-      getGooglePrivateKey()
+    getGoogleServiceAccountEmail() &&
+    getGooglePrivateKey(),
   );
 }
 
@@ -60,7 +62,7 @@ export async function getGoogleSheetsContext(): Promise<{
 
   if (!spreadsheetId || !clientEmail || !privateKey) {
     throw new Error(
-      "Konfigurasi Google Sheets belum lengkap (GOOGLE_SHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY)."
+      "Konfigurasi Google Sheets belum lengkap (GOOGLE_SHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY).",
     );
   }
 
@@ -95,7 +97,7 @@ export function columnNumberToLetter(colNum: number): string {
 export async function ensureSheetTabsExist(
   sheets: sheets_v4.Sheets,
   spreadsheetId: string,
-  requiredTabs: readonly string[]
+  requiredTabs: readonly string[],
 ): Promise<Map<string, number>> {
   const meta = await sheets.spreadsheets.get({
     spreadsheetId,

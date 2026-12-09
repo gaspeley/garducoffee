@@ -13,6 +13,7 @@ interface MenuCardProps {
   item: MenuItem;
   onSelect: (item: MenuItem) => void;
   onEdit?: (item: MenuItem) => void;
+  priority?: boolean;
 }
 
 const TACTILE_SPRING = {
@@ -28,7 +29,7 @@ const TACTILE_SPRING = {
  *   matching Reference Mockup 1 & 2.
  * - Top-right corner Pencil button when Admin Edit Mode is active.
  */
-export function MenuCard({ item, onSelect, onEdit }: MenuCardProps) {
+export function MenuCard({ item, onSelect, onEdit, priority = false }: MenuCardProps) {
   const { canEdit } = useAuthRole();
   const tags = parseMenuTags(item.tags);
   const hasDiscount =
@@ -71,6 +72,8 @@ export function MenuCard({ item, onSelect, onEdit }: MenuCardProps) {
             alt={item.menu_name}
             fill
             sizes="(max-width: 1024px) 68vw, 440px"
+            loading={priority ? "eager" : "lazy"}
+            priority={priority}
             className="object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]"
           />
           {/* Right-Half Subtle Charcoal Readability Veil */}

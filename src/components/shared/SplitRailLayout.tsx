@@ -40,7 +40,9 @@ export function SplitRailLayout({
       <div className="mx-auto flex w-full max-w-7xl flex-row items-stretch px-0 sm:px-4 lg:px-10">
         {/* Left Sticky Vertical Rail: 33.33% on mobile (exact 1:2 ratio), 25% on editorial desktop */}
         <div className="relative w-1/3 shrink-0 select-none pr-2 sm:w-[30%] lg:w-1/4 lg:pr-8">
-          <div className={`sticky ${stickyTopClassName} flex flex-col items-start pl-3 pt-1 sm:pl-5 lg:pl-2`}>
+          <div
+            className={`sticky ${stickyTopClassName} flex flex-col items-start pl-3 pt-1 sm:pl-5 lg:pl-2`}
+          >
             <h2
               className="writing-vertical-editorial font-sans text-[2.5rem] font-medium leading-none tracking-[-0.03em] text-brand-accent sm:text-[3.25rem] lg:text-[4.25rem] xl:text-[4.75rem]"
               aria-label={railTitle}

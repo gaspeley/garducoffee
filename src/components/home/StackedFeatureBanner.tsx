@@ -32,7 +32,7 @@ export function StackedFeatureBanner({
   const [isEditing, setIsEditing] = useState(false);
   const [asset, setAsset] = useState(banner?.asset_filename ?? "");
   const [mediaType, setMediaType] = useState<BannerMediaType>(
-    banner?.media_type ?? "image"
+    banner?.media_type ?? "image",
   );
   const [title, setTitle] = useState(banner?.title ?? "");
   const [subtitle, setSubtitle] = useState(banner?.subtitle ?? "");
@@ -96,7 +96,7 @@ export function StackedFeatureBanner({
       router.refresh();
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Gagal menyimpan banner."
+        err instanceof Error ? err.message : "Gagal menyimpan banner.",
       );
     } finally {
       setIsSaving(false);
@@ -122,6 +122,8 @@ export function StackedFeatureBanner({
           alt={banner.title || ariaLabel}
           fill
           sizes="(max-width: 1024px) 100vw, 1200px"
+          loading="eager"
+          priority={true}
           className="object-cover transition-transform duration-700 group-hover:scale-[1.015]"
         />
       )}
@@ -150,10 +152,9 @@ export function StackedFeatureBanner({
   );
 
   return (
-    <section aria-label={ariaLabel} className="w-full bg-brand-primary">
-      {/* Flush edge-to-edge stack on mobile; aligned editorial spacing on desktop */}
-      <div className="mx-auto w-full max-w-7xl lg:px-10 lg:pb-4">
-        <div className="group relative w-full overflow-hidden bg-surface-dark lg:rounded-2xl">
+    <section aria-label={ariaLabel} className="relative w-full overflow-hidden bg-brand-primary">
+      {/* Full-bleed edge-to-edge layout matching the hero section */}
+      <div className="group relative w-full overflow-hidden bg-surface-dark">
           <EditTriggerButton
             label={`Edit ${ariaLabel}`}
             onClick={handleOpenEdit}
@@ -168,7 +169,6 @@ export function StackedFeatureBanner({
             innerFrame
           )}
         </div>
-      </div>
 
       <InlineEditModal
         isOpen={isEditing}

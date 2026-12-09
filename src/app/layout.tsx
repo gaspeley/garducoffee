@@ -3,10 +3,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/cormorant-garamond";
 import "./globals.css";
 import { MOCK_BRAND_CONFIG } from "@/lib/mock-data";
-import {
-  fetchBrandConfig,
-  getServerAuthState,
-} from "@/lib/supabase/queries";
+import { fetchBrandConfig, getServerAuthState } from "@/lib/supabase/queries";
 import { AuthRoleProvider } from "@/components/admin/AuthRoleProvider";
 import { AdminFloatingBar } from "@/components/admin/AdminFloatingBar";
 
@@ -43,7 +40,7 @@ export default async function RootLayout({
   } as React.CSSProperties;
 
   return (
-    <html lang="id" style={brandThemeVars}>
+    <html lang="id" style={brandThemeVars} data-scroll-behavior="smooth">
       <body className="min-h-screen bg-brand-primary font-sans text-content-light antialiased">
         <AuthRoleProvider initialAuth={initialAuth}>
           {children}
