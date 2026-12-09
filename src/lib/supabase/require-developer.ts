@@ -16,10 +16,7 @@ export async function requireDeveloper() {
   if (!auth.isAuthenticated || auth.role !== "developer") {
     return {
       authorized: false as const,
-      response: NextResponse.json(
-        { error: "Not Found" },
-        { status: 404 }
-      ),
+      response: NextResponse.json({ error: "Not Found" }, { status: 404 }),
     };
   }
 
@@ -34,7 +31,7 @@ export async function requireDeveloper() {
           error:
             "SUPABASE_SERVICE_ROLE_KEY belum dikonfigurasi di environment server.",
         },
-        { status: 500 }
+        { status: 500 },
       ),
     };
   }

@@ -49,7 +49,7 @@ export function ManageLoginForm({ brandName }: ManageLoginFormProps) {
       ) {
         await supabase.auth.signOut();
         setErrorMessage(
-          "Akun ini belum memiliki akses Admin pada tabel user_profiles."
+          "Akun ini belum memiliki akses Admin pada tabel user_profiles.",
         );
         setIsSubmitting(false);
         return;

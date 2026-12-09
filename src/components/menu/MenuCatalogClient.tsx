@@ -47,7 +47,7 @@ export function MenuCatalogClient({
       categories
         .filter((c) => c.is_active)
         .sort((a, b) => a.sort_order - b.sort_order),
-    [categories]
+    [categories],
   );
 
   const quickTags = useMemo(
@@ -55,11 +55,11 @@ export function MenuCatalogClient({
       tagsMaster
         .filter((t) => t.show_in_quick_bar)
         .sort((a, b) => a.sort_order - b.sort_order),
-    [tagsMaster]
+    [tagsMaster],
   );
 
   const [activeCategoryId, setActiveCategoryId] = useState<string>(
-    activeCategories[0]?.category_id ?? "CAT-COFFEE"
+    activeCategories[0]?.category_id ?? "CAT-COFFEE",
   );
   const [filter, setFilter] = useState<MenuFilterState>(DEFAULT_MENU_FILTER);
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
@@ -87,7 +87,9 @@ export function MenuCatalogClient({
   // Scroll-Spy IntersectionObserver to highlight active category pill while scrolling
   useEffect(() => {
     const elements = activeCategories
-      .map((cat) => document.getElementById(getCategoryAnchorId(cat.category_id)))
+      .map((cat) =>
+        document.getElementById(getCategoryAnchorId(cat.category_id)),
+      )
       .filter(Boolean) as HTMLElement[];
 
     if (elements.length === 0) return;
@@ -101,7 +103,7 @@ export function MenuCatalogClient({
         if (visible.length > 0) {
           const matched = activeCategories.find(
             (cat) =>
-              getCategoryAnchorId(cat.category_id) === visible[0].target.id
+              getCategoryAnchorId(cat.category_id) === visible[0].target.id,
           );
           if (matched) {
             setActiveCategoryId(matched.category_id);
@@ -111,7 +113,7 @@ export function MenuCatalogClient({
       {
         rootMargin: "-96px 0px -55% 0px",
         threshold: [0.1, 0.35, 0.6],
-      }
+      },
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -133,7 +135,7 @@ export function MenuCatalogClient({
       items
         .filter((item) => matchesMenuFilter(item, filter))
         .sort((a, b) => a.sort_order - b.sort_order),
-    [items, filter]
+    [items, filter],
   );
 
   const handleSelectCategoryPill = (categoryId: string, anchorId: string) => {
@@ -169,7 +171,7 @@ export function MenuCatalogClient({
     setEditDiscountPrice(
       item.discount_price !== null && item.discount_price !== undefined
         ? String(item.discount_price)
-        : ""
+        : "",
     );
     setEditDesc(item.description ?? "");
     setEditAsset(item.asset_filename);
@@ -198,7 +200,7 @@ export function MenuCatalogClient({
         numericDiscount >= numericPrice)
     ) {
       setEditError(
-        "Harga diskon harus lebih kecil dari harga normal (atau kosongkan jika tanpa promo)."
+        "Harga diskon harus lebih kecil dari harga normal (atau kosongkan jika tanpa promo).",
       );
       return;
     }
@@ -234,7 +236,7 @@ export function MenuCatalogClient({
       router.refresh();
     } catch (err) {
       setEditError(
-        err instanceof Error ? err.message : "Gagal menyimpan menu."
+        err instanceof Error ? err.message : "Gagal menyimpan menu.",
       );
     } finally {
       setIsSavingItem(false);
@@ -244,7 +246,7 @@ export function MenuCatalogClient({
   const selectedItemCategoryName = useMemo(() => {
     if (!selectedItem) return undefined;
     return activeCategories.find(
-      (c) => c.category_id === selectedItem.category_id
+      (c) => c.category_id === selectedItem.category_id,
     )?.category_name;
   }, [selectedItem, activeCategories]);
 
@@ -282,7 +284,7 @@ export function MenuCatalogClient({
                   <span>
                     {
                       activeCategories.find(
-                        (c) => c.category_id === filter.categoryId
+                        (c) => c.category_id === filter.categoryId,
                       )?.category_name
                     }
                   </span>
@@ -365,7 +367,7 @@ export function MenuCatalogClient({
         {filteredItems.length > 0 ? (
           activeCategories.map((category) => {
             const categoryItems = filteredItems.filter(
-              (item) => item.category_id === category.category_id
+              (item) => item.category_id === category.category_id,
             );
             return (
               <MenuCategorySection
@@ -374,6 +376,7 @@ export function MenuCatalogClient({
                 items={categoryItems}
                 onSelectItem={setSelectedItem}
                 onEditItem={handleOpenEditItem}
+                firstItemId={filteredItems[0]?.item_id}
               />
             );
           })
@@ -531,7 +534,9 @@ export function MenuCatalogClient({
               ) : (
                 <XCircle className="h-4 w-4 text-content-muted" />
               )}
-              <span>{editAvailable ? "Tersedia Hari Ini" : "Sold Out (Habis)"}</span>
+              <span>
+                {editAvailable ? "Tersedia Hari Ini" : "Sold Out (Habis)"}
+              </span>
             </span>
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${

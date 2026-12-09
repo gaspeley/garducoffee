@@ -26,7 +26,7 @@ export default async function HomePage() {
   const { brand, banners, categories, facilities } = await fetchHomePageData();
 
   const heroBanner = banners.find(
-    (b) => b.section_slot === "hero" && b.is_active
+    (b) => b.section_slot === "hero" && b.is_active,
   );
 
   const allPromo = banners

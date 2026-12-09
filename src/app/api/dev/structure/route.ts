@@ -10,10 +10,7 @@ import {
   updateRuntimeEntityRecord,
   writeRuntimeStore,
 } from "@/lib/sync/runtime-store";
-import {
-  getMappingByTable,
-  parseSheetTags,
-} from "@/lib/sync/schema-mapper";
+import { getMappingByTable, parseSheetTags } from "@/lib/sync/schema-mapper";
 import { StructuralEntity } from "@/types/schema";
 
 export const dynamic = "force-dynamic";
@@ -173,7 +170,7 @@ export async function POST(request: Request) {
     if (!isStructuralEntity(body.entity) || body.entity === "brand_config") {
       return NextResponse.json(
         { error: "Entitas penambahan struktur tidak valid." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -198,14 +195,14 @@ export async function POST(request: Request) {
             : "promo",
           media_type: raw.media_type === "video" ? "video" : "image",
           asset_filename:
-            String(raw.asset_filename ?? "").trim() ||
-            "default-fallback.webp",
+            String(raw.asset_filename ?? "").trim() || "default-fallback.webp",
           title: String(raw.title ?? "").trim() || null,
           subtitle: String(raw.subtitle ?? "").trim() || null,
           cta_label: String(raw.cta_label ?? "").trim() || null,
           cta_link: String(raw.cta_link ?? "").trim() || null,
           sort_order: Number(raw.sort_order ?? 99),
-          is_active: raw.is_active !== undefined ? Boolean(raw.is_active) : true,
+          is_active:
+            raw.is_active !== undefined ? Boolean(raw.is_active) : true,
           updated_at: startedAt,
         };
         break;
@@ -216,7 +213,7 @@ export async function POST(request: Request) {
         if (!name) {
           return NextResponse.json(
             { error: "Nama kategori wajib diisi." },
-            { status: 400 }
+            { status: 400 },
           );
         }
         const slug = String(raw.slug ?? "").trim() || toAssetSlug(name);
@@ -231,7 +228,8 @@ export async function POST(request: Request) {
             String(raw.home_cover_asset ?? "").trim() ||
             "cat_cover_coffee.webp",
           sort_order: Number(raw.sort_order ?? 99),
-          is_active: raw.is_active !== undefined ? Boolean(raw.is_active) : true,
+          is_active:
+            raw.is_active !== undefined ? Boolean(raw.is_active) : true,
           updated_at: startedAt,
         };
         break;
@@ -244,11 +242,10 @@ export async function POST(request: Request) {
         if (!menuName || !categoryId) {
           return NextResponse.json(
             { error: "Nama menu dan kategori wajib diisi." },
-            { status: 400 }
+            { status: 400 },
           );
         }
-        const itemId =
-          String(raw.item_id ?? "").trim() || `MNU-${stamp}`;
+        const itemId = String(raw.item_id ?? "").trim() || `MNU-${stamp}`;
         const rawDiscount = raw.discount_price;
         const discountPrice =
           rawDiscount === null ||
@@ -283,7 +280,7 @@ export async function POST(request: Request) {
         if (!label) {
           return NextResponse.json(
             { error: "Label tag wajib diisi." },
-            { status: 400 }
+            { status: 400 },
           );
         }
         const tagId =
@@ -294,7 +291,7 @@ export async function POST(request: Request) {
           tag_id: tagId,
           tag_label: label,
           tag_group: ["flavor", "temperature", "dietary", "promo"].includes(
-            group
+            group,
           )
             ? group
             : "flavor",
@@ -310,11 +307,10 @@ export async function POST(request: Request) {
         if (!facName) {
           return NextResponse.json(
             { error: "Nama fasilitas wajib diisi." },
-            { status: 400 }
+            { status: 400 },
           );
         }
-        const facId =
-          String(raw.facility_id ?? "").trim() || `FAC-${stamp}`;
+        const facId = String(raw.facility_id ?? "").trim() || `FAC-${stamp}`;
         insertRecord = {
           facility_id: facId,
           facility_name: facName,
@@ -323,7 +319,8 @@ export async function POST(request: Request) {
             String(raw.asset_filename ?? "").trim() ||
             "fac_outdoor-seating.webp",
           sort_order: Number(raw.sort_order ?? 99),
-          is_active: raw.is_active !== undefined ? Boolean(raw.is_active) : true,
+          is_active:
+            raw.is_active !== undefined ? Boolean(raw.is_active) : true,
           updated_at: startedAt,
         };
         break;
@@ -340,7 +337,7 @@ export async function POST(request: Request) {
       if (error.code === "42501") {
         const store = readRuntimeStore();
         (store[entity] as unknown as Record<string, unknown>[]).push(
-          insertRecord
+          insertRecord,
         );
         writeRuntimeStore(store);
         const fallbackId = String(insertRecord[mapping.pkColumn]);
@@ -356,12 +353,12 @@ export async function POST(request: Request) {
       }
       return NextResponse.json(
         { error: `Gagal menambah data ${entity}: ${error.message}` },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     const recordId = String(
-      (data as Record<string, unknown>)[mapping.pkColumn]
+      (data as Record<string, unknown>)[mapping.pkColumn],
     );
 
     await ensureQueueEntry({
@@ -409,14 +406,14 @@ export async function PATCH(request: Request) {
     if (!isStructuralEntity(body.entity)) {
       return NextResponse.json(
         { error: "Entitas struktur tidak valid." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (body.id === undefined || body.id === null || String(body.id) === "") {
       return NextResponse.json(
         { error: "ID record wajib diisi." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -434,8 +431,7 @@ export async function PATCH(request: Request) {
       if (col === "tags") {
         cleanUpdate.tags = parseSheetTags(val);
       } else if (col === "maps_lat" || col === "maps_lng") {
-        cleanUpdate[col] =
-          val === null || val === "" ? null : Number(val);
+        cleanUpdate[col] = val === null || val === "" ? null : Number(val);
       } else if (col === "price" || col === "sort_order") {
         cleanUpdate[col] = Math.round(Number(val ?? 0));
       } else if (col === "discount_price") {
@@ -467,7 +463,7 @@ export async function PATCH(request: Request) {
         entity === "brand_config"
           ? { id: pkFilter, ...cleanUpdate }
           : { [mapping.pkColumn]: pkFilter, ...cleanUpdate },
-        { onConflict: mapping.pkColumn }
+        { onConflict: mapping.pkColumn },
       )
       .select("*")
       .single();
@@ -478,7 +474,7 @@ export async function PATCH(request: Request) {
           entity,
           mapping.pkColumn,
           pkFilter,
-          cleanUpdate
+          cleanUpdate,
         );
         revalidatePath("/");
         revalidatePath("/menu");
@@ -492,7 +488,7 @@ export async function PATCH(request: Request) {
       }
       return NextResponse.json(
         { error: `Gagal memperbarui ${entity}: ${error.message}` },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -540,7 +536,7 @@ export async function DELETE(request: Request) {
     if (!isStructuralEntity(body.entity) || body.entity === "brand_config") {
       return NextResponse.json(
         { error: "Entitas tidak dapat dihapus." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -549,7 +545,7 @@ export async function DELETE(request: Request) {
     if (!recordId) {
       return NextResponse.json(
         { error: "ID record yang akan dihapus wajib diisi." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -565,7 +561,7 @@ export async function DELETE(request: Request) {
           {
             error: `Kategori ini masih memiliki ${count} item menu. Pindahkan atau hapus item menu terkait terlebih dahulu.`,
           },
-          { status: 400 }
+          { status: 400 },
         );
       }
     }
@@ -598,7 +594,7 @@ export async function DELETE(request: Request) {
       }
       return NextResponse.json(
         { error: `Gagal menghapus ${recordId}: ${error.message}` },
-        { status: 500 }
+        { status: 500 },
       );
     }
 

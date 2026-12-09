@@ -18,7 +18,7 @@ export interface SilentSyncNotification {
  * without ever exposing Spreadsheet errors or metadata to Admin UI.
  */
 export async function triggerSilentSheetSync(
-  event: SilentSyncNotification
+  event: SilentSyncNotification,
 ): Promise<void> {
   if (typeof window !== "undefined") {
     return;
@@ -32,13 +32,13 @@ export async function triggerSilentSheetSync(
 
     if (process.env.NODE_ENV === "development") {
       console.info(
-        `[SilentSheetSync] entity=${event.entity} record=${event.recordId} role=${event.actorRole} -> synced=${result.synced}, failed=${result.failed}`
+        `[SilentSheetSync] entity=${event.entity} record=${event.recordId} role=${event.actorRole} -> synced=${result.synced}, failed=${result.failed}`,
       );
     }
   } catch (err) {
     console.error(
       `[SilentSheetSync] Background sync caught safely (DB edit unaffected):`,
-      err instanceof Error ? err.message : err
+      err instanceof Error ? err.message : err,
     );
   }
 }

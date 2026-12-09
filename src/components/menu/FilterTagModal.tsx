@@ -47,7 +47,7 @@ export const DEFAULT_MENU_FILTER: MenuFilterState = {
 
 export function matchesMenuFilter(
   item: MenuItem,
-  filter: MenuFilterState
+  filter: MenuFilterState,
 ): boolean {
   if (filter.categoryId !== "ALL" && item.category_id !== filter.categoryId) {
     return false;
@@ -85,7 +85,7 @@ export function matchesMenuFilter(
   if (filter.selectedTags.length > 0) {
     const itemTags = parseMenuTags(item.tags).map((t) => t.toLowerCase());
     const hasAllSelected = filter.selectedTags.every((selected) =>
-      itemTags.includes(selected.toLowerCase())
+      itemTags.includes(selected.toLowerCase()),
     );
     if (!hasAllSelected) return false;
   }
@@ -121,7 +121,7 @@ export function FilterTagModal({
 
   const previewMatchCount = useMemo(
     () => allItems.filter((item) => matchesMenuFilter(item, draft)).length,
-    [allItems, draft]
+    [allItems, draft],
   );
 
   const groupedTags = useMemo(() => {
@@ -338,7 +338,7 @@ export function FilterTagModal({
                     <div className="flex flex-wrap gap-2">
                       {tags.map((tag) => {
                         const selected = draft.selectedTags.includes(
-                          tag.tag_label
+                          tag.tag_label,
                         );
                         return (
                           <button

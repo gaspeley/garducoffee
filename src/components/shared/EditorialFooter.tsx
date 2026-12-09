@@ -96,7 +96,7 @@ export function EditorialFooter({ brand }: EditorialFooterProps) {
       router.refresh();
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Gagal menyimpan perubahan."
+        err instanceof Error ? err.message : "Gagal menyimpan perubahan.",
       );
     } finally {
       setIsSaving(false);

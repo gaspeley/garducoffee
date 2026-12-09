@@ -46,7 +46,7 @@ async function seed() {
 
   if (!supabaseUrl || !serviceKey) {
     console.error(
-      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in .env.local"
+      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in .env.local",
     );
     process.exit(1);
   }
@@ -64,7 +64,7 @@ async function seed() {
       .readdirSync(localAssetsDir)
       .filter((f) => f.endsWith(".webp") || f.endsWith(".png"));
     console.log(
-      `Uploading ${files.length} starter assets to bucket 'brand-assets'...`
+      `Uploading ${files.length} starter assets to bucket 'brand-assets'...`,
     );
 
     for (const filename of files) {
@@ -94,7 +94,7 @@ async function seed() {
     if (brandErr.code === "42501") {
       console.error(
         "\n[PostgreSQL Permission Denied - Code 42501]\n" +
-          "Jalankan terlebih dahulu isi file `supabase/fix-permissions.sql` di Supabase SQL Editor untuk memberi GRANT akses tabel ke role PostgREST (`anon`, `authenticated`, `service_role`), lalu ulangi `npm.cmd run seed`.\n"
+          "Jalankan terlebih dahulu isi file `supabase/fix-permissions.sql` di Supabase SQL Editor untuk memberi GRANT akses tabel ke role PostgREST (`anon`, `authenticated`, `service_role`), lalu ulangi `npm.cmd run seed`.\n",
       );
       process.exit(1);
     }
@@ -107,7 +107,9 @@ async function seed() {
     .from("home_banners")
     .upsert(MOCK_HOME_BANNERS, { onConflict: "banner_id" });
   if (bannersErr) throw bannersErr;
-  console.log(`  ✓ Seeded public.home_banners (${MOCK_HOME_BANNERS.length} rows)`);
+  console.log(
+    `  ✓ Seeded public.home_banners (${MOCK_HOME_BANNERS.length} rows)`,
+  );
 
   // 4. Upsert 03_Menu_Categories
   const { error: catErr } = await supabase
@@ -115,7 +117,7 @@ async function seed() {
     .upsert(MOCK_MENU_CATEGORIES, { onConflict: "category_id" });
   if (catErr) throw catErr;
   console.log(
-    `  ✓ Seeded public.menu_categories (${MOCK_MENU_CATEGORIES.length} rows)`
+    `  ✓ Seeded public.menu_categories (${MOCK_MENU_CATEGORIES.length} rows)`,
   );
 
   // 5. Upsert 05_Tags_Master
@@ -123,18 +125,18 @@ async function seed() {
     .from("tags_master")
     .upsert(MOCK_TAGS_MASTER, { onConflict: "tag_id" });
   if (tagsErr) throw tagsErr;
-  console.log(`  ✓ Seeded public.tags_master (${MOCK_TAGS_MASTER.length} rows)`);
+  console.log(
+    `  ✓ Seeded public.tags_master (${MOCK_TAGS_MASTER.length} rows)`,
+  );
 
   // 6. Upsert 04_Menu_Items
-  const { error: itemsErr } = await supabase
-    .from("menu_items")
-    .upsert(
-      MOCK_MENU_ITEMS.map((item) => ({
-        ...item,
-        tags: Array.isArray(item.tags) ? item.tags : item.tags.split(","),
-      })),
-      { onConflict: "item_id" }
-    );
+  const { error: itemsErr } = await supabase.from("menu_items").upsert(
+    MOCK_MENU_ITEMS.map((item) => ({
+      ...item,
+      tags: Array.isArray(item.tags) ? item.tags : item.tags.split(","),
+    })),
+    { onConflict: "item_id" },
+  );
   if (itemsErr) throw itemsErr;
   console.log(`  ✓ Seeded public.menu_items (${MOCK_MENU_ITEMS.length} rows)`);
 

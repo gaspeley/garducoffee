@@ -131,7 +131,7 @@ export const CANONICAL_TAB_NAMES: readonly CanonicalSheetTab[] =
   SHEET_TAB_MAPPINGS.map((m) => m.tabName);
 
 export function getMappingByTable(
-  tableName: StructuralEntity
+  tableName: StructuralEntity,
 ): SheetTabMapping {
   const found = SHEET_TAB_MAPPINGS.find((m) => m.tableName === tableName);
   if (!found) {
@@ -142,7 +142,7 @@ export function getMappingByTable(
 
 export function resolveMappingFromQueueItem(
   targetSheetTab?: string | null,
-  tableName?: string | null
+  tableName?: string | null,
 ): SheetTabMapping | null {
   const cleanTab = (targetSheetTab ?? "").trim().toLowerCase();
   const cleanTable = (tableName ?? "").trim().toLowerCase();
@@ -152,7 +152,7 @@ export function resolveMappingFromQueueItem(
       (m) =>
         m.tabName.toLowerCase() === cleanTab ||
         m.tableName.toLowerCase() === cleanTable ||
-        m.tableName.toLowerCase() === cleanTab
+        m.tableName.toLowerCase() === cleanTab,
     ) ?? null
   );
 }
@@ -252,7 +252,7 @@ function requiredStr(raw: unknown, fallback = ""): string {
 
 export function parseSheetTabRows(
   mapping: SheetTabMapping,
-  rawGrid: string[][] | undefined | null
+  rawGrid: string[][] | undefined | null,
 ): {
   records: Record<string, unknown>[];
   errors: SheetValidationError[];
@@ -267,7 +267,7 @@ export function parseSheetTabRows(
   const rawHeaderRow = rawGrid[0].map((cell) =>
     String(cell ?? "")
       .trim()
-      .toLowerCase()
+      .toLowerCase(),
   );
 
   // Support legacy `01_Brand_Config` Key-Value 2-column layout (`key | value`) if user arranged vertically
@@ -296,7 +296,7 @@ export function parseSheetTabRows(
     const rowCells = rawGrid[rowIdx] ?? [];
     // Skip completely empty rows
     const hasAnyContent = rowCells.some(
-      (cell) => String(cell ?? "").trim().length > 0
+      (cell) => String(cell ?? "").trim().length > 0,
     );
     if (!hasAnyContent) continue;
 
@@ -321,12 +321,7 @@ export function parseSheetTabRows(
       if (lngPart && !rowDict.maps_lng) rowDict.maps_lng = lngPart.trim();
     }
 
-    const record = convertRowDictToEntity(
-      mapping,
-      rowDict,
-      rowNumber,
-      errors
-    );
+    const record = convertRowDictToEntity(mapping, rowDict, rowNumber, errors);
     if (!record) continue;
 
     const pkVal = String(record[mapping.pkColumn] ?? "");
@@ -351,7 +346,7 @@ function convertRowDictToEntity(
   mapping: SheetTabMapping,
   d: Record<string, string>,
   rowNumber: number,
-  errors: SheetValidationError[]
+  errors: SheetValidationError[],
 ): Record<string, unknown> | null {
   switch (mapping.tableName) {
     case "brand_config": {
@@ -424,10 +419,7 @@ function convertRowDictToEntity(
         banner_id: bannerId,
         section_slot: slot,
         media_type: mediaType,
-        asset_filename: requiredStr(
-          d.asset_filename,
-          "default-fallback.webp"
-        ),
+        asset_filename: requiredStr(d.asset_filename, "default-fallback.webp"),
         title: nullableStr(d.title),
         subtitle: nullableStr(d.subtitle),
         cta_label: nullableStr(d.cta_label),
@@ -455,7 +447,7 @@ function convertRowDictToEntity(
         slug: requiredStr(d.slug, toAssetSlug(categoryName)),
         home_cover_asset: requiredStr(
           d.home_cover_asset,
-          "default-fallback.webp"
+          "default-fallback.webp",
         ),
         sort_order: parseSheetInteger(d.sort_order) ?? rowNumber - 1,
         is_active: parseSheetBoolean(d.is_active, true),
@@ -500,10 +492,7 @@ function convertRowDictToEntity(
           discountPrice !== null && discountPrice > 0 ? discountPrice : null,
         description: nullableStr(d.description),
         tags: parseSheetTags(d.tags),
-        asset_filename: requiredStr(
-          d.asset_filename,
-          "default-fallback.webp"
-        ),
+        asset_filename: requiredStr(d.asset_filename, "default-fallback.webp"),
         is_barista_pick: parseSheetBoolean(d.is_barista_pick, false),
         is_available: parseSheetBoolean(d.is_available, true),
         sort_order: parseSheetInteger(d.sort_order) ?? rowNumber - 1,
@@ -524,7 +513,7 @@ function convertRowDictToEntity(
       }
       const rawGroup = requiredStr(d.tag_group, "flavor").toLowerCase();
       const validGroup = ["flavor", "temperature", "dietary", "promo"].includes(
-        rawGroup
+        rawGroup,
       )
         ? rawGroup
         : "flavor";
@@ -554,10 +543,7 @@ function convertRowDictToEntity(
         facility_id: facilityId,
         facility_name: facilityName,
         short_desc: nullableStr(d.short_desc),
-        asset_filename: requiredStr(
-          d.asset_filename,
-          "default-fallback.webp"
-        ),
+        asset_filename: requiredStr(d.asset_filename, "default-fallback.webp"),
         sort_order: parseSheetInteger(d.sort_order) ?? rowNumber - 1,
         is_active: parseSheetBoolean(d.is_active, true),
       };
@@ -572,7 +558,7 @@ function convertRowDictToEntity(
 export function serializeEntityToSheetRow(
   mapping: SheetTabMapping,
   record: Record<string, unknown>,
-  sheetHeaders?: readonly string[]
+  sheetHeaders?: readonly string[],
 ): (string | number | boolean)[] {
   const targetHeaders =
     sheetHeaders && sheetHeaders.length > 0 ? sheetHeaders : mapping.headers;

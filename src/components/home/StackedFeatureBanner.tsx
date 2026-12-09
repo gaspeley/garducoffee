@@ -32,7 +32,7 @@ export function StackedFeatureBanner({
   const [isEditing, setIsEditing] = useState(false);
   const [asset, setAsset] = useState(banner?.asset_filename ?? "");
   const [mediaType, setMediaType] = useState<BannerMediaType>(
-    banner?.media_type ?? "image"
+    banner?.media_type ?? "image",
   );
   const [title, setTitle] = useState(banner?.title ?? "");
   const [subtitle, setSubtitle] = useState(banner?.subtitle ?? "");
@@ -96,7 +96,7 @@ export function StackedFeatureBanner({
       router.refresh();
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Gagal menyimpan banner."
+        err instanceof Error ? err.message : "Gagal menyimpan banner.",
       );
     } finally {
       setIsSaving(false);
@@ -122,6 +122,8 @@ export function StackedFeatureBanner({
           alt={banner.title || ariaLabel}
           fill
           sizes="(max-width: 1024px) 100vw, 1200px"
+          loading="eager"
+          priority={true}
           className="object-cover transition-transform duration-700 group-hover:scale-[1.015]"
         />
       )}

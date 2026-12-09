@@ -46,7 +46,7 @@ export function MediaUploader({
   const inputRef = useRef<HTMLInputElement>(null);
   const [localPreviewUrl, setLocalPreviewUrl] = useState<string | null>(null);
   const [previewMediaType, setPreviewMediaType] = useState<"image" | "video">(
-    currentMediaType
+    currentMediaType,
   );
   const [isUploading, setIsUploading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -68,7 +68,7 @@ export function MediaUploader({
       setErrorMsg(
         allowVideo
           ? "Format wajib .webp, .png, .jpg (maks 5MB) atau .mp4 (maks 15MB)."
-          : "Format gambar wajib .webp, .png, atau .jpg (maks 5MB)."
+          : "Format gambar wajib .webp, .png, atau .jpg (maks 5MB).",
       );
       e.target.value = "";
       return;
@@ -116,7 +116,7 @@ export function MediaUploader({
       });
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Gagal mengunggah media."
+        err instanceof Error ? err.message : "Gagal mengunggah media.",
       );
       setLocalPreviewUrl(null);
       setPreviewMediaType(currentMediaType);
@@ -174,9 +174,7 @@ export function MediaUploader({
             alt="Current media"
             fill
             sizes="480px"
-            className={
-              isCutout ? "object-cover object-left" : "object-cover"
-            }
+            className={isCutout ? "object-cover object-left" : "object-cover"}
           />
         )}
 

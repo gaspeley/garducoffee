@@ -62,34 +62,36 @@ export async function POST(request: Request) {
     if (!auth.isAuthenticated || !auth.role) {
       return NextResponse.json(
         { error: "Sesi login tidak ditemukan atau telah berakhir." },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     if (auth.role !== "admin" && auth.role !== "developer") {
       return NextResponse.json(
         { error: "Anda tidak memiliki izin untuk mengunggah aset." },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
     const formData = await request.formData();
     const file = formData.get("file");
-    const rawFolder = String(formData.get("folder") ?? "menu").trim() as UploadFolder;
+    const rawFolder = String(
+      formData.get("folder") ?? "menu",
+    ).trim() as UploadFolder;
     const slugHint = String(formData.get("slugHint") ?? "").trim();
     const slotHint = String(formData.get("slot") ?? "promo").trim();
 
     if (!(file instanceof File)) {
       return NextResponse.json(
         { error: "File media tidak ditemukan dalam permintaan." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (!VALID_FOLDERS.has(rawFolder)) {
       return NextResponse.json(
         { error: "Target folder penyimpanan tidak valid." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -103,28 +105,28 @@ export async function POST(request: Request) {
           error:
             "Format file tidak didukung. Gunakan .webp, .png, .jpg untuk gambar atau .mp4 untuk video banner.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (isVideo && rawFolder !== "banners") {
       return NextResponse.json(
         { error: "File video (.mp4) hanya diizinkan pada slot Banner." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (isImage && file.size > MAX_IMAGE_BYTES) {
       return NextResponse.json(
         { error: "Ukuran gambar melebihi batas maksimal 5 MB." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (isVideo && file.size > MAX_VIDEO_BYTES) {
       return NextResponse.json(
         { error: "Ukuran video banner melebihi batas maksimal 15 MB." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -171,7 +173,7 @@ export async function POST(request: Request) {
     if (uploadError) {
       return NextResponse.json(
         { error: `Gagal mengunggah file ke Storage: ${uploadError.message}` },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -183,7 +185,9 @@ export async function POST(request: Request) {
     });
   } catch (err) {
     const message =
-      err instanceof Error ? err.message : "Terjadi kesalahan server saat upload.";
+      err instanceof Error
+        ? err.message
+        : "Terjadi kesalahan server saat upload.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

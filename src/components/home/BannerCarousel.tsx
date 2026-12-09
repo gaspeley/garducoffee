@@ -125,7 +125,7 @@ export function BannerCarousel({
       router.refresh();
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Gagal menyimpan banner."
+        err instanceof Error ? err.message : "Gagal menyimpan banner.",
       );
     } finally {
       setIsSaving(false);
@@ -245,7 +245,7 @@ export function BannerCarousel({
                   scrollToSlide(
                     activeIndex === 0
                       ? activeBanners.length - 1
-                      : activeIndex - 1
+                      : activeIndex - 1,
                   )
                 }
                 aria-label="Previous slide"

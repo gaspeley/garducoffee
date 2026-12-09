@@ -27,10 +27,10 @@ export function HeroSection({ brand, heroBanner }: HeroSectionProps) {
   const [tagline, setTagline] = useState(brand.tagline ?? "");
   const [storyText, setStoryText] = useState(brand.story_text);
   const [heroAsset, setHeroAsset] = useState(
-    heroBanner?.asset_filename ?? "banner_hero_01.webp"
+    heroBanner?.asset_filename ?? "banner_hero_01.webp",
   );
   const [heroMediaType, setHeroMediaType] = useState<BannerMediaType>(
-    heroBanner?.media_type ?? "image"
+    heroBanner?.media_type ?? "image",
   );
   const [isSaving, setIsSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -45,7 +45,7 @@ export function HeroSection({ brand, heroBanner }: HeroSectionProps) {
   }, [brand, heroBanner]);
 
   const heroMediaUrl = resolveAssetUrl(
-    heroBanner?.asset_filename ?? "banner_hero_01.webp"
+    heroBanner?.asset_filename ?? "banner_hero_01.webp",
   );
 
   const handleOpenEdit = () => {
@@ -100,7 +100,7 @@ export function HeroSection({ brand, heroBanner }: HeroSectionProps) {
         const bannerJson = await bannerRes.json();
         if (!bannerRes.ok || !bannerJson.ok) {
           throw new Error(
-            bannerJson.error || "Gagal memperbarui media Hero banner."
+            bannerJson.error || "Gagal memperbarui media Hero banner.",
           );
         }
       }
@@ -110,7 +110,7 @@ export function HeroSection({ brand, heroBanner }: HeroSectionProps) {
       router.refresh();
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Gagal menyimpan perubahan."
+        err instanceof Error ? err.message : "Gagal menyimpan perubahan.",
       );
     } finally {
       setIsSaving(false);

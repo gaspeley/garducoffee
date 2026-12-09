@@ -964,9 +964,7 @@ export const MOCK_FACILITIES: Facility[] = [
  * Formats integer Rupiah into clean editorial Indonesian price display: "Rp. 24.000,-"
  */
 export function formatRupiah(amount: number): string {
-  const formatted = amount
-    .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const formatted = amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   return `Rp ${formatted}`;
 }
 
@@ -974,7 +972,7 @@ export function formatRupiah(amount: number): string {
  * Normalizes `tags` whether stored as PostgreSQL `text[]` array or CSV string
  */
 export function parseMenuTags(
-  tagsInput: string[] | string | null | undefined
+  tagsInput: string[] | string | null | undefined,
 ): string[] {
   if (!tagsInput) return [];
   if (Array.isArray(tagsInput)) {

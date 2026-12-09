@@ -38,12 +38,5 @@ export function SmartAssetImage({
     }
   };
 
-  return (
-    <Image
-      {...rest}
-      src={currentSrc}
-      alt={alt}
-      onError={handleError}
-    />
-  );
+  return <Image {...rest} src={currentSrc} alt={alt} onError={handleError} />;
 }

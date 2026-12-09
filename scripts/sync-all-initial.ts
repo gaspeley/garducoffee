@@ -63,7 +63,9 @@ async function main() {
     facilities: MOCK_FACILITIES,
     updated_at: new Date().toISOString(),
   });
-  console.log("1. ✓ Runtime store snapshot aligned with 41 menu items & 21 official assets.");
+  console.log(
+    "1. ✓ Runtime store snapshot aligned with 41 menu items & 21 official assets.",
+  );
 
   // 2. Push all 6 tabs directly to Google Sheets
   const { sheets, spreadsheetId } = await getGoogleSheetsContext();
@@ -72,7 +74,10 @@ async function main() {
   const recordsByTable: Record<StructuralEntity, Record<string, unknown>[]> = {
     brand_config: [MOCK_BRAND_CONFIG as unknown as Record<string, unknown>],
     home_banners: MOCK_HOME_BANNERS as unknown as Record<string, unknown>[],
-    menu_categories: MOCK_MENU_CATEGORIES as unknown as Record<string, unknown>[],
+    menu_categories: MOCK_MENU_CATEGORIES as unknown as Record<
+      string,
+      unknown
+    >[],
     menu_items: MOCK_MENU_ITEMS as unknown as Record<string, unknown>[],
     tags_master: MOCK_TAGS_MASTER as unknown as Record<string, unknown>[],
     facilities: MOCK_FACILITIES as unknown as Record<string, unknown>[],
@@ -81,7 +86,7 @@ async function main() {
   let totalSheetRows = 0;
   for (const mapping of SHEET_TAB_MAPPINGS) {
     const rows = recordsByTable[mapping.tableName].map((rec) =>
-      serializeEntityToSheetRow(mapping, rec)
+      serializeEntityToSheetRow(mapping, rec),
     );
     const endCol = columnNumberToLetter(mapping.headers.length);
 
@@ -99,9 +104,13 @@ async function main() {
     });
 
     totalSheetRows += rows.length;
-    console.log(`   ✓ Synced Sheet Tab ${mapping.tabName} (${rows.length} rows)`);
+    console.log(
+      `   ✓ Synced Sheet Tab ${mapping.tabName} (${rows.length} rows)`,
+    );
   }
-  console.log(`2. ✓ Google Spreadsheet fully synchronized (${totalSheetRows} total records across 6 tabs).`);
+  console.log(
+    `2. ✓ Google Spreadsheet fully synchronized (${totalSheetRows} total records across 6 tabs).`,
+  );
 
   // 3. Upload all 21 official assets from `aset/` to Supabase Storage bucket `brand-assets` with retry
   const rawUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").trim();
@@ -147,7 +156,7 @@ async function main() {
         }
       }
       console.log(
-        `3. ✓ Uploaded ${uploadedCount}/${files.length} official assets to Supabase Storage bucket 'brand-assets'.`
+        `3. ✓ Uploaded ${uploadedCount}/${files.length} official assets to Supabase Storage bucket 'brand-assets'.`,
       );
     }
 
@@ -175,7 +184,7 @@ async function main() {
       console.log("4. ✓ Supabase PostgreSQL 6 tables seeded directly!");
     } else if (probeErr.code === "42501") {
       console.log(
-        "4. ℹ Supabase Postgres tables awaiting one-time GRANT (`supabase/fix-permissions.sql`); Runtime Store + Live Google Sheet sync active meanwhile."
+        "4. ℹ Supabase Postgres tables awaiting one-time GRANT (`supabase/fix-permissions.sql`); Runtime Store + Live Google Sheet sync active meanwhile.",
       );
     }
   }

@@ -11,6 +11,7 @@ interface MenuCategorySectionProps {
   items: MenuItem[];
   onSelectItem: (item: MenuItem) => void;
   onEditItem?: (item: MenuItem) => void;
+  firstItemId?: string;
 }
 
 export function MenuCategorySection({
@@ -18,6 +19,7 @@ export function MenuCategorySection({
   items,
   onSelectItem,
   onEditItem,
+  firstItemId,
 }: MenuCategorySectionProps) {
   if (items.length === 0) return null;
 
@@ -38,6 +40,7 @@ export function MenuCategorySection({
             item={item}
             onSelect={onSelectItem}
             onEdit={onEditItem}
+            priority={firstItemId === item.item_id}
           />
         ))}
       </div>
