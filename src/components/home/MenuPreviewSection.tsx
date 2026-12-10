@@ -89,7 +89,7 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
     <SplitRailLayout
       id="menu-preview"
       railTitle="Menu"
-      railMeta="4 Curated Chapters"
+      // railMeta="4 Curated Chapters"
       className="py-8 sm:py-12 lg:py-16"
     >
       <div className="flex flex-col gap-4 sm:gap-5 lg:gap-6">

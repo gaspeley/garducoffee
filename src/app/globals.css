@@ -35,6 +35,12 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  *,
+  ::before,
+  ::after {
+    border-color: transparent;
+  }
+
   body {
     background-color: var(--brand-primary);
     color: var(--text-light);

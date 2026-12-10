@@ -19,16 +19,9 @@ interface MenuCardProps {
 const TACTILE_SPRING = {
   type: "spring" as const,
   stiffness: 400,
-  damping: 25,
+  damping: 26,
 };
 
-/**
- * Editorial Menu Card Anatomy (#232323 Dark Charcoal — Official 677x311 Studio Photography)
- * - Full-bleed dark charcoal studio card photography (`object-cover object-left`)
- *   where the product sits naturally on the left half and typography sits cleanly on the right half,
- *   matching Reference Mockup 1 & 2.
- * - Top-right corner Pencil button when Admin Edit Mode is active.
- */
 export function MenuCard({
   item,
   onSelect,
@@ -43,30 +36,43 @@ export function MenuCard({
     item.discount_price < item.price;
 
   return (
-    <div className="relative">
+    <div className="relative w-full max-w-[320px] group/card">
       {/* Top-Right Admin Inline Edit Button */}
       {onEdit && (
         <EditTriggerButton
           label={`Edit menu ${item.menu_name}`}
           onClick={() => onEdit(item)}
-          className="right-2.5 top-2.5"
+          className="right-2.5 top-2.5 z-25"
         />
       )}
+
+      {/* Ambient Glow di Belakang Card (Menyala saat Hover) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-1.5 rounded-2xl bg-gradient-to-r from-[#246b60]/55 via-[#133A34]/70 to-brand-accent/35 opacity-0 blur-xl transition-opacity duration-300 group-hover/card:opacity-100"
+      />
 
       <motion.button
         type="button"
         onClick={() => onSelect(item)}
-        whileTap={{ scale: 0.97 }}
+        whileHover={{ y: -4, scale: 1.012 }}
+        whileTap={{ scale: 0.98 }}
         transition={TACTILE_SPRING}
-        className={`group relative flex min-h-[126px] w-full items-center overflow-hidden rounded-2xl border bg-surface-dark text-left transition-colors sm:min-h-[146px] ${
+        className={`group relative flex h-auto w-full items-center overflow-hidden rounded-2xl border bg-[#232323] text-left transition-all duration-300 shadow-[0_10px_28px_-6px_rgba(9,30,27,0.85),inset_0_1px_0_rgba(245,242,235,0.12)] hover:shadow-[0_20px_42px_-8px_rgba(19,58,52,0.95),inset_0_1px_0_rgba(245,242,235,0.24)] ${
           !item.is_available
             ? canEdit
               ? "border-dashed border-brand-accent/45 opacity-85 hover:border-brand-accent"
               : "border-content-light/[0.06] opacity-60 hover:border-content-light/15"
-            : "border-content-light/[0.08] hover:border-content-light/22"
+            : "border-[#2f524c]/55 hover:border-[#4b8a7f]/80"
         }`}
       >
-        {/* Full-Card Studio Photography Layer (677x311 Official Artwork) */}
+        {/* Pendar Cahaya Lembut di Permukaan Card saat Hover */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-[#133A34]/35 via-transparent to-brand-accent/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        />
+
+        {/* Full-Card Studio Photography Layer */}
         <div
           className={`absolute inset-0 select-none ${
             !item.is_available ? "grayscale-[35%]" : ""
@@ -76,29 +82,29 @@ export function MenuCard({
             assetFilename={item.asset_filename}
             alt={item.menu_name}
             fill
-            sizes="(max-width: 1024px) 68vw, 440px"
+            sizes="320px"
             loading={priority ? "eager" : "lazy"}
             priority={priority}
-            className="object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]"
+            className="object-cover object-left transition-transform duration-500 ease-out group-hover:scale-[1.05]"
           />
-          {/* Right-Half Subtle Charcoal Readability Veil */}
+          {/* Jembatan Gradasi #133A34 di Kiri ke #232323 di Kanan */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-transparent from-[36%] via-surface-dark/65 via-[50%] to-surface-dark/92"
+            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(19,58,52,0.28)_0%,transparent_30%,rgba(35,35,35,0.75)_50%,rgba(35,35,35,0.97)_74%)]"
           />
         </div>
 
-        {/* Right Editorial Card Details (Positioned cleanly in right ~53% of card) */}
+        {/* Right Editorial Card Details */}
         <div
-          className={`relative z-10 ml-[44%] flex min-w-0 flex-1 flex-col justify-center py-3 pr-3.5 pl-1.5 sm:ml-[45%] sm:py-3.5 sm:pr-4 ${
+          className={`relative z-20 ml-[44%] flex min-w-0 flex-1 flex-col justify-center py-3 pr-3.5 pl-1.5 sm:ml-[45%] sm:py-3.5 sm:pr-4 ${
             canEdit ? "pr-8" : ""
           }`}
         >
-          {/* Subtle Badges Row (Barista Pick / Sold Out) */}
+          {/* Badges Row */}
           {(item.is_barista_pick || !item.is_available) && (
             <div className="mb-1 flex flex-wrap items-center gap-1">
               {item.is_barista_pick && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-brand-accent/40 bg-black/45 px-2 py-0.5 text-[8.5px] font-semibold uppercase tracking-[0.1em] text-brand-accent backdrop-blur-[2px]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-brand-accent/40 bg-[#133A34]/75 px-2 py-0.5 text-[8.5px] font-semibold uppercase tracking-[0.1em] text-brand-accent backdrop-blur-[2px]">
                   <Sparkles className="h-2.5 w-2.5" />
                   <span>Barista Pick</span>
                 </span>
@@ -118,11 +124,11 @@ export function MenuCard({
           )}
 
           {/* Menu Title */}
-          <h3 className="font-serif text-[13.5px] font-semibold leading-snug tracking-[0.01em] text-content-light sm:text-[15.5px]">
+          <h3 className="font-serif text-[13.5px] font-semibold leading-snug tracking-[0.01em] text-content-light transition-colors duration-200 group-hover:text-white sm:text-[15.5px]">
             {item.menu_name}
           </h3>
 
-          {/* Price & Discount Strikethrough */}
+          {/* Price & Discount */}
           <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5">
             {hasDiscount ? (
               <>
@@ -140,20 +146,20 @@ export function MenuCard({
             )}
           </div>
 
-          {/* Short 2-3 Line Editorial Description */}
+          {/* Short Description */}
           {item.description && (
             <p className="mt-1.5 line-clamp-2 font-sans text-[10.5px] leading-relaxed text-content-light/70 sm:text-[11.5px]">
               {item.description}
             </p>
           )}
 
-          {/* Bottom Micro-Tags Row */}
+          {/* Micro-Tags */}
           {tags.length > 0 && (
             <div className="mt-2 flex flex-wrap items-center gap-1">
               {tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-content-light/12 bg-black/35 px-1.5 py-0.5 font-sans text-[8.5px] font-medium tracking-wide text-content-muted sm:px-2 sm:text-[9.5px]"
+                  className="rounded-full border border-[#3a635c]/45 bg-[#133A34]/45 px-1.5 py-0.5 font-sans text-[8.5px] font-medium tracking-wide text-content-light/80 sm:px-2 sm:text-[9.5px]"
                 >
                   {tag}
                 </span>

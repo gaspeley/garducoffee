@@ -28,6 +28,7 @@ export function MenuCategorySection({
   return (
     <SplitRailLayout
       id={anchorId}
+      data-category-id={category.category_id}
       railTitle={category.category_name}
       railMeta={`${items.length} ${items.length === 1 ? "Item" : "Items"}`}
       stickyTopClassName="top-20 sm:top-24"

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { CheckCircle2, RotateCcw, Sparkles, X, XCircle } from "lucide-react";
@@ -65,6 +65,10 @@ export function MenuCatalogClient({
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
 
+  // Flag untuk mencegah ScrollSpy menimpa state saat animasi smooth scroll dari klik berlangsung
+  const isManualScrollingRef = useRef(false);
+  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
   // Admin Inline Edit State for Menu Item Card
   const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
   const [editName, setEditName] = useState("");
@@ -96,23 +100,24 @@ export function MenuCatalogClient({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (isManualScrollingRef.current) return;
 
-        if (visible.length > 0) {
-          const matched = activeCategories.find(
-            (cat) =>
-              getCategoryAnchorId(cat.category_id) === visible[0].target.id,
-          );
-          if (matched) {
-            setActiveCategoryId(matched.category_id);
+        const visibleEntry = entries.find((entry) => entry.isIntersecting);
+        if (visibleEntry) {
+          const categoryId =
+            visibleEntry.target.getAttribute("data-category-id") ||
+            activeCategories.find(
+              (cat) =>
+                getCategoryAnchorId(cat.category_id) === visibleEntry.target.id,
+            )?.category_id;
+          if (categoryId) {
+            setActiveCategoryId(categoryId);
           }
         }
       },
       {
-        rootMargin: "-96px 0px -55% 0px",
-        threshold: [0.1, 0.35, 0.6],
+        rootMargin: "-72px 0px -65% 0px",
+        threshold: 0,
       },
     );
 
@@ -144,12 +149,24 @@ export function MenuCatalogClient({
     }
     setActiveCategoryId(categoryId);
 
-    requestAnimationFrame(() => {
-      const target = document.getElementById(anchorId);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
+    isManualScrollingRef.current = true;
+    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+
+    const target = document.getElementById(anchorId);
+    if (target) {
+      const headerOffset = 72; // Tinggi header (64px) + ruang napas (8px)
+      const elementPosition = target.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
+
+    scrollTimeoutRef.current = setTimeout(() => {
+      isManualScrollingRef.current = false;
+    }, 700);
   };
 
   const handleToggleQuickTag = (tagLabel: string) => {

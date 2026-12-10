@@ -245,7 +245,7 @@ export function HeroSection({ brand, heroBanner }: HeroSectionProps) {
               <span className="font-sans text-[9px] font-medium uppercase tracking-[0.25em]">
                 Scroll
               </span>
-              <div className="flex h-7 w-4 items-start justify-center rounded-full border border-content-light/40 p-1 transition-colors group-hover:border-content-light/80">
+              <div className="flex h-7 w-4 items-start justify-center rounded-full border border-white p-1 transition-colors group-hover:border-white/80">
                 <motion.span
                   animate={{ y: [0, 8, 0], opacity: [1, 0.3, 1] }}
                   transition={{

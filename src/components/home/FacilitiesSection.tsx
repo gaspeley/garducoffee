@@ -80,7 +80,7 @@ export function FacilitiesSection({ facilities }: FacilitiesSectionProps) {
     <SplitRailLayout
       id="facilities"
       railTitle="Facilities"
-      railMeta={`${activeFacilities.length} Amenities`}
+      // railMeta={`${activeFacilities.length} Amenities`}
       className="py-8 sm:py-12 lg:py-16"
     >
       {/* Wrapper with Top & Bottom Smooth Gradient Fade/Peek Effect */}
