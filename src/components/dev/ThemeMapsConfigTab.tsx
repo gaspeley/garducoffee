@@ -7,12 +7,12 @@ import { getDirectionsUrl } from "@/lib/maps";
 
 export function ThemeMapsConfigTab({
   brand,
-  onReload,
-  onNotify,
+  onReloadAction: onReload,
+  onNotifyAction: onNotify,
 }: {
   brand: BrandConfig;
-  onReload: () => Promise<void>;
-  onNotify: (msg: string, variant?: "success" | "error") => void;
+  onReloadAction: () => Promise<void>;
+  onNotifyAction: (msg: string, variant?: "success" | "error") => void;
 }) {
   const [brandName, setBrandName] = useState(brand.brand_name);
   const [logoAsset, setLogoAsset] = useState(brand.logo_asset ?? "");
@@ -205,7 +205,7 @@ export function ThemeMapsConfigTab({
         {/* Live Split-Rail Mini Preview */}
         <div
           style={{ backgroundColor: primaryHex }}
-          className="mt-3 flex items-center gap-4 rounded-2xl border border-content-light/15 p-4"
+          className="mt-3 flex min-w-0 items-center gap-4 rounded-2xl border border-content-light/15 p-4"
         >
           <span
             style={{ color: accentHex }}
@@ -215,7 +215,7 @@ export function ThemeMapsConfigTab({
           </span>
           <div
             style={{ backgroundColor: surfaceHex }}
-            className="flex-1 rounded-xl border border-white/10 p-3"
+            className="min-w-0 flex-1 rounded-xl border border-white/10 p-3"
           >
             <span
               style={{ color: accentHex }}
@@ -223,7 +223,7 @@ export function ThemeMapsConfigTab({
             >
               Barista Pick
             </span>
-            <p className="font-sans text-sm font-semibold text-[#F5F2EB]">
+            <p className="break-words font-sans text-sm font-semibold text-[#F5F2EB]">
               {brandName} Signature Cup
             </p>
             <p className="text-xs text-[#A3ABA8]">
@@ -297,7 +297,7 @@ export function ThemeMapsConfigTab({
               href={previewDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-content-light/25 px-3.5 py-1.5 font-sans text-xs font-medium text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-content-light/25 px-3.5 py-1.5 font-sans text-xs font-medium text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span>Test Directions Link</span>
@@ -309,7 +309,7 @@ export function ThemeMapsConfigTab({
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 rounded-full bg-brand-accent px-6 py-2.5 font-sans text-xs font-semibold text-content-light transition-opacity hover:opacity-95 disabled:opacity-50"
+            className="inline-flex min-h-11 max-w-full flex-wrap items-center justify-center gap-2 rounded-full bg-brand-accent px-6 py-2.5 text-center font-sans text-xs font-semibold text-content-light transition-opacity hover:opacity-95 disabled:opacity-50"
           >
             {isSaving ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

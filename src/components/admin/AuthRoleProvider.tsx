@@ -244,13 +244,13 @@ export function AuthRoleProvider({
             transition={{ type: "spring", stiffness: 420, damping: 28 }}
             className="pointer-events-none fixed inset-x-0 top-4 z-[70] flex justify-center px-4"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-content-light/20 bg-surface-dark/95 px-4 py-2 font-sans text-xs font-medium text-content-light shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-content-light/20 bg-surface-dark/95 px-4 py-2 font-sans text-xs font-medium text-content-light shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
               {toast.variant === "error" ? (
                 <AlertCircle className="h-3.5 w-3.5 shrink-0 text-brand-accent" />
               ) : (
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
               )}
-              <span>{toast.message}</span>
+              <span className="min-w-0 break-words">{toast.message}</span>
             </div>
           </motion.div>
         )}

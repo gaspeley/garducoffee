@@ -46,7 +46,7 @@ export function InlineEditModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="inline-edit-modal-title"
-          className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto sm:items-center sm:p-6"
         >
           {/* Backdrop */}
           <motion.div
@@ -67,7 +67,7 @@ export function InlineEditModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 36, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className="relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-content-light/15 bg-surface-dark/95 text-content-light backdrop-blur-xl sm:max-w-lg sm:rounded-3xl sm:border"
+            className="relative z-10 flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-content-light/15 bg-surface-dark/95 text-content-light backdrop-blur-xl sm:max-w-lg sm:rounded-3xl sm:border"
           >
             {/* Mobile Drag Handle */}
             <div className="flex justify-center pt-3 sm:hidden">
@@ -75,8 +75,8 @@ export function InlineEditModal({
             </div>
 
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-content-light/10 px-6 py-4">
-              <div>
+            <div className="flex min-w-0 items-center justify-between gap-3 border-b border-content-light/10 px-4 py-4 sm:px-6">
+              <div className="min-w-0">
                 <h2
                   id="inline-edit-modal-title"
                   className="font-serif text-xl font-semibold text-content-light sm:text-2xl"
@@ -94,14 +94,14 @@ export function InlineEditModal({
                 disabled={isSaving}
                 onClick={onClose}
                 aria-label="Tutup modal edit"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-content-light/15 text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent disabled:opacity-50"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-content-light/15 text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent disabled:opacity-50"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Scrollable Fields */}
-            <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-6 py-5">
+            <div className="no-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-6">
               {children}
 
               {errorMessage && (
@@ -112,12 +112,12 @@ export function InlineEditModal({
             </div>
 
             {/* Sticky Save / Cancel Actions */}
-            <div className="flex items-center justify-end gap-2.5 border-t border-content-light/10 bg-surface-dark/95 px-6 py-4">
+            <div className="flex items-center justify-end gap-2.5 border-t border-content-light/10 bg-surface-dark/95 px-4 py-4 sm:px-6">
               <button
                 type="button"
                 disabled={isSaving}
                 onClick={onClose}
-                className="rounded-full border border-content-light/25 px-5 py-2.5 font-sans text-xs font-medium text-content-light/85 transition-colors hover:border-content-light/60 disabled:opacity-50"
+                className="min-h-11 rounded-full border border-content-light/25 px-5 py-2.5 font-sans text-xs font-medium text-content-light/85 transition-colors hover:border-content-light/60 disabled:opacity-50"
               >
                 Batal
               </button>
@@ -125,7 +125,7 @@ export function InlineEditModal({
                 type="submit"
                 disabled={isSaving}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex min-w-[118px] items-center justify-center gap-2 rounded-full bg-brand-accent px-6 py-2.5 font-sans text-xs font-semibold tracking-wide text-content-light transition-opacity hover:opacity-95 disabled:opacity-60"
+                className="inline-flex min-h-11 min-w-[118px] items-center justify-center gap-2 rounded-full bg-brand-accent px-6 py-2.5 font-sans text-xs font-semibold tracking-wide text-content-light transition-opacity hover:opacity-95 disabled:opacity-60"
               >
                 {isSaving ? (
                   <>

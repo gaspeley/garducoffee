@@ -105,23 +105,23 @@ export function EditorialFooter({ brand }: EditorialFooterProps) {
 
   return (
     <footer className="relative w-full border-t border-content-light/10 bg-brand-primary text-content-light">
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-12 sm:px-8 lg:px-10 lg:pb-16 lg:pt-16">
+      <div className="relative mx-auto w-full max-w-7xl px-4 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-12 lg:px-10 lg:pb-16 lg:pt-16">
         {/* Top-Right Admin Inline Edit Button */}
         <EditTriggerButton
           label="Edit Informasi Footer"
           onClick={handleOpenEdit}
-          className="right-5 top-5 sm:right-8 sm:top-6 lg:right-10"
+          className="right-4 top-4 flex min-h-11 min-w-11 items-center justify-center sm:right-8 sm:top-6 lg:right-10"
         />
 
-        <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-8 sm:gap-10 lg:flex-row lg:items-end">
           {/* Left Column: Brand Logotype, Brewing Hours, Address & Smart Maps CTA */}
-          <div className="max-w-md space-y-5">
+          <div className="w-full max-w-md space-y-4 pr-12 sm:space-y-5 lg:pr-0">
             <GarduLogoEmblem
               variant="footer-wordmark"
               brandName={brand.brand_name}
             />
 
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2.5 pt-1 sm:space-y-3">
               <p className="font-sans text-xs font-medium tracking-wide text-content-light sm:text-sm">
                 <span className="text-content-muted">Brewing Hours :</span>{" "}
                 {brand.open_hours}
@@ -140,41 +140,41 @@ export function EditorialFooter({ brand }: EditorialFooterProps) {
                 rel="noopener noreferrer"
                 whileTap={{ scale: 0.97 }}
                 transition={TACTILE_SPRING}
-                className="inline-flex items-center gap-2 rounded-full border border-content-light/55 px-5 py-2 font-sans text-xs font-medium tracking-wide text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-content-light/55 px-4 py-2 font-sans text-xs font-medium tracking-wide text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent sm:px-5"
               >
-                <MapPin className="h-3.5 w-3.5" />
+                <MapPin className="h-3.5 w-3.5 shrink-0" />
                 <span>Open in Maps</span>
               </motion.a>
             </div>
           </div>
 
-          {/* Right Column: Quick Navigation & Social Media Circles (Zero public /manage link!) */}
-          <div className="flex flex-col items-start gap-6 lg:items-end">
+          {/* Right Column: Quick Navigation & Social Media Circles */}
+          <div className="flex w-full flex-col items-start gap-5 sm:gap-6 lg:w-auto lg:items-end">
             <nav
               aria-label="Footer Quick Links"
-              className="flex flex-wrap items-center gap-5 text-xs font-medium tracking-wide text-content-light/85"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium tracking-wide text-content-light/85 sm:text-[13px]"
             >
               <Link
                 href="/"
-                className="transition-colors hover:text-brand-accent"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-brand-accent"
               >
                 Brand Story
               </Link>
               <Link
                 href="/menu"
-                className="transition-colors hover:text-brand-accent"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-brand-accent"
               >
                 Digital Menu
               </Link>
               <Link
                 href="/menu?filter=open"
-                className="transition-colors hover:text-brand-accent"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-brand-accent"
               >
                 Filter by Tags
               </Link>
             </nav>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               {brand.ig_url && (
                 <motion.a
                   href={brand.ig_url}
@@ -183,7 +183,7 @@ export function EditorialFooter({ brand }: EditorialFooterProps) {
                   aria-label="Instagram"
                   whileTap={{ scale: 0.94 }}
                   transition={TACTILE_SPRING}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-content-light/12 text-content-light transition-colors hover:bg-brand-accent"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-content-light/12 text-content-light transition-colors hover:bg-brand-accent"
                 >
                   <Instagram className="h-4 w-4" />
                 </motion.a>
@@ -196,7 +196,7 @@ export function EditorialFooter({ brand }: EditorialFooterProps) {
                   aria-label="WhatsApp"
                   whileTap={{ scale: 0.94 }}
                   transition={TACTILE_SPRING}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-content-light/12 text-content-light transition-colors hover:bg-brand-accent"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-content-light/12 text-content-light transition-colors hover:bg-brand-accent"
                 >
                   <MessageCircle className="h-4 w-4" />
                 </motion.a>
@@ -209,7 +209,7 @@ export function EditorialFooter({ brand }: EditorialFooterProps) {
                   aria-label="TikTok"
                   whileTap={{ scale: 0.94 }}
                   transition={TACTILE_SPRING}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-content-light/12 text-content-light transition-colors hover:bg-brand-accent"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-content-light/12 text-content-light transition-colors hover:bg-brand-accent"
                 >
                   <Music2 className="h-4 w-4" />
                 </motion.a>
@@ -221,7 +221,7 @@ export function EditorialFooter({ brand }: EditorialFooterProps) {
                 aria-label="Google Maps Directions"
                 whileTap={{ scale: 0.94 }}
                 transition={TACTILE_SPRING}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-content-light/12 text-content-light transition-colors hover:bg-brand-accent"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-content-light/12 text-content-light transition-colors hover:bg-brand-accent"
               >
                 <MapPin className="h-4 w-4" />
               </motion.a>
@@ -230,15 +230,15 @@ export function EditorialFooter({ brand }: EditorialFooterProps) {
         </div>
 
         {/* Bottom Legal & Copyright Divider */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-content-light/10 pt-5 text-[11px] text-content-muted sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-content-light/10 pt-5 text-[11px] text-content-muted sm:mt-10 sm:flex-row sm:items-center sm:text-xs">
           <p>
             &copy; {new Date().getFullYear()} {brand.brand_name}. All rights
             reserved.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               href={brand.terms_url || "/#terms"}
-              className="transition-colors hover:text-content-light"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-content-light"
             >
               Terms of Service
             </Link>
@@ -247,7 +247,7 @@ export function EditorialFooter({ brand }: EditorialFooterProps) {
             </span>
             <Link
               href={brand.privacy_url || "/#privacy"}
-              className="transition-colors hover:text-content-light"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-content-light"
             >
               Privacy Policy
             </Link>

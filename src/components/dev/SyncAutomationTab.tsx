@@ -48,9 +48,9 @@ function formatDateTime(iso: string | null | undefined): string {
 }
 
 export function SyncAutomationTab({
-  onNotify,
+  onNotifyAction: onNotify,
 }: {
-  onNotify: (msg: string, variant?: "success" | "error") => void;
+  onNotifyAction: (msg: string, variant?: "success" | "error") => void;
 }) {
   const [statusData, setStatusData] = useState<SyncStatusResponse | null>(null);
   const [isLoadingStatus, setIsLoadingStatus] = useState(true);
@@ -290,7 +290,7 @@ export function SyncAutomationTab({
               type="button"
               disabled={busyAction !== null}
               onClick={() => handleInitHeaders(false)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-content-light/20 bg-content-light/[0.04] px-3.5 py-2 font-sans text-xs font-medium text-content-light transition-colors hover:border-content-light/50 disabled:opacity-50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-content-light/20 bg-content-light/[0.04] px-3.5 py-2 font-sans text-xs font-medium text-content-light transition-colors hover:border-content-light/50 disabled:opacity-50"
             >
               {busyAction === "headers" ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -304,7 +304,7 @@ export function SyncAutomationTab({
               type="button"
               disabled={busyAction !== null}
               onClick={() => handleInitHeaders(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-content-light/25 bg-content-light/[0.07] px-4 py-2 font-sans text-xs font-medium text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent/20 disabled:opacity-50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-content-light/25 bg-content-light/[0.07] px-4 py-2 font-sans text-xs font-medium text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent/20 disabled:opacity-50"
             >
               {busyAction === "export" ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -319,7 +319,7 @@ export function SyncAutomationTab({
               type="button"
               disabled={busyAction !== null}
               onClick={() => handlePull(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-4 py-2 font-sans text-xs font-semibold text-content-light transition-opacity hover:opacity-95 disabled:opacity-50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand-accent px-4 py-2 font-sans text-xs font-semibold text-content-light transition-opacity hover:opacity-95 disabled:opacity-50"
             >
               {busyAction === "dry-run" ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -334,7 +334,7 @@ export function SyncAutomationTab({
               type="button"
               disabled={busyAction !== null}
               onClick={() => handlePushQueue(false)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-4 py-2 font-sans text-xs font-medium text-emerald-200 transition-colors hover:bg-emerald-500/20 disabled:opacity-50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-4 py-2 font-sans text-xs font-medium text-emerald-200 transition-colors hover:bg-emerald-500/20 disabled:opacity-50"
             >
               {busyAction === "push-now" ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -366,7 +366,7 @@ export function SyncAutomationTab({
                 <button
                   type="button"
                   onClick={() => setDryRunReport(null)}
-                  className="rounded-full border border-content-light/20 px-3.5 py-1.5 font-sans text-xs text-content-muted hover:text-content-light"
+                  className="min-h-11 rounded-full border border-content-light/20 px-3.5 py-1.5 font-sans text-xs text-content-muted hover:text-content-light"
                 >
                   Tutup Preview
                 </button>
@@ -375,7 +375,7 @@ export function SyncAutomationTab({
                     type="button"
                     disabled={busyAction !== null}
                     onClick={() => handlePull(false)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-1.5 font-sans text-xs font-semibold text-white transition-colors hover:bg-emerald-500 disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-1.5 font-sans text-xs font-semibold text-white transition-colors hover:bg-emerald-500 disabled:opacity-50"
                   >
                     {busyAction === "apply-pull" ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -466,7 +466,7 @@ export function SyncAutomationTab({
                 type="button"
                 disabled={busyAction !== null}
                 onClick={() => handlePushQueue(true)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-brand-accent/45 bg-brand-accent/15 px-3.5 py-1.5 font-sans text-xs font-semibold text-content-light hover:bg-brand-accent disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-brand-accent/45 bg-brand-accent/15 px-3.5 py-1.5 font-sans text-xs font-semibold text-content-light hover:bg-brand-accent disabled:opacity-50"
               >
                 {busyAction === "retry-failed" ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -481,7 +481,7 @@ export function SyncAutomationTab({
               type="button"
               onClick={() => void loadStatus()}
               disabled={isLoadingStatus}
-              className="inline-flex items-center gap-1.5 rounded-full border border-content-light/20 px-3 py-1.5 font-sans text-xs text-content-light/85 hover:border-content-light/50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-content-light/20 px-3 py-1.5 font-sans text-xs text-content-light/85 hover:border-content-light/50"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${isLoadingStatus ? "animate-spin" : ""}`}

@@ -40,12 +40,12 @@ export function AdminFloatingBar() {
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-3">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+1rem)] z-40 flex justify-center px-3">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={TACTILE_SPRING}
-        className="pointer-events-auto inline-flex max-w-full items-center gap-1.5 rounded-full border border-content-light/20 bg-surface-dark/95 px-2.5 py-1.5 text-content-light shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-md sm:gap-2 sm:px-3.5"
+        className="pointer-events-auto inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full border border-content-light/20 bg-surface-dark/95 px-2.5 py-1.5 text-content-light shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-md sm:flex-nowrap sm:gap-2 sm:px-3.5"
       >
         {/* Mode Indicator */}
         <div className="flex items-center gap-1.5 pl-1 pr-1">
@@ -56,11 +56,14 @@ export function AdminFloatingBar() {
             }`}
           />
           <span className="whitespace-nowrap font-sans text-[11px] font-semibold tracking-wide text-content-light sm:text-xs">
-            {isEditMode
-              ? role === "developer"
-                ? "Dev Edit Mode"
-                : "Admin Edit Mode"
-              : "Customer Preview"}
+            <span className="sm:hidden">{isEditMode ? "Edit" : "Preview"}</span>
+            <span className="hidden sm:inline">
+              {isEditMode
+                ? role === "developer"
+                  ? "Dev Edit Mode"
+                  : "Admin Edit Mode"
+                : "Customer Preview"}
+            </span>
           </span>
         </div>
 
@@ -71,10 +74,11 @@ export function AdminFloatingBar() {
           <motion.div whileTap={{ scale: 0.96 }} transition={TACTILE_SPRING}>
             <Link
               href="/dev"
-              className="inline-flex items-center gap-1.5 rounded-full border border-brand-accent/45 bg-brand-accent/18 px-3 py-1 font-sans text-[11px] font-semibold whitespace-nowrap text-content-light transition-colors hover:bg-brand-accent sm:text-xs"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-brand-accent/45 bg-brand-accent/18 px-2.5 py-1 font-sans text-[11px] font-semibold whitespace-nowrap text-content-light transition-colors hover:bg-brand-accent sm:px-3 sm:text-xs"
             >
               <Terminal className="h-3.5 w-3.5 text-brand-accent" />
-              <span>Dev Studio</span>
+              <span className="sm:hidden">Dev</span>
+              <span className="hidden sm:inline">Dev Studio</span>
             </Link>
           </motion.div>
         )}
@@ -85,7 +89,7 @@ export function AdminFloatingBar() {
           whileTap={{ scale: 0.96 }}
           transition={TACTILE_SPRING}
           onClick={toggleEditMode}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-sans text-[11px] font-medium whitespace-nowrap transition-colors sm:text-xs ${
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 py-1 font-sans text-[11px] font-medium whitespace-nowrap transition-colors sm:px-3 sm:text-xs ${
             isEditMode
               ? "bg-content-light/10 text-content-light hover:bg-content-light/20"
               : "bg-brand-accent text-content-light"
@@ -94,12 +98,14 @@ export function AdminFloatingBar() {
           {isEditMode ? (
             <>
               <Eye className="h-3.5 w-3.5" />
-              <span>Preview as Customer</span>
+              <span className="sm:hidden">Preview</span>
+              <span className="hidden sm:inline">Preview as Customer</span>
             </>
           ) : (
             <>
               <Pencil className="h-3 w-3" />
-              <span>Edit Mode</span>
+              <span className="sm:hidden">Edit</span>
+              <span className="hidden sm:inline">Edit Mode</span>
             </>
           )}
         </motion.button>
@@ -112,7 +118,7 @@ export function AdminFloatingBar() {
           transition={TACTILE_SPRING}
           onClick={handleLogout}
           aria-label="Logout"
-          className="inline-flex items-center gap-1 rounded-full border border-content-light/15 px-2.5 py-1 font-sans text-[11px] font-medium text-content-muted transition-colors hover:border-brand-accent hover:text-content-light disabled:opacity-50 sm:px-3 sm:text-xs"
+          className="inline-flex min-h-11 items-center gap-1 rounded-full border border-content-light/15 px-2.5 py-1 font-sans text-[11px] font-medium text-content-muted transition-colors hover:border-brand-accent hover:text-content-light disabled:opacity-50 sm:px-3 sm:text-xs"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Logout</span>

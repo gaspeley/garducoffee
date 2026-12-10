@@ -141,7 +141,7 @@ export function StackedFeatureBanner({
               </p>
             )}
             {banner.subtitle && (
-              <p className="mt-1 line-clamp-2 max-w-lg font-sans text-xs text-content-light/80 sm:text-sm">
+              <p className="mt-1 min-w-0 line-clamp-2 max-w-lg font-sans text-xs text-content-light/80 sm:text-sm">
                 {banner.subtitle}
               </p>
             )}

@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { BannerMediaType, BrandConfig, HomeBanner } from "@/types/schema";
 import { DEFAULT_FALLBACK_ASSET, resolveAssetUrl } from "@/lib/assets";
 import { GarduLogoEmblem } from "@/components/shared/GarduLogoEmblem";
@@ -137,7 +135,6 @@ export function HeroSection({ brand, heroBanner }: HeroSectionProps) {
       />
 
       {/* Mobile Reference Ratio 1080:900 | Responsive Editorial Desktop Height */}
-      {/* Ubah wrapper tinggi menjadi h-[100dvh] */}
       <div className="relative h-[100dvh] min-h-[540px] w-full">
         {/* Full-Bleed Storefront Media */}
         {heroBanner?.media_type === "video" && !videoFailed ? (
@@ -169,66 +166,34 @@ export function HeroSection({ brand, heroBanner }: HeroSectionProps) {
         />
 
         {/* Content Overlay Container */}
-        <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-evenly px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
+        <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-evenly px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16 lg:px-10 lg:pb-12 lg:pt-20">
           {/* 1. Top: Illustrated Gardu Coffee Official Emblem */}
           <motion.div
             initial={{ opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
-            className="flex flex-col items-center"
+            className="flex w-full max-w-full flex-col items-center gap-3"
           >
             <GarduLogoEmblem
               variant="hero-emblem"
               brandName={brand.brand_name}
               logoAsset={brand.logo_asset}
             />
-          </motion.div>
-
-          {/* 2. Middle: Open Menu Button & Optional Tagline */}
-          <motion.div
-            initial={{ opacity: 1, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.06, ease: "easeOut" }}
-            className="flex flex-col items-center gap-3"
-          >
-            <motion.div
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 400, damping: 25 }}
-            >
-              <a
-                href="/menu"
-                className="rainbow-btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  router.push("/menu");
-                }}
-              >
-                <span
-                  className="rainbow-btn__text"
-                  data-text="Open Menu"
-                ></span>
-                <span className="rainbow-btn__layers">
-                  <span className="rainbow-btn__layer"></span>
-                  <span className="rainbow-btn__layer second"></span>
-                  <span className="rainbow-btn__layer third"></span>
-                </span>
-              </a>
-            </motion.div>
 
             {brand.tagline && (
-              <span className="rounded-full bg-black/30 px-3 py-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-content-light/85 backdrop-blur-[2px] sm:text-[11px]">
+              <span className="max-w-full break-words rounded-full bg-black/30 px-3 py-0.5 text-center font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-content-light/85 backdrop-blur-[2px] sm:text-[11px]">
                 {brand.tagline}
               </span>
             )}
           </motion.div>
 
-          {/* 3. Bottom: Story Narrative + Animated Scroll Indicator */}
-          <div className="flex flex-col items-center gap-4 sm:gap-5">
+          {/* 2. Bottom: Story Narrative + Animated Scroll Indicator */}
+          <div className="flex w-full max-w-full flex-col items-center gap-4 sm:gap-5">
             <motion.p
               initial={{ opacity: 1, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12, ease: "easeOut" }}
-              className="max-w-md text-center font-sans text-[11px] leading-relaxed tracking-[0.01em] text-content-light/90 sm:max-w-xl sm:text-xs lg:max-w-2xl lg:text-sm"
+              className="w-full max-w-md text-center font-sans text-[11px] leading-relaxed tracking-[0.01em] text-content-light/90 sm:max-w-xl sm:text-xs lg:max-w-2xl lg:text-sm"
             >
               {brand.story_text}
             </motion.p>
@@ -240,7 +205,7 @@ export function HeroSection({ brand, heroBanner }: HeroSectionProps) {
               aria-label="Scroll ke bawah"
               initial={{ opacity: 1 }}
               animate={{ opacity: 1 }}
-              className="group flex flex-col items-center gap-1.5 text-content-light/70 transition-colors hover:text-content-light focus:outline-none"
+              className="group flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1.5 text-content-light/70 transition-colors hover:text-content-light focus:outline-none"
             >
               <span className="font-sans text-[9px] font-medium uppercase tracking-[0.25em]">
                 Scroll

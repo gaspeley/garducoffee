@@ -102,7 +102,13 @@ export function BannerCarousel({
     }, AUTOPLAY_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
-  }, [activeBanners.length, activeIndex, isPaused, editingSlide, scrollToSlide]);
+  }, [
+    activeBanners.length,
+    activeIndex,
+    isPaused,
+    editingSlide,
+    scrollToSlide,
+  ]);
 
   if (activeBanners.length === 0) return null;
 
@@ -204,7 +210,7 @@ export function BannerCarousel({
                     scale: { duration: 3.4, ease: "easeOut" },
                     opacity: { duration: 0.65, ease: EDITORIAL_EASE },
                   }}
-                  className="h-full w-full will-change-transform"
+                  className="relative h-full w-full will-change-transform"
                 >
                   {banner.media_type === "video" &&
                   !failedVideos[banner.banner_id] ? (
@@ -249,7 +255,7 @@ export function BannerCarousel({
                 {/* Staggered Editorial Title & Subtitle */}
                 {(banner.title || banner.subtitle) && (
                   <div className="pointer-events-none absolute inset-x-0 bottom-10 mx-auto flex max-w-7xl items-end justify-between gap-4 px-5 sm:bottom-12 sm:px-8 lg:px-10">
-                    <div className="max-w-lg space-y-1.5">
+                    <div className="min-w-0 max-w-lg space-y-1.5">
                       {banner.title && (
                         <motion.p
                           initial={false}
@@ -279,7 +285,7 @@ export function BannerCarousel({
                             delay: isCurrent ? 0.22 : 0,
                             ease: EDITORIAL_EASE,
                           }}
-                          className="line-clamp-2 font-sans text-xs text-content-light/80 sm:text-sm"
+                          className="min-w-0 line-clamp-2 font-sans text-xs text-content-light/80 sm:text-sm"
                         >
                           {banner.subtitle}
                         </motion.p>
@@ -367,30 +373,34 @@ export function BannerCarousel({
                   aria-selected={isActive}
                   aria-label={`Go to slide ${idx + 1}`}
                   onClick={() => scrollToSlide(idx)}
-                  className={`relative h-1.5 overflow-hidden rounded-full transition-all duration-500 ease-out ${
-                    isActive
-                      ? "w-7 bg-content-light/30"
-                      : "w-1.5 bg-content-light/45 hover:bg-content-light/75"
-                  }`}
+                  className="flex min-h-9 min-w-9 items-center justify-center rounded-full"
                 >
-                  {isActive && (
-                    <motion.span
-                      key={`${banner.banner_id}-${activeIndex}`}
-                      initial={{ scaleX: 0 }}
-                      animate={{
-                        scaleX: isPaused || Boolean(editingSlide) ? 0 : 1,
-                      }}
-                      transition={{
-                        duration:
-                          isPaused || Boolean(editingSlide)
-                            ? 0
-                            : AUTOPLAY_INTERVAL_MS / 1000,
-                        ease: "linear",
-                      }}
-                      style={{ transformOrigin: "left center" }}
-                      className="absolute inset-0 rounded-full bg-content-light"
-                    />
-                  )}
+                  <span
+                    className={`relative h-1.5 overflow-hidden rounded-full transition-all duration-500 ease-out ${
+                      isActive
+                        ? "w-7 bg-content-light/30"
+                        : "w-1.5 bg-content-light/45 hover:bg-content-light/75"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        key={`${banner.banner_id}-${activeIndex}`}
+                        initial={{ scaleX: 0 }}
+                        animate={{
+                          scaleX: isPaused || Boolean(editingSlide) ? 0 : 1,
+                        }}
+                        transition={{
+                          duration:
+                            isPaused || Boolean(editingSlide)
+                              ? 0
+                              : AUTOPLAY_INTERVAL_MS / 1000,
+                          ease: "linear",
+                        }}
+                        style={{ transformOrigin: "left center" }}
+                        className="absolute inset-0 rounded-full bg-content-light"
+                      />
+                    )}
+                  </span>
                 </button>
               );
             })}

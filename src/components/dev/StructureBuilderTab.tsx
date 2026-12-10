@@ -50,12 +50,12 @@ const SECTION_TABS: { key: BuilderSection; label: string }[] = [
 
 export function StructureBuilderTab({
   data,
-  onReload,
-  onNotify,
+  onReloadAction: onReload,
+  onNotifyAction: onNotify,
 }: {
   data: StructureSnapshot;
-  onReload: () => Promise<void>;
-  onNotify: (msg: string, variant?: "success" | "error") => void;
+  onReloadAction: () => Promise<void>;
+  onNotifyAction: (msg: string, variant?: "success" | "error") => void;
 }) {
   const [section, setSection] = useState<BuilderSection>("home_banners");
   const [filterCategoryId, setFilterCategoryId] = useState<string>("ALL");
@@ -316,7 +316,7 @@ export function StructureBuilderTab({
               key={tab.key}
               type="button"
               onClick={() => setSection(tab.key)}
-              className={`rounded-full border px-4 py-1.5 font-sans text-xs font-medium transition-colors ${
+              className={`min-h-11 rounded-full border px-4 py-1.5 font-sans text-xs font-medium transition-colors ${
                 active
                   ? "border-brand-accent bg-brand-accent text-content-light"
                   : "border-content-light/20 bg-[#1B1D1C] text-content-light/80 hover:border-content-light/45"
@@ -331,14 +331,14 @@ export function StructureBuilderTab({
       {/* Create New Structural Slot Form */}
       <form
         onSubmit={handleAddSubmit}
-        className="rounded-2xl border border-content-light/10 bg-[#1B1D1C] p-5 space-y-4"
+        className="rounded-2xl border border-content-light/10 bg-[#1B1D1C] p-4 space-y-4 sm:p-5"
       >
-        <div className="flex items-center justify-between">
-          <h3 className="font-serif text-lg font-semibold text-content-light">
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+          <h3 className="min-w-0 font-serif text-lg font-semibold text-content-light">
             Tambah Slot Baru —{" "}
             {SECTION_TABS.find((t) => t.key === section)?.label}
           </h3>
-          <span className="font-sans text-[11px] text-content-muted">
+          <span className="font-sans text-[11px] text-content-muted sm:text-right">
             Otomatis tercatat ke antrean Google Sheets
           </span>
         </div>
@@ -354,7 +354,7 @@ export function StructureBuilderTab({
                 onChange={(e) =>
                   setBannerSlot(e.target.value as BannerSectionSlot)
                 }
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               >
                 <option value="hero">hero</option>
                 <option value="promo">promo (Carousel Atas)</option>
@@ -371,7 +371,7 @@ export function StructureBuilderTab({
                 onChange={(e) =>
                   setBannerMediaType(e.target.value as BannerMediaType)
                 }
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               >
                 <option value="image">image (.webp / .png / .jpg)</option>
                 <option value="video">video (.mp4 autoplay loop)</option>
@@ -387,7 +387,7 @@ export function StructureBuilderTab({
                 value={bannerAsset}
                 onChange={(e) => setBannerAsset(e.target.value)}
                 placeholder="banner_promo_ramadan.webp"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
 
@@ -400,7 +400,7 @@ export function StructureBuilderTab({
                 value={bannerTitle}
                 onChange={(e) => setBannerTitle(e.target.value)}
                 placeholder="Judul kampanye / event"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
 
@@ -413,7 +413,7 @@ export function StructureBuilderTab({
                 value={bannerSubtitle}
                 onChange={(e) => setBannerSubtitle(e.target.value)}
                 placeholder="Keterangan singkat"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
 
@@ -426,7 +426,7 @@ export function StructureBuilderTab({
                 value={bannerCta}
                 onChange={(e) => setBannerCta(e.target.value)}
                 placeholder="/menu#cat-coffee"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
           </div>
@@ -444,7 +444,7 @@ export function StructureBuilderTab({
                 value={catName}
                 onChange={(e) => setCatName(e.target.value)}
                 placeholder="Manual Brew"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
             <div>
@@ -456,7 +456,7 @@ export function StructureBuilderTab({
                 value={catSlug}
                 onChange={(e) => setCatSlug(e.target.value)}
                 placeholder="manual-brew"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
             <div>
@@ -468,7 +468,7 @@ export function StructureBuilderTab({
                 value={catCover}
                 onChange={(e) => setCatCover(e.target.value)}
                 placeholder="cat_cover_manual-brew.webp"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
           </div>
@@ -483,7 +483,7 @@ export function StructureBuilderTab({
               <select
                 value={itemCatId}
                 onChange={(e) => setItemCatId(e.target.value)}
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               >
                 {data.categories.map((c) => (
                   <option key={c.category_id} value={c.category_id}>
@@ -502,7 +502,7 @@ export function StructureBuilderTab({
                 value={itemName}
                 onChange={(e) => setItemName(e.target.value)}
                 placeholder="Malabar V60 Cold Filter"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -516,7 +516,7 @@ export function StructureBuilderTab({
                   min={0}
                   value={itemPrice}
                   onChange={(e) => setItemPrice(e.target.value)}
-                  className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
                 />
               </div>
               <div>
@@ -529,7 +529,7 @@ export function StructureBuilderTab({
                   value={itemDiscount}
                   onChange={(e) => setItemDiscount(e.target.value)}
                   placeholder="-"
-                  className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
                 />
               </div>
             </div>
@@ -543,7 +543,7 @@ export function StructureBuilderTab({
                 value={itemAsset}
                 onChange={(e) => setItemAsset(e.target.value)}
                 placeholder="menu_coffee_malabar-v60.webp"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
 
@@ -556,7 +556,7 @@ export function StructureBuilderTab({
                 value={itemTags}
                 onChange={(e) => setItemTags(e.target.value)}
                 placeholder="Iced, Strong, No-Milk"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
 
@@ -581,7 +581,7 @@ export function StructureBuilderTab({
                 value={itemDesc}
                 onChange={(e) => setItemDesc(e.target.value)}
                 placeholder="Deskripsi karakter rasa & komposisi singkat..."
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
           </div>
@@ -599,7 +599,7 @@ export function StructureBuilderTab({
                 value={tagLabel}
                 onChange={(e) => setTagLabel(e.target.value)}
                 placeholder="Fruity"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
             <div>
@@ -609,7 +609,7 @@ export function StructureBuilderTab({
               <select
                 value={tagGroup}
                 onChange={(e) => setTagGroup(e.target.value as TagGroup)}
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               >
                 <option value="flavor">flavor</option>
                 <option value="temperature">temperature</option>
@@ -643,7 +643,7 @@ export function StructureBuilderTab({
                 value={facName}
                 onChange={(e) => setFacName(e.target.value)}
                 placeholder="Vinyl Listening Corner"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
             <div>
@@ -655,7 +655,7 @@ export function StructureBuilderTab({
                 value={facAsset}
                 onChange={(e) => setFacAsset(e.target.value)}
                 placeholder="fac_vinyl-corner.webp"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
             <div>
@@ -667,7 +667,7 @@ export function StructureBuilderTab({
                 value={facDesc}
                 onChange={(e) => setFacDesc(e.target.value)}
                 placeholder="Keterangan singkat fasilitas"
-                className="w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 text-xs text-content-light focus:border-brand-accent focus:outline-none"
               />
             </div>
           </div>
@@ -677,7 +677,7 @@ export function StructureBuilderTab({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-5 py-2 font-sans text-xs font-semibold text-content-light hover:opacity-95 disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand-accent px-5 py-2 font-sans text-xs font-semibold text-content-light hover:opacity-95 disabled:opacity-50"
           >
             {isSubmitting ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -690,14 +690,14 @@ export function StructureBuilderTab({
       </form>
 
       {/* Existing Records List with Reorder, Active Toggle & Delete */}
-      <div className="rounded-2xl border border-content-light/10 bg-[#1B1D1C] p-5">
+      <div className="rounded-2xl border border-content-light/10 bg-[#1B1D1C] p-4 sm:p-5">
         {section === "menu_items" && (
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="text-xs text-content-muted">Filter Kategori:</span>
             <button
               type="button"
               onClick={() => setFilterCategoryId("ALL")}
-              className={`rounded-full px-3 py-1 text-xs ${
+              className={`min-h-11 rounded-full px-3 py-1 text-xs ${
                 filterCategoryId === "ALL"
                   ? "bg-content-light text-brand-primary font-semibold"
                   : "bg-black/30 text-content-muted"
@@ -710,7 +710,7 @@ export function StructureBuilderTab({
                 key={c.category_id}
                 type="button"
                 onClick={() => setFilterCategoryId(c.category_id)}
-                className={`rounded-full px-3 py-1 text-xs ${
+                className={`min-h-11 rounded-full px-3 py-1 text-xs ${
                   filterCategoryId === c.category_id
                     ? "bg-content-light text-brand-primary font-semibold"
                     : "bg-black/30 text-content-muted"
@@ -751,7 +751,7 @@ export function StructureBuilderTab({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     disabled={isSubmitting || idx === 0}
@@ -764,7 +764,7 @@ export function StructureBuilderTab({
                         -1,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -780,7 +780,7 @@ export function StructureBuilderTab({
                         1,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -821,7 +821,7 @@ export function StructureBuilderTab({
                         `Banner ${b.banner_id} dihapus.`,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -847,7 +847,7 @@ export function StructureBuilderTab({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     disabled={isSubmitting || idx === 0}
@@ -860,7 +860,7 @@ export function StructureBuilderTab({
                         -1,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -878,7 +878,7 @@ export function StructureBuilderTab({
                         1,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -914,7 +914,7 @@ export function StructureBuilderTab({
                         `Kategori ${c.category_name} dihapus.`,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -945,7 +945,7 @@ export function StructureBuilderTab({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     disabled={isSubmitting || idx === 0}
@@ -961,7 +961,7 @@ export function StructureBuilderTab({
                         -1,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -982,7 +982,7 @@ export function StructureBuilderTab({
                         1,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -996,7 +996,7 @@ export function StructureBuilderTab({
                         `Menu "${item.menu_name}" dihapus.`,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -1023,7 +1023,7 @@ export function StructureBuilderTab({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     disabled={isSubmitting || idx === 0}
@@ -1036,7 +1036,7 @@ export function StructureBuilderTab({
                         -1,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -1052,7 +1052,7 @@ export function StructureBuilderTab({
                         1,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -1072,7 +1072,7 @@ export function StructureBuilderTab({
                         `Quick bar tag ${t.tag_label} diperbarui.`,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 px-2.5 py-1 text-[11px] text-content-light/85"
+                    className="min-h-11 rounded-lg border border-content-light/15 px-2.5 py-1 text-[11px] text-content-light/85"
                   >
                     {t.show_in_quick_bar ? "In Quick Bar" : "Modal Only"}
                   </button>
@@ -1086,7 +1086,7 @@ export function StructureBuilderTab({
                         `Tag ${t.tag_label} dihapus.`,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -1112,7 +1112,7 @@ export function StructureBuilderTab({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     disabled={isSubmitting || idx === 0}
@@ -1125,7 +1125,7 @@ export function StructureBuilderTab({
                         -1,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -1143,7 +1143,7 @@ export function StructureBuilderTab({
                         1,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:text-content-light disabled:opacity-30"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -1179,7 +1179,7 @@ export function StructureBuilderTab({
                         `Fasilitas ${f.facility_name} dihapus.`,
                       )
                     }
-                    className="rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-content-light/15 p-1.5 text-content-muted hover:border-brand-accent hover:text-brand-accent"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

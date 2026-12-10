@@ -26,9 +26,9 @@ interface AuditResponse {
 }
 
 export function AssetAuditTab({
-  onNotify,
+  onNotifyAction: onNotify,
 }: {
-  onNotify: (msg: string, variant?: "success" | "error") => void;
+  onNotifyAction: (msg: string, variant?: "success" | "error") => void;
 }) {
   const bulkInputRef = useRef<HTMLInputElement>(null);
   const quickUploadInputRef = useRef<HTMLInputElement>(null);
@@ -113,9 +113,9 @@ export function AssetAuditTab({
   return (
     <div className="space-y-6">
       {/* Drag & Drop Bulk Uploader */}
-      <div className="rounded-2xl border border-content-light/10 bg-[#1B1D1C] p-5">
+      <div className="rounded-2xl border border-content-light/10 bg-[#1B1D1C] p-4 sm:p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <div>
+          <div className="min-w-0">
             <h3 className="font-serif text-xl font-semibold text-content-light">
               Bulk Upload ke Bucket `brand-assets`
             </h3>
@@ -129,7 +129,7 @@ export function AssetAuditTab({
             value={folderPrefix}
             onChange={(e) => setFolderPrefix(e.target.value)}
             aria-label="Folder prefix opsional"
-            className="rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 font-sans text-xs text-content-light focus:border-brand-accent focus:outline-none"
+            className="min-h-11 w-full max-w-full rounded-xl border border-content-light/15 bg-black/35 px-3 py-2 font-sans text-xs text-content-light focus:border-brand-accent focus:outline-none sm:w-auto"
           >
             <option value="">Root Bucket (Exact Sheet Filename)</option>
             <option value="menu">menu/</option>
@@ -148,7 +148,7 @@ export function AssetAuditTab({
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
           onClick={() => bulkInputRef.current?.click()}
-          className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
+          className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-10 text-center transition-colors sm:px-6 ${
             isDragging
               ? "border-brand-accent bg-brand-accent/10"
               : "border-content-light/20 bg-black/25 hover:border-content-light/45"
@@ -205,7 +205,7 @@ export function AssetAuditTab({
       </div>
 
       {/* Missing Assets Audit Panel */}
-      <div className="rounded-2xl border border-content-light/10 bg-[#1B1D1C] p-5">
+      <div className="rounded-2xl border border-content-light/10 bg-[#1B1D1C] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-serif text-xl font-semibold text-content-light">
@@ -222,7 +222,7 @@ export function AssetAuditTab({
             type="button"
             onClick={() => void loadAudit()}
             disabled={isLoadingAudit}
-            className="inline-flex items-center gap-1.5 rounded-full border border-content-light/20 px-3.5 py-1.5 font-sans text-xs text-content-light hover:border-content-light/50"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-content-light/20 px-3.5 py-1.5 font-sans text-xs text-content-light hover:border-content-light/50"
           >
             <RefreshCw
               className={`h-3.5 w-3.5 ${isLoadingAudit ? "animate-spin" : ""}`}
@@ -273,7 +273,7 @@ export function AssetAuditTab({
                           setQuickTargetKey(item.asset_filename);
                           quickUploadInputRef.current?.click();
                         }}
-                        className="inline-flex items-center gap-1 rounded-full border border-brand-accent/45 bg-brand-accent/15 px-3 py-1 text-[11px] font-medium text-content-light hover:bg-brand-accent"
+                        className="inline-flex min-h-11 items-center gap-1 rounded-full border border-brand-accent/45 bg-brand-accent/15 px-3 py-1 text-[11px] font-medium text-content-light hover:bg-brand-accent"
                       >
                         <Upload className="h-3 w-3" />
                         <span>Upload Exact File</span>

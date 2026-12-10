@@ -52,7 +52,7 @@ export function MenuDetailModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 36, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className="relative z-10 max-h-[88vh] w-full overflow-y-auto rounded-t-3xl border-t border-content-light/12 bg-surface-dark text-content-light sm:max-w-lg sm:rounded-3xl sm:border"
+            className="relative z-10 max-h-[88dvh] w-full overflow-y-auto rounded-t-3xl border-t border-content-light/12 bg-surface-dark text-content-light sm:max-w-lg sm:rounded-3xl sm:border"
           >
             {/* Mobile Drag Handle Pill */}
             <div className="flex justify-center pt-3 sm:hidden">
@@ -65,7 +65,7 @@ export function MenuDetailModal({
               whileTap={{ scale: 0.92 }}
               onClick={onClose}
               aria-label="Close detail modal"
-              className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-content-light/15 bg-black/35 text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent"
+              className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-content-light/15 bg-black/35 text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent"
             >
               <X className="h-4 w-4" />
             </motion.button>

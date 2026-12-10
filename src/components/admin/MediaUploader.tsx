@@ -131,11 +131,11 @@ export function MediaUploader({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-content-muted">
           {label}
         </span>
-        <span className="font-sans text-[10px] text-content-muted">
+        <span className="max-w-full break-words font-sans text-[10px] text-content-muted">
           {allowVideo ? "WEBP/PNG/JPG ≤5MB • MP4 ≤15MB" : "WEBP/PNG/JPG ≤5MB"}
         </span>
       </div>
@@ -193,7 +193,7 @@ export function MediaUploader({
           type="button"
           disabled={isUploading}
           onClick={() => inputRef.current?.click()}
-          className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-content-light/25 bg-black/70 px-3 py-1.5 font-sans text-xs font-medium text-content-light backdrop-blur-md transition-colors hover:border-brand-accent hover:bg-brand-accent disabled:opacity-50"
+          className="absolute bottom-2.5 right-2.5 z-10 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-content-light/25 bg-black/70 px-3 py-1.5 font-sans text-xs font-medium text-content-light backdrop-blur-md transition-colors hover:border-brand-accent hover:bg-brand-accent disabled:opacity-50"
         >
           {allowVideo ? (
             <Film className="h-3.5 w-3.5" />

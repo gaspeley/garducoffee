@@ -65,7 +65,7 @@ export function MenuStickyTopBar({
               <Link
                 href="/"
                 aria-label="Back to Gardu Coffee Home"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-content-light/30 text-content-light/85 transition-all duration-200 ease-out hover:border-brand-accent hover:bg-brand-accent hover:text-content-light"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-content-light/30 text-content-light/85 transition-all duration-200 ease-out hover:border-brand-accent hover:bg-brand-accent hover:text-content-light"
               >
                 <Home className="h-3.5 w-3.5" />
               </Link>
@@ -92,7 +92,7 @@ export function MenuStickyTopBar({
                   onClick={() =>
                     onSelectCategoryPill(cat.category_id, anchorId)
                   }
-                  className={`relative shrink-0 rounded-full border px-3.5 py-1 font-sans text-xs font-medium tracking-wide transition-colors duration-200 ease-out ${
+                  className={`relative min-h-11 shrink-0 rounded-full border px-3.5 py-2 font-sans text-xs font-medium tracking-wide transition-colors duration-200 ease-out ${
                     isActive
                       ? "border-transparent text-content-light"
                       : "border-content-light/35 bg-transparent text-content-light/85 hover:border-brand-accent hover:bg-brand-accent/15 hover:text-content-light"
@@ -132,7 +132,7 @@ export function MenuStickyTopBar({
                   }}
                   transition={TACTILE_SPRING}
                   onClick={() => onToggleQuickTag(tag.tag_label)}
-                  className={`shrink-0 rounded-full border px-3.5 py-1 font-sans text-xs font-medium tracking-wide transition-all duration-200 ease-out ${
+                  className={`min-h-11 shrink-0 rounded-full border px-3.5 py-2 font-sans text-xs font-medium tracking-wide transition-all duration-200 ease-out ${
                     isSelected
                       ? "border-brand-accent bg-brand-accent text-content-light shadow-xs hover:brightness-110"
                       : "border-content-light/35 bg-transparent text-content-light/85 hover:border-brand-accent hover:bg-brand-accent/15 hover:text-content-light"
@@ -157,7 +157,7 @@ export function MenuStickyTopBar({
           whileTap={{ scale: 0.96 }}
           transition={TACTILE_SPRING}
           onClick={onOpenFilterModal}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-accent px-3.5 py-1.5 font-sans text-xs font-semibold tracking-wide text-content-light transition-all duration-200 ease-out hover:brightness-110 sm:px-4"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-brand-accent px-3.5 py-2 font-sans text-xs font-semibold tracking-wide text-content-light transition-all duration-200 ease-out hover:brightness-110 sm:px-4"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
           <span>Filter by Tag</span>

@@ -36,13 +36,13 @@ export function MenuCard({
     item.discount_price < item.price;
 
   return (
-    <div className="relative w-full max-w-[320px] group/card">
+    <div className="relative w-full min-w-0 group/card">
       {/* Top-Right Admin Inline Edit Button */}
       {onEdit && (
         <EditTriggerButton
           label={`Edit menu ${item.menu_name}`}
           onClick={() => onEdit(item)}
-          className="right-2.5 top-2.5 z-25"
+          className="right-2.5 top-2.5 z-25 min-h-11 min-w-11 justify-center"
         />
       )}
 
@@ -82,7 +82,7 @@ export function MenuCard({
             assetFilename={item.asset_filename}
             alt={item.menu_name}
             fill
-            sizes="320px"
+            sizes="(max-width: 639px) 67vw, (max-width: 1023px) 70vw, 35vw"
             loading={priority ? "eager" : "lazy"}
             priority={priority}
             className="object-cover object-left transition-transform duration-500 ease-out group-hover:scale-[1.05]"
@@ -97,7 +97,7 @@ export function MenuCard({
         {/* Right Editorial Card Details */}
         <div
           className={`relative z-20 ml-[44%] flex min-w-0 flex-1 flex-col justify-center py-3 pr-3.5 pl-1.5 sm:ml-[45%] sm:py-3.5 sm:pr-4 ${
-            canEdit ? "pr-8" : ""
+            canEdit ? "pr-10 pt-11" : ""
           }`}
         >
           {/* Badges Row */}
@@ -124,7 +124,7 @@ export function MenuCard({
           )}
 
           {/* Menu Title */}
-          <h3 className="font-serif text-[13.5px] font-semibold leading-snug tracking-[0.01em] text-content-light transition-colors duration-200 group-hover:text-white sm:text-[15.5px]">
+          <h3 className="min-w-0 font-serif text-[13.5px] font-semibold leading-snug tracking-[0.01em] text-content-light transition-colors duration-200 group-hover:text-white sm:text-[15.5px]">
             {item.menu_name}
           </h3>
 
@@ -148,7 +148,7 @@ export function MenuCard({
 
           {/* Short Description */}
           {item.description && (
-            <p className="mt-1.5 line-clamp-2 font-sans text-[10.5px] leading-relaxed text-content-light/70 sm:text-[11.5px]">
+            <p className="mt-1.5 min-w-0 line-clamp-2 font-sans text-[10.5px] leading-relaxed text-content-light/70 sm:text-[11.5px]">
               {item.description}
             </p>
           )}

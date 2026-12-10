@@ -92,9 +92,9 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
       // railMeta="4 Curated Chapters"
       className="py-8 sm:py-12 lg:py-16"
     >
-      <div className="flex flex-col gap-4 sm:gap-5 lg:gap-6">
+      <div className="flex w-full max-w-3xl flex-col gap-4 sm:gap-5 lg:gap-6">
         {/* 2x2 Square (1:1) Category Grid: COFFEE, DRINKS, FOOD, FESTIVE */}
-        <div className="grid grid-cols-2 gap-1.5 sm:gap-3 lg:gap-4">
+        <div className="grid w-full grid-cols-2 gap-2.5 sm:gap-4 lg:gap-5">
           {activeCategories.map((category, idx) => {
             const anchorId = getCategoryAnchorId(category.category_id);
 
@@ -105,7 +105,7 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
-                className="relative"
+                className="relative w-full"
               >
                 {/* Top-Right Admin Inline Edit Button */}
                 <EditTriggerButton
@@ -117,6 +117,7 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
                 <motion.div
                   whileTap={{ scale: 0.97 }}
                   transition={TACTILE_SPRING}
+                  className="w-full"
                 >
                   <Link
                     href={`/menu#${anchorId}`}
@@ -126,7 +127,7 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
                       assetFilename={category.home_cover_asset}
                       alt={category.category_name}
                       fill
-                      sizes="(max-width: 1024px) 34vw, 360px"
+                      sizes="(max-width: 1024px) 45vw, 380px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
 
@@ -137,8 +138,8 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
                     />
 
                     {/* Centered Capital Serif Title */}
-                    <div className="absolute inset-0 flex items-center justify-center p-2">
-                      <span className="font-serif text-base font-medium uppercase tracking-[0.16em] text-content-light sm:text-xl lg:text-2xl">
+                    <div className="absolute inset-0 flex items-center justify-center p-3 text-center">
+                      <span className="min-w-0 break-words font-serif text-base font-medium uppercase tracking-[0.16em] text-content-light sm:text-xl lg:text-2xl">
                         {category.category_name}
                       </span>
                     </div>
@@ -150,10 +151,14 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
         </div>
 
         {/* Full-Width "Filter by Tags" Pill Button -> navigates to /menu with Filter Modal Open */}
-        <motion.div whileTap={{ scale: 0.97 }} transition={TACTILE_SPRING}>
+        <motion.div
+          whileTap={{ scale: 0.97 }}
+          transition={TACTILE_SPRING}
+          className="w-full"
+        >
           <Link
             href="/menu?filter=open"
-            className="flex w-full items-center justify-center gap-2 rounded-full border border-content-light/50 bg-transparent px-5 py-2.5 text-center font-sans text-xs font-medium tracking-wide text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent sm:py-3 sm:text-sm"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-content-light/50 bg-transparent px-5 py-2.5 text-center font-sans text-xs font-medium tracking-wide text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent sm:py-3 sm:text-sm"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             <span>Filter by Tags</span>

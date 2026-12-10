@@ -66,21 +66,21 @@ export function ManageLoginForm({ brandName }: ManageLoginFormProps) {
   };
 
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-brand-primary px-5 py-12 text-content-light">
+    <main className="flex min-h-[100dvh] w-full flex-col items-center justify-center bg-brand-primary px-4 py-8 text-content-light sm:px-6 sm:py-12 lg:px-8">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="w-full max-w-sm rounded-3xl border border-content-light/12 bg-surface-dark p-7 sm:p-8"
+        className="w-full max-w-[360px] rounded-2xl border border-content-light/12 bg-surface-dark p-5 shadow-xl sm:max-w-md sm:rounded-3xl sm:p-8 lg:p-9"
       >
         {/* Header Brand Wordmark */}
-        <div className="flex flex-col items-start space-y-3">
+        <div className="flex flex-col items-start space-y-2.5 sm:space-y-3">
           <GarduLogoEmblem variant="footer-wordmark" brandName={brandName} />
-          <div className="pt-1">
-            <h1 className="font-serif text-2xl font-semibold text-content-light">
+          <div className="pt-0.5 sm:pt-1">
+            <h1 className="font-serif text-xl font-semibold leading-tight text-content-light sm:text-2xl lg:text-[26px]">
               Storefront Management
             </h1>
-            <p className="mt-1 font-sans text-xs leading-relaxed text-content-muted">
+            <p className="mt-1 font-sans text-xs leading-relaxed text-content-muted sm:mt-1.5 sm:text-[13px]">
               Masuk untuk memperbarui menu, ketersediaan harian, banner, dan
               informasi kedai secara langsung.
             </p>
@@ -88,11 +88,14 @@ export function ManageLoginForm({ brandName }: ManageLoginFormProps) {
         </div>
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          className="mt-5 space-y-3.5 sm:mt-6 sm:space-y-4"
+        >
           <div className="space-y-1.5">
             <label
               htmlFor="manage-email"
-              className="block font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-content-muted"
+              className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-content-muted sm:text-[11px]"
             >
               Email
             </label>
@@ -104,14 +107,14 @@ export function ManageLoginForm({ brandName }: ManageLoginFormProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="staff@garducoffee.id"
-              className="w-full rounded-xl border border-content-light/15 bg-black/25 px-3.5 py-2.5 font-sans text-sm text-content-light placeholder:text-content-muted/55 focus:border-brand-accent focus:outline-none"
+              className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/25 px-3.5 py-2.5 font-sans text-sm text-content-light placeholder:text-content-muted/55 focus:border-brand-accent focus:outline-none sm:py-3"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="manage-password"
-              className="block font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-content-muted"
+              className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-content-muted sm:text-[11px]"
             >
               Password
             </label>
@@ -124,7 +127,7 @@ export function ManageLoginForm({ brandName }: ManageLoginFormProps) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-content-light/15 bg-black/25 py-2.5 pl-3.5 pr-10 font-sans text-sm text-content-light placeholder:text-content-muted/55 focus:border-brand-accent focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-content-light/15 bg-black/25 py-2.5 pl-3.5 pr-11 font-sans text-sm text-content-light placeholder:text-content-muted/55 focus:border-brand-accent focus:outline-none sm:py-3"
               />
               <button
                 type="button"
@@ -132,7 +135,7 @@ export function ManageLoginForm({ brandName }: ManageLoginFormProps) {
                 aria-label={
                   showPassword ? "Sembunyikan password" : "Tampilkan password"
                 }
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-content-muted transition-colors hover:text-content-light"
+                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-content-muted transition-colors hover:text-content-light sm:right-1.5"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -144,27 +147,27 @@ export function ManageLoginForm({ brandName }: ManageLoginFormProps) {
           </div>
 
           {errorMessage && (
-            <div className="rounded-xl border border-brand-accent/40 bg-brand-accent/12 px-3.5 py-2.5 font-sans text-xs leading-relaxed text-content-light">
+            <div className="rounded-xl border border-brand-accent/40 bg-brand-accent/12 px-3 py-2 font-sans text-xs leading-relaxed text-content-light sm:px-3.5 sm:py-2.5">
               {errorMessage}
             </div>
           )}
 
-          <div className="pt-2">
+          <div className="pt-1.5 sm:pt-2">
             <motion.button
               type="submit"
               disabled={isSubmitting}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 400, damping: 25 }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-accent py-3 font-sans text-xs font-semibold tracking-wide text-content-light transition-opacity hover:opacity-95 disabled:opacity-60 sm:text-sm"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-brand-accent px-5 py-2.5 font-sans text-xs font-semibold tracking-wide text-content-light transition-opacity hover:opacity-95 disabled:opacity-60 sm:py-3 sm:text-sm"
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                   <span>Memverifikasi Akses...</span>
                 </>
               ) : (
                 <>
-                  <Lock className="h-3.5 w-3.5" />
+                  <Lock className="h-3.5 w-3.5 shrink-0" />
                   <span>Masuk ke Mode Edit</span>
                 </>
               )}
@@ -173,12 +176,12 @@ export function ManageLoginForm({ brandName }: ManageLoginFormProps) {
         </form>
 
         {/* Discreet Return Link */}
-        <div className="mt-6 border-t border-content-light/10 pt-4 text-center">
+        <div className="mt-5 border-t border-content-light/10 pt-3.5 text-center sm:mt-6 sm:pt-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-sans text-xs text-content-muted transition-colors hover:text-content-light"
+            className="inline-flex min-h-11 items-center gap-1.5 py-2 font-sans text-xs text-content-muted transition-colors hover:text-content-light sm:text-[13px]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
             <span>Kembali ke Halaman Utama</span>
           </Link>
         </div>

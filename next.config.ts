@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
     "local-origin.dev",
     "*.local-origin.dev",
     "192.168.101.63",
-    "10.86.121.186"
+    "10.86.121.186",
   ],
   ...(isGithubPages
     ? {

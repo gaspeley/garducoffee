@@ -83,18 +83,18 @@ export function FacilitiesSection({ facilities }: FacilitiesSectionProps) {
       // railMeta={`${activeFacilities.length} Amenities`}
       className="py-8 sm:py-12 lg:py-16"
     >
-      {/* Wrapper with Top & Bottom Smooth Gradient Fade/Peek Effect */}
-      <div className="relative">
+      {/* Full-Width Responsive Wrapper with Top & Bottom Smooth Gradient Fade/Peek */}
+      <div className="relative w-full max-w-3xl">
         {/* Top Peek Fade Overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-10 bg-gradient-to-b from-brand-primary via-brand-primary/70 to-transparent sm:h-12"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-8 bg-gradient-to-b from-brand-primary via-brand-primary/70 to-transparent sm:h-11"
         />
 
-        {/* Scrollable Stacked Facility Cards (697x121 official wide strip ratio) */}
+        {/* Scrollable Stacked Facility Cards (Responsive Strip Ratio) */}
         <div
           aria-label="Store Facilities List"
-          className="no-scrollbar max-h-[340px] space-y-1.5 overflow-y-auto py-6 sm:max-h-[430px] sm:space-y-2 sm:py-8 lg:max-h-[540px] lg:space-y-2.5"
+          className="no-scrollbar max-h-[46dvh] min-h-[280px] w-full snap-y snap-mandatory space-y-2 overflow-y-auto overscroll-y-contain py-5 sm:max-h-[430px] sm:space-y-2.5 sm:py-7 lg:max-h-[540px] lg:space-y-3 lg:py-8"
         >
           {activeFacilities.map((facility, idx) => (
             <motion.article
@@ -103,35 +103,35 @@ export function FacilitiesSection({ facilities }: FacilitiesSectionProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-20px" }}
               transition={{ duration: 0.4, delay: idx * 0.04 }}
-              className="group relative aspect-[697/121] min-h-[54px] w-full overflow-hidden rounded-sm bg-surface-dark sm:min-h-[72px] sm:rounded-lg lg:rounded-xl"
+              className="group relative aspect-[16/5] min-h-[76px] w-full snap-start overflow-hidden rounded-lg bg-surface-dark sm:aspect-[697/145] sm:min-h-[88px] sm:rounded-xl lg:aspect-[697/121] lg:min-h-[104px]"
             >
               {/* Top-Right Admin Inline Edit Button */}
               <EditTriggerButton
                 label={`Edit fasilitas ${facility.facility_name}`}
                 onClick={() => handleOpenEdit(facility)}
-                className="right-2.5 top-2.5"
+                className="right-2 top-2 z-20 sm:right-2.5 sm:top-2.5"
               />
 
               <SmartAssetImage
                 assetFilename={facility.asset_filename}
                 alt={facility.facility_name}
                 fill
-                sizes="(max-width: 1024px) 68vw, 840px"
+                sizes="(max-width: 640px) 66vw, (max-width: 1024px) 70vw, 768px"
                 className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
               />
 
               {/* Left-Weighted Warm Dark Overlay for Crisp Title Legibility */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/48 to-black/25"
+                className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/25 sm:from-black/80 sm:via-black/48"
               />
 
-              <div className="relative z-10 flex h-full flex-col justify-center px-4 pr-12 sm:px-6 lg:px-8">
-                <h3 className="font-serif text-base font-medium tracking-wide text-content-light sm:text-xl lg:text-2xl">
+              <div className="relative z-10 flex h-full min-w-0 flex-col justify-center px-3.5 py-2 pr-10 sm:px-6 sm:pr-12 lg:px-8">
+                <h3 className="min-w-0 line-clamp-1 font-serif text-sm font-medium tracking-wide text-content-light sm:text-lg md:text-xl lg:text-2xl">
                   {facility.facility_name}
                 </h3>
                 {facility.short_desc && (
-                  <p className="mt-0.5 line-clamp-1 font-sans text-[11px] text-content-light/75 sm:text-xs">
+                  <p className="mt-0.5 min-w-0 line-clamp-2 font-sans text-[11px] leading-snug text-content-light/80 sm:line-clamp-1 sm:text-xs lg:text-[13px]">
                     {facility.short_desc}
                   </p>
                 )}
@@ -143,7 +143,7 @@ export function FacilitiesSection({ facilities }: FacilitiesSectionProps) {
         {/* Bottom Peek Fade Overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-brand-primary via-brand-primary/75 to-transparent sm:h-14"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-brand-primary via-brand-primary/75 to-transparent sm:h-12"
         />
       </div>
 
