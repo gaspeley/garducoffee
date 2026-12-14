@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Pencil } from "lucide-react";
 import { useAuthRole } from "./AuthRoleProvider";
 
@@ -24,6 +24,7 @@ export function EditTriggerButton({
   className = "right-2.5 top-2.5",
 }: EditTriggerButtonProps) {
   const { canEdit } = useAuthRole();
+  const shouldReduceMotion = useReducedMotion();
 
   if (!canEdit) return null;
 
@@ -38,8 +39,8 @@ export function EditTriggerButton({
       type="button"
       aria-label={label}
       title={label}
-      whileTap={{ scale: 0.92 }}
-      transition={{ type: "spring", stiffness: 420, damping: 25 }}
+      whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+      transition={{ type: "spring", stiffness: 400, damping: 25 }}
       onClick={handleClick}
       className={`absolute z-20 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-content-light/25 bg-black/65 text-content-light backdrop-blur-md transition-colors hover:border-brand-accent hover:bg-brand-accent ${
         pillText

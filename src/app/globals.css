@@ -4,12 +4,20 @@
 
 :root {
   /* Phase 1 Brand Theme Tokens (Configurable per F&B Client) */
-  --brand-primary: #133A34;
-  --brand-accent: #D9531E;
-  --surface-dark: #232323;
+  --brand-primary: #0F3D39;
+  --brand-accent: #DF5A28;
+  --surface-dark: #1F2423;
   --surface-elevated: #2C2E2D;
-  --text-light: #F5F2EB;
+  --text-light: #F4F1EA;
   --text-muted: #A3ABA8;
+
+  /* RGB Channel Triplets for Tailwind Alpha Modifiers (e.g. border-content-light/70) */
+  --brand-primary-rgb: 15 61 57;
+  --brand-accent-rgb: 223 90 40;
+  --surface-dark-rgb: 31 36 35;
+  --surface-elevated-rgb: 44 46 45;
+  --text-light-rgb: 244 241 234;
+  --text-muted-rgb: 163 171 168;
 
   /* Master Guideline Semantic Aliases */
   --color-bg-primary: var(--brand-primary);
@@ -35,10 +43,10 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  *,
-  ::before,
-  ::after {
-    border-color: transparent;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -68,6 +76,18 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .menu-preview-category-card:hover .menu-preview-category-image {
+      transform: scale(1.05);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-preview-category-card:hover .menu-preview-category-image {
+      transform: none;
+    }
   }
 }
 

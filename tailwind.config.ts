@@ -10,16 +10,16 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          primary: "var(--brand-primary)",
-          accent: "var(--brand-accent)",
+          primary: "rgb(var(--brand-primary-rgb) / <alpha-value>)",
+          accent: "rgb(var(--brand-accent-rgb) / <alpha-value>)",
         },
         surface: {
-          dark: "var(--surface-dark)",
-          elevated: "var(--surface-elevated)",
+          dark: "rgb(var(--surface-dark-rgb) / <alpha-value>)",
+          elevated: "rgb(var(--surface-elevated-rgb) / <alpha-value>)",
         },
         content: {
-          light: "var(--text-light)",
-          muted: "var(--text-muted)",
+          light: "rgb(var(--text-light-rgb) / <alpha-value>)",
+          muted: "rgb(var(--text-muted-rgb) / <alpha-value>)",
         },
       },
       fontFamily: {

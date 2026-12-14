@@ -380,7 +380,7 @@ export function MenuCatalogClient({
       )}
 
       {/* 2. Menu Sections per Category (1:2 Split Rail | Desktop 2-Col Editorial Grid) */}
-      <main className="divide-y divide-content-light/[0.08] pb-10">
+      <main className="pb-10 pt-2">
         {filteredItems.length > 0 ? (
           activeCategories.map((category) => {
             const categoryItems = filteredItems.filter(

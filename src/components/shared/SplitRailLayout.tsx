@@ -63,7 +63,7 @@ export function SplitRailLayout({
 
         {/* Right Content Area: 66.67% on mobile (exact 1:2 ratio), 75% on editorial desktop */}
         <div
-          className={`w-2/3 min-w-0 pr-3 sm:w-[70%] sm:pr-5 lg:w-3/4 lg:pr-0 flex flex-col items-center ${contentClassName}`}
+          className={`flex w-2/3 min-w-0 flex-col items-stretch pr-3.5 sm:w-[70%] sm:pr-5 lg:w-3/4 lg:pr-0 ${contentClassName}`}
         >
           {children}
         </div>

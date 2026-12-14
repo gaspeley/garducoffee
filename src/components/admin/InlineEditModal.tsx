@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Loader2, X } from "lucide-react";
 
 interface InlineEditModalProps {
@@ -14,6 +14,12 @@ interface InlineEditModalProps {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   children: React.ReactNode;
 }
+
+const TACTILE_SPRING = {
+  type: "spring" as const,
+  stiffness: 400,
+  damping: 25,
+};
 
 /**
  * Instagram "Edit Post"-Style Modal
@@ -30,6 +36,8 @@ export function InlineEditModal({
   onSubmit,
   children,
 }: InlineEditModalProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -63,9 +71,17 @@ export function InlineEditModal({
           {/* Bottom Sheet (Mobile) / Centered Frosted Modal (Desktop) */}
           <motion.form
             onSubmit={onSubmit}
-            initial={{ opacity: 0, y: 44, scale: 0.98 }}
+            initial={{
+              opacity: 0,
+              y: shouldReduceMotion ? 0 : 44,
+              scale: shouldReduceMotion ? 1 : 0.98,
+            }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 36, scale: 0.98 }}
+            exit={{
+              opacity: 0,
+              y: shouldReduceMotion ? 0 : 36,
+              scale: shouldReduceMotion ? 1 : 0.98,
+            }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
             className="relative z-10 flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-content-light/15 bg-surface-dark/95 text-content-light backdrop-blur-xl sm:max-w-lg sm:rounded-3xl sm:border"
           >
@@ -89,15 +105,17 @@ export function InlineEditModal({
                   </p>
                 )}
               </div>
-              <button
+              <motion.button
                 type="button"
                 disabled={isSaving}
                 onClick={onClose}
                 aria-label="Tutup modal edit"
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                transition={TACTILE_SPRING}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-content-light/15 text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent disabled:opacity-50"
               >
                 <X className="h-4 w-4" />
-              </button>
+              </motion.button>
             </div>
 
             {/* Scrollable Fields */}
@@ -113,18 +131,21 @@ export function InlineEditModal({
 
             {/* Sticky Save / Cancel Actions */}
             <div className="flex items-center justify-end gap-2.5 border-t border-content-light/10 bg-surface-dark/95 px-4 py-4 sm:px-6">
-              <button
+              <motion.button
                 type="button"
                 disabled={isSaving}
                 onClick={onClose}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                transition={TACTILE_SPRING}
                 className="min-h-11 rounded-full border border-content-light/25 px-5 py-2.5 font-sans text-xs font-medium text-content-light/85 transition-colors hover:border-content-light/60 disabled:opacity-50"
               >
                 Batal
-              </button>
+              </motion.button>
               <motion.button
                 type="submit"
                 disabled={isSaving}
-                whileTap={{ scale: 0.97 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                transition={TACTILE_SPRING}
                 className="inline-flex min-h-11 min-w-[118px] items-center justify-center gap-2 rounded-full bg-brand-accent px-6 py-2.5 font-sans text-xs font-semibold tracking-wide text-content-light transition-opacity hover:opacity-95 disabled:opacity-60"
               >
                 {isSaving ? (

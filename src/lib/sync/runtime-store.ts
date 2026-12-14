@@ -113,7 +113,19 @@ export function updateRuntimeEntityRecord(
     (row) => String(row[pkColumn]) === targetStr,
   );
 
-  if (idx === -1) return null;
+  if (idx === -1) {
+    const defaults = createDefaultSnapshot()[
+      entity
+    ] as unknown as Record<string, unknown>[];
+    const defaultMatch = defaults.find(
+      (row) => String(row[pkColumn]) === targetStr,
+    );
+    if (!defaultMatch) return null;
+    const inserted = { ...defaultMatch, ...patch };
+    collection.push(inserted);
+    writeRuntimeStore(store);
+    return inserted;
+  }
 
   const updated = {
     ...collection[idx],

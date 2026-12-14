@@ -94,7 +94,7 @@ export function FacilitiesSection({ facilities }: FacilitiesSectionProps) {
         {/* Scrollable Stacked Facility Cards (Responsive Strip Ratio) */}
         <div
           aria-label="Store Facilities List"
-          className="no-scrollbar max-h-[46dvh] min-h-[280px] w-full snap-y snap-mandatory space-y-2 overflow-y-auto overscroll-y-contain py-5 sm:max-h-[430px] sm:space-y-2.5 sm:py-7 lg:max-h-[540px] lg:space-y-3 lg:py-8"
+          className="no-scrollbar max-h-[46dvh] min-h-[280px] w-full snap-y snap-proximity space-y-2 overflow-y-auto overscroll-y-auto py-5 sm:max-h-[430px] sm:space-y-2.5 sm:py-7 lg:max-h-[540px] lg:space-y-3 lg:py-8"
         >
           {activeFacilities.map((facility, idx) => (
             <motion.article

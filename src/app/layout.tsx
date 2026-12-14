@@ -21,6 +21,22 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+function hexToRgbTriplet(hex: string, fallback: string): string {
+  const clean = hex.trim().replace(/^#/, "");
+  const full =
+    clean.length === 3
+      ? clean
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : clean;
+  if (!/^[0-9a-fA-F]{6}$/.test(full)) return fallback;
+  const r = parseInt(full.slice(0, 2), 16);
+  const g = parseInt(full.slice(2, 4), 16);
+  const b = parseInt(full.slice(4, 6), 16);
+  return `${r} ${g} ${b}`;
+}
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -31,12 +47,20 @@ export default async function RootLayout({
     getServerAuthState(),
   ]);
 
+  const primaryHex = brand.primary_hex || MOCK_BRAND_CONFIG.primary_hex;
+  const accentHex = brand.accent_hex || MOCK_BRAND_CONFIG.accent_hex;
+  const surfaceHex =
+    brand.surface_dark_hex || MOCK_BRAND_CONFIG.surface_dark_hex || "#1F2423";
+
   const brandThemeVars = {
-    "--brand-primary": brand.primary_hex || MOCK_BRAND_CONFIG.primary_hex,
-    "--brand-accent": brand.accent_hex || MOCK_BRAND_CONFIG.accent_hex,
-    "--surface-dark":
-      brand.surface_dark_hex || MOCK_BRAND_CONFIG.surface_dark_hex || "#232323",
-    "--text-light": "#F5F2EB",
+    "--brand-primary": primaryHex,
+    "--brand-accent": accentHex,
+    "--surface-dark": surfaceHex,
+    "--text-light": "#F4F1EA",
+    "--brand-primary-rgb": hexToRgbTriplet(primaryHex, "15 61 57"),
+    "--brand-accent-rgb": hexToRgbTriplet(accentHex, "223 90 40"),
+    "--surface-dark-rgb": hexToRgbTriplet(surfaceHex, "31 36 35"),
+    "--text-light-rgb": "244 241 234",
   } as React.CSSProperties;
 
   return (

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { SlidersHorizontal } from "lucide-react";
 import { MenuCategory } from "@/types/schema";
 import { getCategoryAnchorId } from "@/lib/mock-data";
@@ -27,6 +27,7 @@ const TACTILE_SPRING = {
 export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
   const router = useRouter();
   const { showToast } = useAuthRole();
+  const shouldReduceMotion = useReducedMotion();
 
   const activeCategories = categories
     .filter((cat) => cat.is_active)
@@ -101,7 +102,7 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
             return (
               <motion.div
                 key={category.category_id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
@@ -115,20 +116,20 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
                 />
 
                 <motion.div
-                  whileTap={{ scale: 0.97 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                   transition={TACTILE_SPRING}
                   className="w-full"
                 >
                   <Link
                     href={`/menu#${anchorId}`}
-                    className="group relative block aspect-square w-full overflow-hidden rounded-lg bg-surface-dark sm:rounded-xl lg:rounded-2xl"
+                    className="group menu-preview-category-card relative block aspect-square w-full overflow-hidden rounded-lg bg-surface-dark sm:rounded-xl lg:rounded-2xl"
                   >
                     <SmartAssetImage
                       assetFilename={category.home_cover_asset}
                       alt={category.category_name}
                       fill
                       sizes="(max-width: 1024px) 45vw, 380px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="menu-preview-category-image object-cover transition-transform duration-500"
                     />
 
                     {/* Moody Editorial Overlay */}
@@ -150,17 +151,17 @@ export function MenuPreviewSection({ categories }: MenuPreviewSectionProps) {
           })}
         </div>
 
-        {/* Full-Width "Filter by Tags" Pill Button -> navigates to /menu with Filter Modal Open */}
+        {/* Full-Width "Filter by Tags" Pill Button -> clearly visible outline at rest (Video03 fix) */}
         <motion.div
-          whileTap={{ scale: 0.97 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
           transition={TACTILE_SPRING}
-          className="w-full"
+          className="w-full pt-0.5"
         >
           <Link
             href="/menu?filter=open"
-            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-content-light/50 bg-transparent px-5 py-2.5 text-center font-sans text-xs font-medium tracking-wide text-content-light transition-colors hover:border-brand-accent hover:bg-brand-accent sm:py-3 sm:text-sm"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-content-light/80 bg-white/[0.06] px-5 py-2.5 text-center font-sans text-xs font-medium tracking-wide text-content-light shadow-[0_2px_10px_rgba(0,0,0,0.18)] transition-colors duration-200 hover:border-brand-accent hover:bg-brand-accent hover:text-white sm:py-3 sm:text-sm"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
             <span>Filter by Tags</span>
           </Link>
         </motion.div>

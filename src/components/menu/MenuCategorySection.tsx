@@ -30,11 +30,10 @@ export function MenuCategorySection({
       id={anchorId}
       data-category-id={category.category_id}
       railTitle={category.category_name}
-      railMeta={`${items.length} ${items.length === 1 ? "Item" : "Items"}`}
       stickyTopClassName="top-20 sm:top-24"
-      className="py-7 sm:py-10 lg:py-14"
+      className="py-5 sm:py-8 lg:py-12"
     >
-      <div className="grid grid-cols-1 gap-3 sm:gap-3.5 lg:grid-cols-2 lg:gap-5">
+      <div className="grid w-full grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2 lg:gap-5">
         {items.map((item) => (
           <MenuCard
             key={item.item_id}

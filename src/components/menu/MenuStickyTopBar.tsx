@@ -147,7 +147,7 @@ export function MenuStickyTopBar({
           {/* Right Edge Soft Fade Mask */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 h-full w-6 bg-linear-to-l from-brand-primary/95 to-transparent"
+            className="pointer-events-none absolute right-0 top-0 h-full w-6 bg-gradient-to-l from-brand-primary/95 to-transparent"
           />
         </div>
 

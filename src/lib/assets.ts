@@ -8,10 +8,17 @@ export const DEFAULT_FALLBACK_ASSET = `${BASE_PATH}/assets/placeholders/default-
 const LOCAL_STARTER_ASSETS = new Set([
   // Official Gardu Coffee Assets from /aset
   "banner_hero_01.webp",
+  "banner_pertama.webp",
+  "banner_promo_slide_01.webp",
+  "banner_promo_slide_02.webp",
+  "banner_promo_slide_03.webp",
+  "banner_promo_slide_04.webp",
+  "banner_terakhir.webp",
   "banner_promo_01.webp",
   "banner_promo_02.webp",
   "banner_event_01.webp",
   "banner_event_02.webp",
+  "banner_ending.webp",
   "brand_logo_gardu.png",
   "brand_logo_gardu_bawah.png",
   "cat_cover_coffee.webp",

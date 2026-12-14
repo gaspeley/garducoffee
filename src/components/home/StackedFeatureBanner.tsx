@@ -104,7 +104,7 @@ export function StackedFeatureBanner({
   };
 
   const innerFrame = (
-    <div className="relative h-[100dvh] min-h-[480px] w-full overflow-hidden">
+    <div className="relative aspect-banner-wide w-full overflow-hidden">
       {banner.media_type === "video" && !videoFailed ? (
         <video
           src={mediaUrl}

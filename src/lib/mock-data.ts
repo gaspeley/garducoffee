@@ -10,12 +10,24 @@ import { DEFAULT_FALLBACK_ASSET, resolveAssetUrl } from "@/lib/assets";
 
 export { DEFAULT_FALLBACK_ASSET, resolveAssetUrl };
 
-/** Marker identifying stacked secondary banners rendered right below a Slide Carousel */
+/** Markers identifying specialized Homepage banner slots within `public.home_banners` */
 export const STACKED_SUB_BANNER_MARKER = "STACKED_SUB_BANNER";
+export const BANNER_SLOT_MARKERS = {
+  SINGLE_ROW_2: "SINGLE_ROW_2",
+  DUAL_COL_LEFT: "DUAL_COL_LEFT",
+  DUAL_COL_RIGHT: "DUAL_COL_RIGHT",
+  SINGLE_ROW_4: "SINGLE_ROW_4",
+  PROMO_CAROUSEL: "PROMO_CAROUSEL",
+  EVENT_CAROUSEL: "EVENT_CAROUSEL",
+  SINGLE_ENDING: "SINGLE_ENDING",
+} as const;
 
 export function isStackedSubBanner(banner: HomeBanner): boolean {
   return (
     banner.cta_label === STACKED_SUB_BANNER_MARKER ||
+    banner.cta_label === BANNER_SLOT_MARKERS.SINGLE_ROW_2 ||
+    banner.cta_label === BANNER_SLOT_MARKERS.SINGLE_ROW_4 ||
+    banner.cta_label === BANNER_SLOT_MARKERS.SINGLE_ENDING ||
     banner.banner_id.endsWith("-SUB")
   );
 }
@@ -30,9 +42,9 @@ export const MOCK_BRAND_CONFIG: BrandConfig = {
   tagline: null,
   story_text:
     "Sebuah sudut teduh di tengah ritme kota—menyeduh kopi nusantara pilihan, percakapan hangat, dan kudapan pendamping dari pagi hingga malam.",
-  primary_hex: "#133A34",
-  accent_hex: "#D9531E",
-  surface_dark_hex: "#232323",
+  primary_hex: "#0F3D39",
+  accent_hex: "#DF5A28",
+  surface_dark_hex: "#1F2423",
   open_hours: "08.00 - 22.00",
   address:
     "Jl. Jatihandap Timur No.35\nRT.03/RW.15, Jatihandap, Kec. Mandalajati\nKota Bandung, Jawa Barat 40195",
@@ -50,15 +62,18 @@ export const MOCK_BRAND_CONFIG: BrandConfig = {
 
 /**
  * Tab 2 / Table: public.home_banners
- * Matches Reference Mockup 1:
- * - Hero (`banner_hero_01.webp`)
- * - Promo Slide Carousel (`banner_promo_01.webp` + slides)
- *   + Stacked Secondary Promo Banner directly below it (`banner_promo_02.webp`)
- * - Event Slide Carousel (`banner_event_01.webp` + slides)
- *   + Stacked Secondary Event Banner directly below it (`banner_event_02.webp`)
+ * Exact Editorial Homepage Sequence (Gambar02 & Video02):
+ * 1. Hero (`banner_hero_01.webp` with subtle Gaussian blur)
+ * 2. Row 2 Single Static Banner (`banner_pertama.webp`)
+ * 3. Row 3 Dual-Column Alternating Banner (`banner_promo_slide_01..04.webp`)
+ * 4. Row 4 Single Static Banner (`banner_terakhir.webp`)
+ * 5. Row 5 Promo Slide Carousel (`banner_promo_01.webp` & `banner_promo_02.webp`)
+ * 6. [Menu Preview + Facilities]
+ * 7. Row 8 Event Slide Carousel (`banner_event_01.webp` & `banner_event_02.webp`)
+ * 8. Row 9 Ending Single Static Banner (`banner_ending.webp`)
  */
 export const MOCK_HOME_BANNERS: HomeBanner[] = [
-  // 1. Hero Storefront
+  // Row 1: Hero Storefront (Gaussian Blur)
   {
     banner_id: "BNR-HERO-01",
     section_slot: "hero",
@@ -72,7 +87,85 @@ export const MOCK_HOME_BANNERS: HomeBanner[] = [
     is_active: true,
   },
 
-  // 2A. Promo Slide Carousel (Top Slide Banner)
+  // Row 2: Single Static Banner 1 (`banner_pertama.webp`)
+  {
+    banner_id: "BNR-PERTAMA",
+    section_slot: "promo",
+    media_type: "image",
+    asset_filename: "banner_pertama.webp",
+    title: null,
+    subtitle: null,
+    cta_label: BANNER_SLOT_MARKERS.SINGLE_ROW_2,
+    cta_link: null,
+    sort_order: 1,
+    is_active: true,
+  },
+
+  // Row 3: Dual-Column Alternating Banner (`banner_promo_slide_01..04.webp`)
+  {
+    banner_id: "BNR-DUAL-01",
+    section_slot: "promo",
+    media_type: "image",
+    asset_filename: "banner_promo_slide_01.webp",
+    title: null,
+    subtitle: null,
+    cta_label: BANNER_SLOT_MARKERS.DUAL_COL_LEFT,
+    cta_link: null,
+    sort_order: 2,
+    is_active: true,
+  },
+  {
+    banner_id: "BNR-DUAL-02",
+    section_slot: "promo",
+    media_type: "image",
+    asset_filename: "banner_promo_slide_02.webp",
+    title: null,
+    subtitle: null,
+    cta_label: BANNER_SLOT_MARKERS.DUAL_COL_RIGHT,
+    cta_link: null,
+    sort_order: 3,
+    is_active: true,
+  },
+  {
+    banner_id: "BNR-DUAL-03",
+    section_slot: "promo",
+    media_type: "image",
+    asset_filename: "banner_promo_slide_03.webp",
+    title: null,
+    subtitle: null,
+    cta_label: BANNER_SLOT_MARKERS.DUAL_COL_LEFT,
+    cta_link: null,
+    sort_order: 4,
+    is_active: true,
+  },
+  {
+    banner_id: "BNR-DUAL-04",
+    section_slot: "promo",
+    media_type: "image",
+    asset_filename: "banner_promo_slide_04.webp",
+    title: null,
+    subtitle: null,
+    cta_label: BANNER_SLOT_MARKERS.DUAL_COL_RIGHT,
+    cta_link: null,
+    sort_order: 5,
+    is_active: true,
+  },
+
+  // Row 4: Single Static Banner 2 (`banner_terakhir.webp`)
+  {
+    banner_id: "BNR-TERAKHIR",
+    section_slot: "promo",
+    media_type: "image",
+    asset_filename: "banner_terakhir.webp",
+    title: null,
+    subtitle: null,
+    cta_label: BANNER_SLOT_MARKERS.SINGLE_ROW_4,
+    cta_link: null,
+    sort_order: 6,
+    is_active: true,
+  },
+
+  // Row 5: Promo Slide Carousel (`banner_promo_01.webp` & `banner_promo_02.webp`)
   {
     banner_id: "BNR-PROMO-01",
     section_slot: "promo",
@@ -80,9 +173,9 @@ export const MOCK_HOME_BANNERS: HomeBanner[] = [
     asset_filename: "banner_promo_01.webp",
     title: null,
     subtitle: null,
-    cta_label: null,
+    cta_label: BANNER_SLOT_MARKERS.PROMO_CAROUSEL,
     cta_link: "/menu#cat-coffee",
-    sort_order: 1,
+    sort_order: 7,
     is_active: true,
   },
   {
@@ -92,39 +185,13 @@ export const MOCK_HOME_BANNERS: HomeBanner[] = [
     asset_filename: "banner_promo_02.webp",
     title: null,
     subtitle: null,
-    cta_label: null,
+    cta_label: BANNER_SLOT_MARKERS.PROMO_CAROUSEL,
     cta_link: "/menu#cat-coffee",
-    sort_order: 2,
-    is_active: true,
-  },
-  {
-    banner_id: "BNR-PROMO-03",
-    section_slot: "promo",
-    media_type: "image",
-    asset_filename: "banner_event_01.webp",
-    title: null,
-    subtitle: null,
-    cta_label: null,
-    cta_link: "/menu?filter=open",
-    sort_order: 3,
+    sort_order: 8,
     is_active: true,
   },
 
-  // 2B. Stacked Secondary Banner Directly Below Promo Slide Carousel (Reference Image 1)
-  {
-    banner_id: "BNR-PROMO-SUB",
-    section_slot: "promo",
-    media_type: "image",
-    asset_filename: "banner_promo_02.webp",
-    title: null,
-    subtitle: null,
-    cta_label: STACKED_SUB_BANNER_MARKER,
-    cta_link: "/menu#cat-coffee",
-    sort_order: 10,
-    is_active: true,
-  },
-
-  // 3A. Event Slide Carousel (Lower Slide Banner)
+  // Row 8 (Below Facilities): Event Slide Carousel (`banner_event_01.webp` & `banner_event_02.webp`)
   {
     banner_id: "BNR-EVENT-01",
     section_slot: "event",
@@ -132,7 +199,7 @@ export const MOCK_HOME_BANNERS: HomeBanner[] = [
     asset_filename: "banner_event_01.webp",
     title: null,
     subtitle: null,
-    cta_label: null,
+    cta_label: BANNER_SLOT_MARKERS.EVENT_CAROUSEL,
     cta_link: "/menu",
     sort_order: 1,
     is_active: true,
@@ -144,38 +211,126 @@ export const MOCK_HOME_BANNERS: HomeBanner[] = [
     asset_filename: "banner_event_02.webp",
     title: null,
     subtitle: null,
-    cta_label: null,
+    cta_label: BANNER_SLOT_MARKERS.EVENT_CAROUSEL,
     cta_link: null,
     sort_order: 2,
     is_active: true,
   },
-  {
-    banner_id: "BNR-EVENT-03",
-    section_slot: "event",
-    media_type: "image",
-    asset_filename: "banner_promo_01.webp",
-    title: null,
-    subtitle: null,
-    cta_label: null,
-    cta_link: null,
-    sort_order: 3,
-    is_active: true,
-  },
 
-  // 3B. Stacked Secondary Banner Directly Below Event Slide Carousel (Storefront Exterior)
+  // Row 9 (Below Event Slide, Above Footer): Ending Single Static Banner (`banner_ending.webp`)
   {
-    banner_id: "BNR-EVENT-SUB",
+    banner_id: "BNR-ENDING",
     section_slot: "event",
     media_type: "image",
-    asset_filename: "banner_event_02.webp",
+    asset_filename: "banner_ending.webp",
     title: null,
     subtitle: null,
-    cta_label: STACKED_SUB_BANNER_MARKER,
+    cta_label: BANNER_SLOT_MARKERS.SINGLE_ENDING,
     cta_link: null,
     sort_order: 10,
     is_active: true,
   },
 ];
+
+/**
+ * Resolves all 8 Homepage banner visual slots cleanly from live Supabase or runtime-store records,
+ * with graceful fallback to official Gambar02 defaults if new slot rows haven't been synced yet.
+ */
+export function resolveHomepageBannerLayout(banners: HomeBanner[]) {
+  const active = banners
+    .filter((b) => b.is_active)
+    .sort((a, b) => a.sort_order - b.sort_order);
+
+  const findMock = (id: string) =>
+    MOCK_HOME_BANNERS.find((b) => b.banner_id === id)!;
+
+  const heroBanner =
+    active.find((b) => b.section_slot === "hero") ?? findMock("BNR-HERO-01");
+
+  const singlePertama =
+    active.find(
+      (b) =>
+        b.cta_label === BANNER_SLOT_MARKERS.SINGLE_ROW_2 ||
+        b.banner_id === "BNR-PERTAMA",
+    ) ?? findMock("BNR-PERTAMA");
+
+  const matchedLeft = active.filter(
+    (b) =>
+      b.cta_label === BANNER_SLOT_MARKERS.DUAL_COL_LEFT ||
+      b.banner_id === "BNR-DUAL-01" ||
+      b.banner_id === "BNR-DUAL-03",
+  );
+  const dualLeftSlides =
+    matchedLeft.length > 0
+      ? matchedLeft
+      : [findMock("BNR-DUAL-01"), findMock("BNR-DUAL-03")];
+
+  const matchedRight = active.filter(
+    (b) =>
+      b.cta_label === BANNER_SLOT_MARKERS.DUAL_COL_RIGHT ||
+      b.banner_id === "BNR-DUAL-02" ||
+      b.banner_id === "BNR-DUAL-04",
+  );
+  const dualRightSlides =
+    matchedRight.length > 0
+      ? matchedRight
+      : [findMock("BNR-DUAL-02"), findMock("BNR-DUAL-04")];
+
+  const singleTerakhir =
+    active.find(
+      (b) =>
+        b.cta_label === BANNER_SLOT_MARKERS.SINGLE_ROW_4 ||
+        b.banner_id === "BNR-TERAKHIR",
+    ) ?? findMock("BNR-TERAKHIR");
+
+  const hasExplicitPromoMarkers = active.some(
+    (b) => b.cta_label === BANNER_SLOT_MARKERS.PROMO_CAROUSEL,
+  );
+  const matchedPromoCarousel = hasExplicitPromoMarkers
+    ? active.filter(
+        (b) =>
+          b.section_slot === "promo" &&
+          b.cta_label === BANNER_SLOT_MARKERS.PROMO_CAROUSEL,
+      )
+    : [];
+  const promoSlides =
+    matchedPromoCarousel.length > 0
+      ? matchedPromoCarousel
+      : [findMock("BNR-PROMO-01"), findMock("BNR-PROMO-02")];
+
+  const hasExplicitEventMarkers = active.some(
+    (b) => b.cta_label === BANNER_SLOT_MARKERS.EVENT_CAROUSEL,
+  );
+  const matchedEventCarousel = hasExplicitEventMarkers
+    ? active.filter(
+        (b) =>
+          b.section_slot === "event" &&
+          b.cta_label === BANNER_SLOT_MARKERS.EVENT_CAROUSEL,
+      )
+    : [];
+  const eventSlides =
+    matchedEventCarousel.length > 0
+      ? matchedEventCarousel
+      : [findMock("BNR-EVENT-01"), findMock("BNR-EVENT-02")];
+
+  const singleEnding =
+    active.find(
+      (b) =>
+        b.cta_label === BANNER_SLOT_MARKERS.SINGLE_ENDING ||
+        b.banner_id === "BNR-ENDING",
+    ) ?? findMock("BNR-ENDING");
+
+  return {
+    heroBanner,
+    singlePertama,
+    dualLeftSlides,
+    dualRightSlides,
+    singleTerakhir,
+    promoSlides,
+    eventSlides,
+    singleEnding,
+  };
+}
 
 /**
  * Tab 3 / Table: public.menu_categories
@@ -961,11 +1116,11 @@ export const MOCK_FACILITIES: Facility[] = [
 ];
 
 /**
- * Formats integer Rupiah into clean editorial Indonesian price display: "Rp. 24.000,-"
+ * Formats integer Rupiah into clean editorial Indonesian price display matching Gambar01: "Rp.15.000,-"
  */
 export function formatRupiah(amount: number): string {
   const formatted = amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  return `Rp ${formatted}`;
+  return `Rp.${formatted},-`;
 }
 
 /**
